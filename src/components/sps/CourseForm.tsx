@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { COURSE_OPTIONS } from "@/lib/courses";
-import { adSource, clarityEvent, emailError, nameError, isValidUaePhone, PHONE_DISPLAY, pushEvent, readAttribution, sendLeadEmail } from "@/lib/sps";
+import { adSource, clarityEvent, emailError, nameError, isValidPhone, PHONE_DISPLAY, PHONE_ERROR, pushEvent, readAttribution, sendLeadEmail } from "@/lib/sps";
 
 const empty = { full_name: "", email: "", phone: "+971 ", course: "" };
 type Values = typeof empty;
@@ -33,7 +33,7 @@ export function CourseForm({ course, id = "enquiry-form" }: { course: string; id
     for (const k of ["full_name", "email", "phone", "course"] as const) if (!v[k].trim() || v[k].trim() === "+971") e[k] = "Required";
     if (!e.full_name && nameError(v.full_name)) e.full_name = nameError(v.full_name);
     if (!e.email && emailError(v.email)) e.email = emailError(v.email);
-    if (!e.phone && !isValidUaePhone(v.phone)) e.phone = "Please enter a valid UAE number, e.g. +971 50 123 4567";
+    if (!e.phone && !isValidPhone(v.phone)) e.phone = PHONE_ERROR;
     setErrors(e);
     const bad = Object.keys(e);
     if (bad.length) {

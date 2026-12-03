@@ -43,3 +43,33 @@ describe("junk lead checks", () => {
     expect(emailError("hr@firm.co.uk")).toBe("");
   });
 });
+
+import { isValidPhone } from "@/lib/sps";
+import { REVIEWS, reviewsFor } from "@/lib/reviews";
+describe("phone numbers", () => {
+  it("accepts UAE numbers and other countries with a country code", () => {
+    for (const ok of ["+971 50 123 4567", "0501234567", "00971501234567", "04 123 4567", "+91 98765 43210", "+966 55 123 4567", "00442079460958"]) expect(isValidPhone(ok), ok).toBe(true);
+  });
+  it("rejects junk and broken numbers", () => {
+    for (const bad of ["+971 ", "+971 123", "+971 1234567890", "12345", "9876543210", "+1111111111", "+0000000000", "abc", "+971 +91 98765 43210"]) expect(isValidPhone(bad), bad).toBe(false);
+  });
+});
+
+describe("review order", () => {
+  it("shows the project management review first on the PMP page and keeps every review", () => {
+    const row = reviewsFor("pmp", true);
+    expect(row[0]?.text).toMatch(/project management/i);
+    expect(row[1]?.topic).toBe("general");
+    expect(row).toHaveLength(REVIEWS.length);
+  });
+  it("shows sales reviews first for the sales ad", () => {
+    expect(reviewsFor("sales")[0]?.topic).toBe("sales");
+  });
+});
+
+import { COURSES } from "@/lib/courses";
+describe("course details", () => {
+  it("every course has a details section", () => {
+    for (const c of COURSES) expect(c.details?.length, c.key).toBeGreaterThan(0);
+  });
+});

@@ -87,10 +87,16 @@ export function emailError(email: string): string {
   return "";
 }
 
-export function isValidUaePhone(phone: string) {
-  const d = phone.replace(/[\s\-()]/g, "");
-  return /^(\+971|00971|0)?(5\d{8}|[2-9]\d{7})$/.test(d);
+/** UAE numbers in any usual form, or another country's number written with its country code. */
+export function isValidPhone(phone: string) {
+  const d = phone.replace(/[\s\-().]/g, "");
+  if (/^(\+971|00971|0)?(5\d{8}|[2-9]\d{7})$/.test(d)) return true;
+  const intl = d.match(/^(?:\+|00)([1-9]\d{7,14})$/)?.[1];
+  // A wrong +971 number stays wrong, and one repeated digit is junk.
+  return !!intl && !intl.startsWith("971") && !/^(\d)\1+$/.test(intl.slice(2));
 }
+
+export const PHONE_ERROR = "Please enter a valid number with country code, e.g. +971 50 123 4567";
 
 /** Qualified = company with 51 or more staff. */
 export function leadQuality(size: string): "qualified" | "standard" {

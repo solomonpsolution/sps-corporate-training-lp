@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LeadForm } from "@/components/sps/LeadForm";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
-import { REVIEWS, type Review } from "@/lib/reviews";
+import { reviewsFor, type Review } from "@/lib/reviews";
 import { ADDRESS, GOOGLE_ADS_PHONE_LABEL, GOOGLE_ADS_WHATSAPP_LABEL, PHONE_TEL, TOPICS, URL_TOPIC_TO_FORM, WHATSAPP_TEXT_CORPORATE, whatsappHref, adsConversion, captureAttribution, headlineFor, noindexMeta, pushEvent } from "@/lib/sps";
 
 const GOOGLE_RATING = "4.9";
@@ -231,11 +231,8 @@ function ReviewCard({ r }: { r: Review }) {
   );
 }
 
-const TOPIC_MATCH: Record<string, Review["topic"]> = { leadership: "leadership", sales: "sales", hr: "ttt" };
-
 function ReviewMarquee({ topic }: { topic: string }) {
-  const match = TOPIC_MATCH[topic];
-  const row = match ? [...REVIEWS.filter((r) => r.topic === match), ...REVIEWS.filter((r) => r.topic !== match)] : REVIEWS;
+  const row = reviewsFor(topic);
   const ref = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -398,12 +395,13 @@ function Index() {
       {/* Hero with sliding photos */}
       <section className="relative isolate overflow-hidden bg-[oklch(0.18_0.03_262)]">
         <HeroSlides />
-        <div className="relative mx-auto flex min-h-[620px] max-w-6xl flex-col justify-center px-5 py-20 md:min-h-[680px]">
-          <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl">{headline}</h1>
+        <div className="relative mx-auto grid min-h-[620px] max-w-6xl content-center items-center gap-10 px-5 py-20 md:min-h-[680px] lg:grid-cols-[minmax(0,1fr)_440px] lg:py-12 xl:grid-cols-[minmax(0,1fr)_480px]">
+          <div>
+          <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl lg:text-4xl xl:text-5xl">{headline}</h1>
           <p className="mt-6 max-w-2xl text-lg text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
-            Many companies have paid for training that did not match what was promised. At SPS every programme is customised to your team, and it always starts with your real business needs. We measure the results after, so you can see what changed.
+            Training customised to your team's real needs, with results measured after.
           </p>
-          <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:gap-7">
+          <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:flex-wrap sm:gap-x-7">
             {["We assess your team's needs first", "Practical, not just theory", "We reply within minutes"].map((c) => (
               <li key={c} className="flex items-center gap-2 font-medium">
                 <Check className="h-5 w-5 text-highlight" />
@@ -411,7 +409,7 @@ function Index() {
               </li>
             ))}
           </ul>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:whitespace-nowrap">
             <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
               Request a proposal
             </button>
@@ -441,6 +439,10 @@ function Index() {
               Call now
             </a>
           </div>
+          </div>
+          <div className="hidden lg:block">
+            <LeadForm topic={topic} id="proposal-form-hero" compact />
+          </div>
         </div>
       </section>
 
@@ -453,6 +455,24 @@ function Index() {
           </p>
         </div>
         <ReviewMarquee topic={topicKey} />
+      </section>
+
+      {/* Phones and tablets: the form is the third block, because Clarity showed visitors rarely scroll far.
+          On wide screens it sits beside the headline in the hero instead. */}
+      <section id="contact" className="scroll-mt-20 bg-[oklch(0.18_0.03_262)] py-20 lg:hidden">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1fr_1fr]">
+          <div className="text-white">
+            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-highlight">
+              Contact us
+            </p>
+            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Tell us what your team needs.</h2>
+            <p className="mt-5 text-lg text-white/80">We design a training programme built around your goals and reply within minutes during working hours.</p>
+            <p className="mt-6 text-white/80">
+              Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
+            </p>
+          </div>
+          <LeadForm topic={topic} />
+        </div>
       </section>
 
       {/* Our experience in numbers */}
@@ -473,23 +493,6 @@ function Index() {
               </div>
             ))}
           </dl>
-        </div>
-      </section>
-
-      {/* Form high on the page: Clarity showed mobile visitors rarely scroll past 35% */}
-      <section id="contact" className="scroll-mt-20 bg-[oklch(0.18_0.03_262)] py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1fr_1fr]">
-          <div className="text-white">
-            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-highlight">
-              Contact us
-            </p>
-            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Tell us what your team needs.</h2>
-            <p className="mt-5 text-lg text-white/80">We design a training programme built around your goals and reply within minutes during working hours.</p>
-            <p className="mt-6 text-white/80">
-              Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
-            </p>
-          </div>
-          <LeadForm topic={topic} />
         </div>
       </section>
 

@@ -7,8 +7,8 @@ import {
   clarityEvent,
   emailError,
   nameError,
-  isValidUaePhone,
-  PHONE_DISPLAY,
+  isValidPhone,
+  PHONE_DISPLAY, PHONE_ERROR,
   leadQuality,
   pushEvent,
   readAttribution,
@@ -30,7 +30,7 @@ const SEND_WAIT_MS = 4000;
 const inputCls =
   "w-full rounded-lg border border-input bg-card px-3 py-2.5 text-[15px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
-export function LeadForm({ topic, id = "proposal-form" }: { topic: string; id?: string }) {
+export function LeadForm({ topic, id = "proposal-form", compact = false }: { topic: string; id?: string; compact?: boolean }) {
   const [v, setV] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitError, setSubmitError] = useState("");
@@ -53,7 +53,7 @@ export function LeadForm({ topic, id = "proposal-form" }: { topic: string; id?: 
     for (const k of req) if (!v[k].trim() || v[k].trim() === "+971") e[k] = "Required";
     if (!e.full_name && nameError(v.full_name)) e.full_name = nameError(v.full_name);
     if (!e.work_email && emailError(v.work_email)) e.work_email = emailError(v.work_email);
-    if (!e.phone && !isValidUaePhone(v.phone)) e.phone = "Please enter a valid UAE number, e.g. +971 50 123 4567";
+    if (!e.phone && !isValidPhone(v.phone)) e.phone = PHONE_ERROR;
     setErrors(e);
     const bad = Object.keys(e);
     if (bad.length) {
@@ -117,11 +117,11 @@ export function LeadForm({ topic, id = "proposal-form" }: { topic: string; id?: 
   return (
     <form id={id} onSubmit={onSubmit} noValidate className="scroll-mt-6 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 md:p-7">
       <h2 className="font-display text-2xl text-foreground">Request a training proposal</h2>
-      <div className="mt-5 space-y-4">
+      <div className={compact ? "mt-4 grid grid-cols-2 items-start gap-3" : "mt-5 space-y-4"}>
         {field("full_name", "Full name", <input className={inputCls} value={v.full_name} onChange={set("full_name")} autoComplete="name" />)}
         {field("work_email", "Email", <input type="email" className={inputCls} value={v.work_email} onChange={set("work_email")} autoComplete="email" />)}
         {field("phone", "Mobile or WhatsApp number", <input type="tel" className={inputCls} value={v.phone} onChange={set("phone")} autoComplete="tel" />)}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className={compact ? "contents" : "grid gap-4 sm:grid-cols-2"}>
           {field("company", "Company name", <input className={inputCls} value={v.company} onChange={set("company")} autoComplete="organization" />)}
           {field("company_size", "Company size", select("company_size", COMPANY_SIZES))}
         </div>

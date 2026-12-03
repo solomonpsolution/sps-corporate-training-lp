@@ -3,10 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Phone, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { CourseDetails } from "@/components/sps/CourseDetails";
 import { CourseForm } from "@/components/sps/CourseForm";
 import { COURSES, DEFAULT_COURSE_HEADLINE, courseFor } from "@/lib/courses";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
-import { REVIEWS, type Review } from "@/lib/reviews";
+import { reviewsFor, type Review } from "@/lib/reviews";
 import { ADDRESS, CERT_PHONE_LABEL, CERT_WHATSAPP_LABEL, PHONE_TEL, whatsappHref, whatsappTextForCourse, adsConversion, captureAttribution, noindexMeta, pushEvent } from "@/lib/sps";
 
 const GOOGLE_RATING = "4.9";
@@ -222,11 +223,8 @@ function ReviewCard({ r }: { r: Review }) {
   );
 }
 
-const TOPIC_MATCH: Record<string, Review["topic"]> = { ttt: "ttt", management: "leadership" };
-
 function ReviewMarquee({ topic }: { topic: string }) {
-  const match = TOPIC_MATCH[topic];
-  const row = match ? [...REVIEWS.filter((r) => r.topic === match), ...REVIEWS.filter((r) => r.topic !== match)] : REVIEWS;
+  const row = reviewsFor(topic, true);
   const ref = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -351,6 +349,8 @@ function Courses() {
     setOpen(true);
   };
 
+  const showDetails = () => document.getElementById("course-details")?.scrollIntoView({ behavior: "smooth" });
+
   // Exit popup: laptop and desktop only, once per visit, after 5 seconds on the page.
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -390,12 +390,13 @@ function Courses() {
       {/* Hero with sliding photos */}
       <section className="relative isolate overflow-hidden bg-[oklch(0.18_0.03_262)]">
         <HeroSlides />
-        <div className="relative mx-auto flex min-h-[620px] max-w-6xl flex-col justify-center px-5 py-20 md:min-h-[680px]">
-          <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl">{headline}</h1>
+        <div className="relative mx-auto grid min-h-[620px] max-w-6xl content-center items-center gap-10 px-5 py-20 md:min-h-[680px] lg:grid-cols-[minmax(0,1fr)_400px] lg:py-12 xl:grid-cols-[minmax(0,1fr)_420px]">
+          <div>
+          <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl lg:text-4xl xl:text-5xl">{headline}</h1>
           <p className="mt-6 max-w-2xl text-lg text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
             {current?.intro ?? "PMP, CISA, CISM, CISSP, CFPS, Train the Trainer, communication and management courses. Online or in a classroom in Dubai, led by experienced trainers."}
           </p>
-          <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:gap-7">
+          <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:flex-wrap sm:gap-x-7">
             {[current?.badge ?? "Online or classroom", "Led by expert trainers", "We reply within minutes"].map((c) => (
               <li key={c} className="flex items-center gap-2 font-medium">
                 <Check className="h-5 w-5 text-highlight" />
@@ -403,8 +404,11 @@ function Courses() {
               </li>
             ))}
           </ul>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:whitespace-nowrap">
+            <button
+              onClick={() => (current?.details ? showDetails() : openForm())}
+              className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90"
+            >
               Get course details
             </button>
             <a
@@ -433,6 +437,10 @@ function Courses() {
               Call now
             </a>
           </div>
+          </div>
+          <div className="hidden lg:block">
+            <CourseForm course={topic} id="enquiry-form-hero" />
+          </div>
         </div>
       </section>
 
@@ -445,6 +453,24 @@ function Courses() {
           </p>
         </div>
         <ReviewMarquee topic={topicKey} />
+      </section>
+
+      {/* Phones and tablets: the form is the third block, because Clarity showed visitors rarely scroll far.
+          On wide screens it sits beside the headline in the hero instead. */}
+      <section id="contact" className="scroll-mt-20 bg-[oklch(0.18_0.03_262)] py-20 lg:hidden">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1fr_1fr]">
+          <div className="text-white">
+            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-highlight">
+              Contact us
+            </p>
+            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Ask about the next batch.</h2>
+            <p className="mt-5 text-lg text-white/80">Tell us the course you want. We reply with dates, timings and format within minutes during working hours.</p>
+            <p className="mt-6 text-white/80">
+              Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
+            </p>
+          </div>
+          <CourseForm course={topic} />
+        </div>
       </section>
 
       {/* Our experience in numbers */}
@@ -468,22 +494,7 @@ function Courses() {
         </div>
       </section>
 
-      {/* Form high on the page: Clarity showed mobile visitors rarely scroll past 35% */}
-      <section id="contact" className="scroll-mt-20 bg-[oklch(0.18_0.03_262)] py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1fr_1fr]">
-          <div className="text-white">
-            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-highlight">
-              Contact us
-            </p>
-            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Ask about the next batch.</h2>
-            <p className="mt-5 text-lg text-white/80">Tell us the course you want. We reply with dates, timings and format within minutes during working hours.</p>
-            <p className="mt-6 text-white/80">
-              Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
-            </p>
-          </div>
-          <CourseForm course={topic} />
-        </div>
-      </section>
+      {current?.details && <CourseDetails title={current.name} details={current.details} onAsk={() => openForm(current.name)} />}
 
       {/* Why SPS */}
       <section id="why" className="scroll-mt-20 bg-card py-20" style={{ contentVisibility: "auto" }}>

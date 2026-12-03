@@ -54,3 +54,21 @@ export const REVIEWS: Review[] = [
   {"name": "Premalatha T.", "date": "Jul 2023", "topic": "leadership", "text": "Professional and creative team with great customer focus and quality delivery. Experts in people management."},
   {"name": "Esther G.", "date": "Jul 2023", "topic": "sales", "text": "Solomon People Solutions is a leading provider of comprehensive solutions designed to foster personalised trainings and drive increased sales performance. They are the best to learn from."},
 ];
+
+// What counts as a review about the page's own subject.
+const RELEVANT: Record<string, (r: Review) => boolean> = {
+  pmp: (r) => /project management/i.test(r.text),
+  ttt: (r) => r.topic === "ttt",
+  hr: (r) => r.topic === "ttt",
+  leadership: (r) => r.topic === "leadership",
+  management: (r) => r.topic === "leadership",
+  sales: (r) => r.topic === "sales",
+  communication: (r) => /communication/i.test(r.text),
+};
+
+/** All reviews, with the ones about the page's subject first. Nothing is removed or edited. */
+export function reviewsFor(key: string, generalNext = false): Review[] {
+  const relevant = RELEVANT[key.toLowerCase()];
+  const rank = (r: Review) => (relevant?.(r) ? 0 : generalNext && r.topic === "general" ? 1 : 2);
+  return [...REVIEWS].sort((a, b) => rank(a) - rank(b));
+}
