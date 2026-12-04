@@ -25,7 +25,7 @@ export function CourseDetails({ title, details, onAsk }: { title: string; detail
             </AccordionItem>
           ))}
         </Accordion>
-        <p className="mt-8 text-muted-foreground">Course fee and next batch dates: ask us and we will share them.</p>
+        <p className="mt-8 text-muted-foreground">Course fee and next batch dates: ask us and we will share them. Pay in instalments with Tabby or Tamara.</p>
         <button onClick={onAsk} className="mt-4 rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
           Ask for the current fee
         </button>

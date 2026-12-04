@@ -40,6 +40,7 @@ const CREDENTIALS = [
 const FAQS = [
   ["When does the next batch start?", "Batches run through the year. Send an enquiry or WhatsApp us and we'll share the next dates and timings."],
   ["Can I study online?", "Yes. Most courses are available online or in a classroom in Dubai. Tell us which suits you."],
+  ["Can I pay in instalments?", "Yes, with Tabby or Tamara, subject to their approval and terms. Send an enquiry or WhatsApp us for details."],
   ["Do I get a certificate?", "Train the Trainer and Certified Training Function Manager are CPD UK accredited. For PMP, CISA, CISM, CISSP and CFPS, our training prepares you for the official exam, and the certification is awarded by the exam body when you pass."],
   ["Who are the trainers?", "Experienced trainers led by Solomon Vijayanand, a CPD Certified Master Trainer with 30+ years in training."],
   ["How soon will you reply?", "We reply to your enquiry within minutes during working hours."],
@@ -397,7 +398,7 @@ function Courses() {
             {current?.intro ?? "PMP, CISA, CISM, CISSP, CFPS, Train the Trainer, communication and management courses. Online or in a classroom in Dubai, led by experienced trainers."}
           </p>
           <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:flex-wrap sm:gap-x-7">
-            {[current?.badge ?? "Online or classroom", "Led by expert trainers", "We reply within minutes"].map((c) => (
+            {[current?.badge ?? "Online or classroom", "Led by expert trainers", "We reply within minutes", "Pay in instalments with Tabby or Tamara"].map((c) => (
               <li key={c} className="flex items-center gap-2 font-medium">
                 <Check className="h-5 w-5 text-highlight" />
                 {c}
