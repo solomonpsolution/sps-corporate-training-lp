@@ -14,7 +14,6 @@ const GOOGLE_REVIEWS = "476";
 // [file, width, height]
 const SLIDES = [
   ["SPS-2.webp", 567, 426],
-  ["SPS-1.webp", 563, 461],
   ["SPS-3.webp", 593, 400],
 ] as const;
 
@@ -108,7 +107,7 @@ function Stars() {
 
 function HeroSlides() {
   const [active, setActive] = useState(0);
-  // Only the first photo is in the initial HTML; the other two are added after the
+  // Only the first photo is in the initial HTML; the other photo is added after the
   // page has loaded, so they don't compete with the first one on slow phones.
   const [showRest, setShowRest] = useState(false);
   useEffect(() => {
@@ -361,8 +360,15 @@ function Index() {
     if (!window.matchMedia("(pointer: fine)").matches) return;
     let armed = false;
     const timer = setTimeout(() => (armed = true), 5000);
+    // Never interrupt someone who has already started filling in a form.
+    let started = false;
+    const onStart = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest("form")) started = true;
+    };
+    document.addEventListener("focusin", onStart);
+    document.addEventListener("input", onStart);
     const onLeave = (e: MouseEvent) => {
-      if (!armed || e.relatedTarget || e.clientY > 0) return;
+      if (!armed || started || e.relatedTarget || e.clientY > 0) return;
       try {
         if (sessionStorage.getItem("sps_exit_shown")) return;
         sessionStorage.setItem("sps_exit_shown", "1");
@@ -373,6 +379,8 @@ function Index() {
     document.addEventListener("mouseout", onLeave);
     return () => {
       clearTimeout(timer);
+      document.removeEventListener("focusin", onStart);
+      document.removeEventListener("input", onStart);
       document.removeEventListener("mouseout", onLeave);
     };
   }, []);
