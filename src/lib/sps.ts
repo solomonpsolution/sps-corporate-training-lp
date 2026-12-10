@@ -217,8 +217,8 @@ export async function sendLeadToZoho(lead: Record<string, string>) {
  * Brochure requests are tagged with Channel = "brochure" so they can be told apart from enquiries.
  */
 const ZOHO_COURSE_KEYS = {
-  xnQsjsdp: "c1d4d99ed3885452e6cae1c04633fde7fc086c823fae0893de764688139e6906",
-  xmIwtLD: "2dcea2acf9087c695bd31548a763b8bf567f31bceb7354a47ecc9fc252304990e7aa249be09d868bc220b13bd575b7fb",
+  xnQsjsdp: "52100c5b63e01198bd6f6aecb05aa1b4ff271692fec19b8b8e04ad4527c7116c",
+  xmIwtLD: "71eb4e404f44298062801b8e25620200e759366e1f8de84e67a42a85a7daa3c31e25011428ebb30e316363b4bff27bd4",
   actionType: "TGVhZHM=",
 };
 
@@ -229,11 +229,11 @@ export async function sendCourseLeadToZoho(lead: Record<string, string>, brochur
     "Last Name": lead["full_name"] ?? "",
     Email: lead["email"] ?? "",
     Phone: lead["phone"] ?? "",
-    Designation: lead["course"] ?? "",
+    LEADCF29: lead["course"] ?? "", // Course Interest (text field)
     "Lead Source": "Google Ads",
     "Lead Status": "Not Contacted",
-    LEADCF22: "New",
-    LEADCF15: brochure ? "brochure" : "form",
+    LEADCF22: "New", // Lead Stage
+    LEADCF26: brochure ? "Brochure Request" : "Form", // Channel pick list
   });
   await fetch(ZOHO_LEAD_URL, { method: "POST", mode: "no-cors", body });
 }
