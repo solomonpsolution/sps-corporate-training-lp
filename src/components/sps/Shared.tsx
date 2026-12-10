@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { COURSES } from "@/lib/courses";
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_TEXT_CORPORATE, WHATSAPP_URL, whatsappHref, whatsappTextForCourse, adsConversion, pageLabels, pushEvent, setEnhancedUserData } from "@/lib/sps";
+import { CERT_BROCHURE_LABEL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_TEXT_CORPORATE, WHATSAPP_URL, whatsappHref, whatsappTextForCourse, adsConversion, pageLabels, pushEvent, setEnhancedUserData } from "@/lib/sps";
 
 export function Logo() {
   return (
@@ -24,8 +24,10 @@ export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) 
   );
 }
 
-export function WhatsAppButton({ floating = false }: { floating?: boolean }) {
-  const cls = floating
+export function WhatsAppButton({ floating = false, label }: { floating?: boolean; label?: string }) {
+  const cls = floating && label
+    ? "fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-whatsapp px-5 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg"
+    : floating
     ? "fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-primary-foreground shadow-lg md:hidden"
     : "inline-flex items-center gap-2 rounded-full bg-whatsapp px-5 py-3 font-semibold text-primary-foreground";
   return (
@@ -47,6 +49,12 @@ export function WhatsAppButton({ floating = false }: { floating?: boolean }) {
     >
       <WhatsAppIcon className={floating ? "h-7 w-7" : "h-5 w-5"} />
       {!floating && "Chat on WhatsApp"}
+      {floating && label && (
+        <>
+          {label}
+          <span aria-hidden className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-red-600" />
+        </>
+      )}
     </a>
   );
 }
@@ -63,7 +71,9 @@ export function PhoneLink({ className = "" }: { className?: string }) {
 }
 
 /** Thank-you page: fires the Google Ads lead conversion once per real submission. */
+/** Fires the thank-you conversion. Returns true when the visitor asked for the brochure. */
 export function useThankYouEvent() {
+  const [brochure, setBrochure] = useState(false);
   useEffect(() => {
     let stored: Record<string, unknown> = {};
     try {
@@ -78,8 +88,11 @@ export function useThankYouEvent() {
       company_size: stored["company_size"],
     });
     setEnhancedUserData(stored["email"], stored["phone"]);
-    adsConversion(pageLabels().lead);
+    const isBrochure = stored["request_type"] === "brochure";
+    setBrochure(isBrochure);
+    adsConversion(isBrochure && CERT_BROCHURE_LABEL ? CERT_BROCHURE_LABEL : pageLabels().lead);
   }, []);
+  return brochure;
 }
 
 export function SimpleShell({ children }: { children: React.ReactNode }) {

@@ -16,10 +16,10 @@ export const Route = createFileRoute("/courses-thankyou")({
 });
 
 function CoursesThankYou() {
-  useThankYouEvent();
+  const brochure = useThankYouEvent();
   return (
     <SimpleShell>
-      <h1 className="mt-10 font-display text-3xl leading-tight md:text-4xl">Thank you, our team will reply within minutes during working hours.</h1>
+      <h1 className="mt-10 font-display text-3xl leading-tight md:text-4xl">{brochure ? "Thank you, your brochure is on its way to your email." : "Thank you, our team will reply within minutes during working hours."}</h1>
       <div className="mt-8"><WhatsAppButton /></div>
     </SimpleShell>
   );

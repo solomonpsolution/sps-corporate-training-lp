@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { COURSE_OPTIONS } from "@/lib/courses";
-import { adSource, clarityEvent, emailError, nameError, isValidPhone, PHONE_DISPLAY, PHONE_ERROR, pushEvent, readAttribution, sendLeadEmail } from "@/lib/sps";
+import { adSource, clarityEvent, emailError, nameError, isValidPhone, PHONE_DISPLAY, PHONE_ERROR, pushEvent, readAttribution, sendCourseLeadToZoho, sendLeadEmail } from "@/lib/sps";
 
 const empty = { full_name: "", email: "", phone: "+971 ", course: "" };
 type Values = typeof empty;
@@ -11,7 +11,7 @@ const SEND_WAIT_MS = 4000;
 const inputCls =
   "w-full rounded-lg border border-input bg-card px-3 py-2.5 text-[15px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
-export function CourseForm({ course, id = "enquiry-form" }: { course: string; id?: string }) {
+export function CourseForm({ course, id = "enquiry-form", brochure = false }: { course: string; id?: string; brochure?: boolean }) {
   const [v, setV] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitError, setSubmitError] = useState("");
@@ -52,6 +52,7 @@ export function CourseForm({ course, id = "enquiry-form" }: { course: string; id
     const attr = readAttribution();
     const sending = sendLeadEmail({
       ...v,
+      ...(brochure ? { request_type: "Brochure download" } : {}),
       email: v.email.trim(),
       ad_source: adSource(attr),
       ...attr,
@@ -59,11 +60,13 @@ export function CourseForm({ course, id = "enquiry-form" }: { course: string; id
       submitted_at: new Date().toLocaleString("en-GB", { timeZone: "Asia/Dubai" }),
     });
     sending.catch(() => {});
+    // Also save the enquiry in Zoho. Its failure must not block the enquiry email.
+    sendCourseLeadToZoho({ ...v, email: v.email.trim() }, brochure).catch(() => {});
     const slow = new Promise<"slow">((r) => setTimeout(() => r("slow"), SEND_WAIT_MS));
     try {
       await Promise.race([sending, slow]);
       pushEvent({ event: "generate_lead", course: v.course });
-      sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: v.course, email: v.email.trim(), phone: v.phone }));
+      sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: v.course, email: v.email.trim(), phone: v.phone, request_type: brochure ? "brochure" : "" }));
       navigate({ to: "/courses-thankyou" });
     } catch {
       setSubmitError(`Sorry, we couldn't send your enquiry. Please try again, or call us on ${PHONE_DISPLAY}. Your details are still here.`);
@@ -81,7 +84,8 @@ export function CourseForm({ course, id = "enquiry-form" }: { course: string; id
 
   return (
     <form id={id} onSubmit={onSubmit} noValidate className="scroll-mt-6 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 md:p-7">
-      <h2 className="font-display text-2xl text-foreground">Enquire about this course</h2>
+      <h2 className="font-display text-2xl text-foreground">{brochure ? "Get the brochure by email" : "Enquire about this course"}</h2>
+      {brochure && <p className="mt-2 text-sm text-muted-foreground">We will send the brochure to your email, with the course details, batch dates and fee.</p>}
       <div className="mt-5 space-y-4">
         {field("full_name", "Full name", <input className={inputCls} value={v.full_name} onChange={set("full_name")} autoComplete="name" />)}
         {field("email", "Email", <input type="email" className={inputCls} value={v.email} onChange={set("email")} autoComplete="email" />)}
@@ -103,7 +107,7 @@ export function CourseForm({ course, id = "enquiry-form" }: { course: string; id
         disabled={loading}
         className="mt-5 w-full rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
       >
-        {loading ? "Sending…" : "Get course details"}
+        {loading ? "Sending…" : brochure ? "Email me the brochure" : "Get course details"}
       </button>
       <p className="mt-3 text-center text-sm text-muted-foreground">We reply within minutes during working hours.</p>
     </form>

@@ -10,6 +10,7 @@ export const GOOGLE_ADS_PHONE_LABEL = "R-RcCM6NoLYdEIWevrkD"; // SPS NEW CT LP -
 export const CERT_LEAD_LABEL = "v5FjCIiEnr8dEIWevrkD"; // SPS CERT LP - FORM SUBMIT
 export const CERT_WHATSAPP_LABEL = "B26pCIuEnr8dEIWevrkD"; // SPS CERT LP - WHATSAPP CLICK
 export const CERT_PHONE_LABEL = "SCv1CI6Enr8dEIWevrkD"; // SPS CERT LP - PHONE CLICK
+export const CERT_BROCHURE_LABEL = "Mk-xCM-tuMYdEIWevrkD"; // SPS CERT LP - BROCHURE REQUEST (primary)
 
 /** Conversion labels for the page the visitor is on. */
 export function pageLabels() {
@@ -158,7 +159,7 @@ async function postLead(to: string, cc: string, lead: Record<string, string>) {
     // keepalive lets the request finish even if the visitor closes the tab.
     keepalive: true,
     body: JSON.stringify({
-      _subject: lead["course"] ? `New course enquiry: ${lead["course"]} (${lead["full_name"] ?? ""})` : `New training lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})`,
+      _subject: lead["request_type"] ? `Brochure request: ${lead["course"] ?? ""} (${lead["full_name"] ?? ""})` : lead["course"] ? `New course enquiry: ${lead["course"]} (${lead["full_name"] ?? ""})` : `New training lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})`,
       _template: "table",
       _captcha: "false",
       ...(cc ? { _cc: cc } : {}),
@@ -176,6 +177,63 @@ export async function sendLeadEmail(lead: Record<string, string>) {
     // Main inbox not activated yet or temporarily failing: send to the backup inbox instead.
     await postLead(LEAD_CC, `${LEAD_EMAIL},${LEAD_CC_TEAM}`, lead);
   }
+}
+
+/**
+ * Saves the Corporate enquiry as a lead in Zoho CRM (Web-to-Lead form "Corporate Enquiry").
+ * Sent alongside the enquiry email; a failure here does not stop the email or the thank-you page.
+ * The keys below are the public identifiers of the Zoho form, as in its embed code.
+ */
+const ZOHO_LEAD_URL = "https://crm.zoho.com/crm/WebToLeadForm";
+const ZOHO_FORM_KEYS = {
+  xnQsjsdp: "cb2317fc1d1cd6ba1bf0778b59f59ef327c5e05e4e10acdc9cdf67069d5dc324",
+  xmIwtLD: "2039f50a5bab32f4d41ff8a742c6c7f583af29b2254c0d585da3289dfefae9793c285ef201849bb3aa5094e1ff57a7a8",
+  actionType: "TGVhZHM=",
+};
+
+export async function sendLeadToZoho(lead: Record<string, string>) {
+  const body = new URLSearchParams({
+    ...ZOHO_FORM_KEYS,
+    returnURL: "https://www.solomonpeoplesolutions.com/corporate-training-lp/thankyou",
+    "Last Name": lead["full_name"] ?? "",
+    Email: lead["work_email"] ?? "",
+    Phone: lead["phone"] ?? "",
+    Company: lead["company"] ?? "",
+    "No of Employees": lead["company_size"] ?? "",
+    Designation: lead["training_topic"] ?? "",
+    "Lead Source": "Google Ads",
+    "Lead Status": "Not Contacted",
+    LEADCF22: "New",
+    LEADCF15: "form",
+  });
+  // no-cors: the browser cannot read Zoho's reply, but the lead is still received.
+  await fetch(ZOHO_LEAD_URL, { method: "POST", mode: "no-cors", body });
+}
+
+/**
+ * Saves a course enquiry (PMP and certifications pages) as a lead in Zoho CRM ("Course Enquiry" form).
+ * Brochure requests are tagged with Channel = "brochure" so they can be told apart from enquiries.
+ */
+const ZOHO_COURSE_KEYS = {
+  xnQsjsdp: "c1d4d99ed3885452e6cae1c04633fde7fc086c823fae0893de764688139e6906",
+  xmIwtLD: "2dcea2acf9087c695bd31548a763b8bf567f31bceb7354a47ecc9fc252304990e7aa249be09d868bc220b13bd575b7fb",
+  actionType: "TGVhZHM=",
+};
+
+export async function sendCourseLeadToZoho(lead: Record<string, string>, brochure: boolean) {
+  const body = new URLSearchParams({
+    ...ZOHO_COURSE_KEYS,
+    returnURL: "https://www.solomonpeoplesolutions.com/corporate-training-lp/courses-thankyou",
+    "Last Name": lead["full_name"] ?? "",
+    Email: lead["email"] ?? "",
+    Phone: lead["phone"] ?? "",
+    Designation: lead["course"] ?? "",
+    "Lead Source": "Google Ads",
+    "Lead Status": "Not Contacted",
+    LEADCF22: "New",
+    LEADCF15: brochure ? "brochure" : "form",
+  });
+  await fetch(ZOHO_LEAD_URL, { method: "POST", mode: "no-cors", body });
 }
 
 /** Sends a Google Ads conversion for the given label, if the tag is loaded. */

@@ -13,6 +13,7 @@ import {
   pushEvent,
   readAttribution,
   sendLeadEmail,
+  sendLeadToZoho,
 } from "@/lib/sps";
 
 const empty = {
@@ -71,7 +72,7 @@ export function LeadForm({ topic, id = "proposal-form", compact = false }: { top
     setLoading(true);
     const quality = leadQuality(v.company_size);
     const attr = readAttribution();
-    const sending = sendLeadEmail({
+    const lead = {
       ...v,
       work_email: v.work_email.trim(),
       lead_quality: quality,
@@ -79,7 +80,10 @@ export function LeadForm({ topic, id = "proposal-form", compact = false }: { top
       ...attr,
       page_url: window.location.href,
       submitted_at: new Date().toLocaleString("en-GB", { timeZone: "Asia/Dubai" }),
-    });
+    };
+    const sending = sendLeadEmail(lead);
+    // Also save the lead in Zoho. Its failure must not block the enquiry email.
+    sendLeadToZoho(lead).catch(() => {});
     // FormSubmit can take up to a minute to reply. Wait at most SEND_WAIT_MS:
     // a quick failure still shows the error, a slow send carries on in the background
     // (the thank-you page is a client-side route, so the request is not cancelled).
