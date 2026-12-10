@@ -191,6 +191,16 @@ const ZOHO_FORM_KEYS = {
   actionType: "TGVhZHM=",
 };
 
+// Zoho's "No of Employees" accepts numbers only; text such as "1 to 50" makes Zoho drop the lead silently.
+// Send the top of the chosen range. The enquiry email still shows the exact range.
+const ZOHO_COMPANY_SIZE: Record<string, string> = {
+  "1 to 50": "50",
+  "51 to 200": "200",
+  "201 to 500": "500",
+  "501 to 1,000": "1000",
+  "1,000+": "1001",
+};
+
 export async function sendLeadToZoho(lead: Record<string, string>) {
   const body = new URLSearchParams({
     ...ZOHO_FORM_KEYS,
@@ -199,7 +209,7 @@ export async function sendLeadToZoho(lead: Record<string, string>) {
     Email: lead["work_email"] ?? "",
     Phone: lead["phone"] ?? "",
     Company: lead["company"] ?? "",
-    "No of Employees": lead["company_size"] ?? "",
+    "No of Employees": ZOHO_COMPANY_SIZE[lead["company_size"] ?? ""] ?? "",
     Designation: lead["training_topic"] ?? "",
     "Lead Source": "Google Ads",
     "Lead Status": "Not Contacted",
