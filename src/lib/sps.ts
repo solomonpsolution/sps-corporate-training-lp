@@ -186,19 +186,9 @@ export async function sendLeadEmail(lead: Record<string, string>) {
  */
 const ZOHO_LEAD_URL = "https://crm.zoho.com/crm/WebToLeadForm";
 const ZOHO_FORM_KEYS = {
-  xnQsjsdp: "cb2317fc1d1cd6ba1bf0778b59f59ef327c5e05e4e10acdc9cdf67069d5dc324",
-  xmIwtLD: "2039f50a5bab32f4d41ff8a742c6c7f583af29b2254c0d585da3289dfefae9793c285ef201849bb3aa5094e1ff57a7a8",
+  xnQsjsdp: "7d4d2ed27bf8dd6efeaa0690fd985401a5fe82b3ef4d557dd588a556b4fa89f7",
+  xmIwtLD: "98f36736fbbae45cd39910741197695f7e0587f18a998acc1441005c74d384de8d92f1ffd23eedc2320db409fc061224",
   actionType: "TGVhZHM=",
-};
-
-// Zoho's "No of Employees" accepts numbers only; text such as "1 to 50" makes Zoho drop the lead silently.
-// Send the top of the chosen range. The enquiry email still shows the exact range.
-const ZOHO_COMPANY_SIZE: Record<string, string> = {
-  "1 to 50": "50",
-  "51 to 200": "200",
-  "201 to 500": "500",
-  "501 to 1,000": "1000",
-  "1,000+": "1001",
 };
 
 export async function sendLeadToZoho(lead: Record<string, string>) {
@@ -209,12 +199,14 @@ export async function sendLeadToZoho(lead: Record<string, string>) {
     Email: lead["work_email"] ?? "",
     Phone: lead["phone"] ?? "",
     Company: lead["company"] ?? "",
-    "No of Employees": ZOHO_COMPANY_SIZE[lead["company_size"] ?? ""] ?? "",
-    Designation: lead["training_topic"] ?? "",
+    // Company Size pick list: its options match COMPANY_SIZES exactly ("1 to 50", ..., "1,000+").
+    LEADCF27: lead["company_size"] ?? "",
+    // Training Topic (text field).
+    LEADCF28: lead["training_topic"] ?? "",
     "Lead Source": "Google Ads",
     "Lead Status": "Not Contacted",
-    LEADCF22: "New",
-    LEADCF15: "form",
+    LEADCF22: "New", // Lead Stage
+    LEADCF26: "Form", // Channel pick list: Form / WhatsApp / Phone Call / Brochure Request
   });
   // no-cors: the browser cannot read Zoho's reply, but the lead is still received.
   await fetch(ZOHO_LEAD_URL, { method: "POST", mode: "no-cors", body });
