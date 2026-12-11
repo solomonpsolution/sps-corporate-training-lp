@@ -184,10 +184,15 @@ export async function sendLeadEmail(lead: Record<string, string>) {
  * Sent alongside the enquiry email; a failure here does not stop the email or the thank-you page.
  * The keys below are the public identifiers of the Zoho form, as in its embed code.
  */
+/** The Google Ads keyword from the ad link (utm_term), if the ad passed one. */
+function searchKeyword(): string {
+  return readAttribution()["utm_term"] ?? "";
+}
+
 const ZOHO_LEAD_URL = "https://crm.zoho.com/crm/WebToLeadForm";
 const ZOHO_FORM_KEYS = {
-  xnQsjsdp: "7d4d2ed27bf8dd6efeaa0690fd985401a5fe82b3ef4d557dd588a556b4fa89f7",
-  xmIwtLD: "98f36736fbbae45cd39910741197695f7e0587f18a998acc1441005c74d384de8d92f1ffd23eedc2320db409fc061224",
+  xnQsjsdp: "aeb3ad99e83266b1f2dff09d0df77a98de2d930c1038f6d295539ebf08e75ef4",
+  xmIwtLD: "e5f67b7ac8f2f5c1c8e17f5531b0ead5526dab96d60201b5a5354ef95b00e2ab8162c65ca8b8ac1bdb7e688307a00034",
   actionType: "TGVhZHM=",
 };
 
@@ -207,6 +212,8 @@ export async function sendLeadToZoho(lead: Record<string, string>) {
     "Lead Status": "Not Contacted",
     LEADCF22: "New", // Lead Stage
     LEADCF26: "Form", // Channel pick list: Form / WhatsApp / Phone Call / Brochure Request
+    LEADCF31: "Corporate Training", // Campaign pick list: Corporate Training / PMP / Certifications
+    LEADCF30: searchKeyword(), // Search Keyword (text field)
   });
   // no-cors: the browser cannot read Zoho's reply, but the lead is still received.
   await fetch(ZOHO_LEAD_URL, { method: "POST", mode: "no-cors", body });
@@ -217,8 +224,8 @@ export async function sendLeadToZoho(lead: Record<string, string>) {
  * Brochure requests are tagged with Channel = "brochure" so they can be told apart from enquiries.
  */
 const ZOHO_COURSE_KEYS = {
-  xnQsjsdp: "52100c5b63e01198bd6f6aecb05aa1b4ff271692fec19b8b8e04ad4527c7116c",
-  xmIwtLD: "71eb4e404f44298062801b8e25620200e759366e1f8de84e67a42a85a7daa3c31e25011428ebb30e316363b4bff27bd4",
+  xnQsjsdp: "6777d71e45c1fe3231e6f3c8e34da03c37f9ecceaab499aaafbd218eed8277f5",
+  xmIwtLD: "c99bdd2dead5c2126f85379f566028520655413decaa59fd17e1c59ed9618806bce1fcd0364e4dae102fa081c8e1d7bc",
   actionType: "TGVhZHM=",
 };
 
@@ -234,6 +241,8 @@ export async function sendCourseLeadToZoho(lead: Record<string, string>, brochur
     "Lead Status": "Not Contacted",
     LEADCF22: "New", // Lead Stage
     LEADCF26: brochure ? "Brochure Request" : "Form", // Channel pick list
+    LEADCF31: (lead["course"] ?? "").startsWith("PMP") ? "PMP" : "Certifications", // Campaign pick list
+    LEADCF30: searchKeyword(), // Search Keyword (text field)
   });
   await fetch(ZOHO_LEAD_URL, { method: "POST", mode: "no-cors", body });
 }
