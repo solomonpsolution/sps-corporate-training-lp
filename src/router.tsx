@@ -1,10 +1,7 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
-  const queryClient = new QueryClient();
-
   const router = createRouter({
     routeTree,
     // The page lives at /corporate-training-lp. The main website proxies it and
@@ -20,7 +17,6 @@ export const getRouter = () => {
         return url;
       },
     },
-    context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
   });

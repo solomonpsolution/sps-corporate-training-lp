@@ -1,14 +1,13 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
 
 import { CLARITY_ID, GOOGLE_ADS_ID, GTM_ID } from "../lib/sps";
@@ -74,11 +73,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 const FONT_CSS =
   "https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;500;600;700&display=swap";
 
-// Inline helper: run fn once the page has finished loading (or right away if it already has).
+// Inline helper: run fn once the page has loaded and painted its first frame (at most 1 s
+// after load, in case the tab is in the background and frames are paused).
 const AFTER_LOAD =
-  "(function(fn){if(document.readyState==='complete')fn();else window.addEventListener('load',fn,{once:true});})";
+  "(function(fn){var done=0;function run(){if(!done){done=1;fn();}}function later(){requestAnimationFrame(function(){setTimeout(run,0);});setTimeout(run,1000);}if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});})";
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -93,14 +93,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", type: "image/png", href: "/corporate-training-lp/favicon.png" },
       // Start downloading the first hero photo (the largest visible element) right away.
-      { rel: "preload", as: "image", href: "/corporate-training-lp/SPS-2.webp", type: "image/webp", fetchPriority: "high" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      // Fonts: fetched early but applied without blocking the first paint (see FONT_CSS script below).
-      { rel: "preload", as: "style", href: FONT_CSS },
+      {
+        rel: "preload",
+        as: "image",
+        href: "/corporate-training-lp/SPS-2.webp",
+        type: "image/webp",
+        fetchPriority: "high",
+      },
     ],
     scripts: [
-      { children: `(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='${FONT_CSS}';document.head.appendChild(l);})();` },
+      // Fonts load after the page has loaded, so they don't compete with the first paint.
+      {
+        children: `${AFTER_LOAD}(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='${FONT_CSS}';document.head.appendChild(l);});`,
+      },
       ...(GTM_ID
         ? [
             {
@@ -160,12 +165,10 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-    </QueryClientProvider>
-  );
+  // Tells the early script in server.ts that the app is running and handles clicks itself.
+  useEffect(() => {
+    (window as unknown as { __spsReady?: boolean }).__spsReady = true;
+  }, []);
+  // Required: nested routes render here. Removing <Outlet /> breaks all child routes.
+  return <Outlet />;
 }
