@@ -7,6 +7,7 @@ export type Course = {
   intro: string;
   points: readonly string[];
   badge?: string;
+  eligibility?: string; // short "who can take the exam" line shown in the first screen
   details?: CourseDetailsContent;
 };
 
@@ -361,6 +362,52 @@ const MANAGEMENT_DETAILS: CourseDetailsContent = [
   },
 ];
 
+// Taken from the IFMA CFM page on solomonpeoplesolutions.com (read 18 Dec 2026).
+const CFM_DETAILS: CourseDetailsContent = [
+  {
+    title: "What you will learn",
+    intro: "Training aligned with the facility management standards of IFMA, covering:",
+    items: [
+      "Workplace environment: managing effective workplaces, productivity and employee well-being",
+      "Occupant services: delivering effective services and improving service quality and satisfaction",
+      "Health, safety and security: occupant health and safety, emergency preparedness and workplace security",
+      "Buildings, building systems, infrastructure and grounds, including energy, water and waste management",
+      "Risk management, quality management and performance management",
+      "Strategic planning, leadership and change management",
+      "Operational and capital budgeting, procurement, contracting and financial reporting",
+      "Real estate strategies, space management and major projects, from planning to delivery",
+    ],
+  },
+  {
+    title: "Who it is for",
+    items: [
+      "Facility managers and supervisors",
+      "Facility coordinators",
+      "Project facility managers and engineers",
+      "Electrical, HVAC and MEP engineers",
+      "Real estate and project finance professionals",
+      "Safety professionals",
+      "Anyone directly or indirectly involved in facility management",
+    ],
+  },
+  {
+    title: "Requirements for the certification",
+    intro: "To take the CFM exam you need one of these:",
+    items: [
+      "A bachelor's or master's degree in facility management plus 3 years of facility management work experience",
+      "Or 5 years of facility management work experience without a facility management degree",
+      "Internships do not count toward the work experience",
+    ],
+  },
+  {
+    title: "Exam information",
+    items: [
+      "180 multiple choice questions in 240 minutes, in English",
+      "Exam fee: USD 550 for IFMA members, USD 815 for non members",
+    ],
+  },
+];
+
 export const COURSES: readonly Course[] = [
   {
     key: "pmp",
@@ -415,6 +462,16 @@ export const COURSES: readonly Course[] = [
     points: ["Exam preparation for NFPA's CFPS", "For fire protection and safety professionals", "Online or classroom sessions in Dubai"],
     badge: "Exam prep for NFPA's CFPS",
     details: CFPS_DETAILS,
+  },
+  {
+    key: "cfm",
+    name: "CFM Certification (IFMA)",
+    headline: "IFMA CFM certification training in Dubai",
+    intro: "Prepare for IFMA's Certified Facility Manager exam with training for facility managers, FM engineers and operations professionals.",
+    points: ["Exam preparation for IFMA's CFM", "For facility management professionals", "Covers the 180 question, 240 minute CFM exam"],
+    badge: "Exam prep for IFMA's CFM",
+    eligibility: "Who can take the CFM exam: a facility management degree plus 3 years of FM work, or 5 years of FM work without the degree.",
+    details: CFM_DETAILS,
   },
   {
     key: "communication",
