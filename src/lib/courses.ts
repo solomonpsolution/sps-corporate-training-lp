@@ -408,6 +408,42 @@ const CFM_DETAILS: CourseDetailsContent = [
   },
 ];
 
+const CTFM_DETAILS: CourseDetailsContent = [
+  {
+    title: "What you will learn",
+    intro: "A CPD UK approved programme designed by SPS, covering:",
+    items: [
+      "Learning and development strategy, linked to business goals",
+      "Training needs analysis: finding skill and performance gaps",
+      "Training programme design, adult learning and blended learning",
+      "Managing delivery: trainers, vendors, logistics, classroom and virtual",
+      "Competency frameworks and competency based learning",
+      "Measuring training impact and ROI",
+      "Training budgets and cost control",
+      "Learning technology: LMS, e learning, microlearning and AI in learning",
+    ],
+  },
+  {
+    title: "Who it is for",
+    items: [
+      "Training managers and L&D managers",
+      "HR managers, HR business partners and HR executives",
+      "Training coordinators and training officers",
+      "Talent and organisational development specialists",
+      "Corporate trainers and learning consultants",
+      "Professionals moving into an L&D role",
+    ],
+  },
+  {
+    title: "For companies and individuals",
+    items: [
+      "Companies: nominate your training, L&D or HR staff to build a stronger training function",
+      "Individuals: enrol yourself to move from coordinating training to leading it",
+      "Certificate: CPD UK approved",
+    ],
+  },
+];
+
 export const COURSES: readonly Course[] = [
   {
     key: "pmp",
@@ -472,6 +508,16 @@ export const COURSES: readonly Course[] = [
     badge: "Exam prep for IFMA's CFM",
     eligibility: "Who can take the CFM exam: a facility management degree plus 3 years of FM work, or 5 years of FM work without the degree.",
     details: CFM_DETAILS,
+  },
+  {
+    key: "ctfm",
+    name: "CTFM (Certified Training Function Manager)",
+    headline: "Certified Training Function Manager (CTFM) course in Dubai",
+    intro: "Run your company's training like a business function. A CPD UK approved course for training managers, L&D and HR professionals.",
+    points: ["CPD UK approved certificate", "Training needs analysis, budgets and ROI", "For companies nominating staff and for individuals"],
+    badge: "CPD UK approved",
+    eligibility: "Companies nominate their training and HR teams. Individuals can enrol directly.",
+    details: CTFM_DETAILS,
   },
   {
     key: "communication",

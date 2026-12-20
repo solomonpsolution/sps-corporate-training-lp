@@ -403,7 +403,7 @@ function Courses() {
           <div>
           <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl lg:text-4xl xl:text-5xl">{headline}</h1>
           <p className="mt-6 max-w-2xl text-lg text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
-            {current?.intro ?? "PMP, CISA, CISM, CISSP, CFPS, CFM, Train the Trainer, communication and management courses. Online or in a classroom in Dubai, led by experienced trainers."}
+            {current?.intro ?? "PMP, CISA, CISM, CISSP, CFPS, CFM, CTFM, Train the Trainer, communication and management courses. Online or in a classroom in Dubai, led by experienced trainers."}
           </p>
           <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:flex-wrap sm:gap-x-7">
             {[current?.badge ?? "Online or classroom", "Led by expert trainers", "We reply within minutes", "Pay in instalments with Tabby or Tamara"].map((c) => (
