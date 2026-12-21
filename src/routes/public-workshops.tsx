@@ -91,7 +91,7 @@ function Page() {
 
   return (
     <div className="bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border bg-[oklch(0.9_0.015_85)]/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border bg-[oklch(0.86_0.02_82)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <Logo />
           <div className="flex items-center gap-5">
