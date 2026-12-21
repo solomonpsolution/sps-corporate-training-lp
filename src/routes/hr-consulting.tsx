@@ -34,6 +34,7 @@ const C: ServicePageContent = {
     "abu-dhabi": "HR Consultancy for companies in Abu Dhabi and Dubai",
   },
   heroImage: "/corporate-training-lp/services/hero-hr.webp",
+  heroImageShiftRight: true,
   heroImageAlt: "SPS HR consultants in a meeting with a client",
   heroLead: "Grow your business by aligning your HR strategy, structure and people with your goals. We stay with you while the changes go in.",
   // Grouped from the 28 services on solomonpeoplesolutions.com/consulting (read Monday 21 December 2026).

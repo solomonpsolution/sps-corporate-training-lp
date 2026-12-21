@@ -25,8 +25,10 @@ export type ServicePageContent = {
   /** Default H1, and H1 per ?topic= value (one per ad group). */
   headline: string;
   headlines: Record<string, string>;
-  /** Hero photo on the left (public/services/), Tuscan style. */
+  /** Hero photo (public/services/). Fills the banner on laptops, behind a blurred text panel. */
   heroImage: string;
+  /** Laptops: start the photo further right, so people in the middle of the photo are not behind the text panel. */
+  heroImageShiftRight?: boolean;
   heroImageAlt: string;
   /** One line under the H1. */
   heroLead: string;
@@ -107,10 +109,14 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
         </div>
       </header>
 
-      {/* Hero, Tuscan style: photo on the left, text and buttons on the right. The form opens from the buttons. */}
-      <section className="grid bg-[oklch(0.18_0.03_262)] lg:min-h-[520px] lg:grid-cols-2">
-        <img src={c.heroImage} alt={c.heroImageAlt} width={1200} height={800} fetchPriority="high" decoding="async" className="h-40 w-full object-cover sm:h-72 lg:h-full" />
-        <div className="flex flex-col justify-center px-5 py-8 text-white sm:px-10 sm:py-12 lg:px-14 lg:py-10">
+      {/* Hero: photo fills the whole banner on laptops, softly blurred and darkened behind the text on the left (NADIA style).
+          Phones: photo on top, text under it. The form opens from the buttons. */}
+      <section className="relative overflow-hidden bg-[oklch(0.18_0.03_262)] lg:min-h-[560px]">
+        <img src={c.heroImage} alt={c.heroImageAlt} width={1200} height={800} fetchPriority="high" decoding="async" className={`h-40 w-full object-cover sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full ${c.heroImageShiftRight ? "lg:w-[72%] lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]" : "lg:w-full"}`} />
+        {/* Laptops: blur and darken the photo softly from the left, fading out to the right. No hard edge. */}
+        <div aria-hidden className="absolute inset-0 hidden backdrop-blur-md [mask-image:linear-gradient(to_right,black_30%,transparent_62%)] lg:block" />
+        <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(to_right,oklch(0.18_0.03_262/0.92)_0%,oklch(0.18_0.03_262/0.78)_38%,oklch(0.18_0.03_262/0.3)_58%,transparent_75%)] lg:block" />
+        <div className="relative flex flex-col justify-center px-5 py-8 text-white sm:px-10 sm:py-12 lg:min-h-[560px] lg:w-[52%] lg:px-14 lg:py-10">
           {/* Phones: buttons come before the long list of services so they show on the first screen. */}
           <h1 className="order-1 font-display text-3xl leading-tight md:text-5xl lg:text-4xl">{tc(headline)}</h1>
           <p className="order-2 mt-4 max-w-xl text-white/85 sm:mt-5 sm:text-lg">{c.heroLead}</p>
