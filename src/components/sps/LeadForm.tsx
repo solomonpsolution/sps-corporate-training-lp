@@ -32,7 +32,16 @@ const inputCls =
   "w-full rounded-lg border border-input bg-card px-3 py-2.5 text-[15px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 /** enquiryType goes into the lead email subject, e.g. "HR Consulting". */
-export type LeadFormText = { title?: string; topicLabel?: string; topicOptions?: string[]; submitLabel?: string; enquiryType?: string };
+export type LeadFormText = {
+  title?: string;
+  topicLabel?: string;
+  topicOptions?: string[];
+  submitLabel?: string;
+  enquiryType?: string;
+  /** Show a "Company or Individual" switch (public workshops). Individuals skip the company fields. */
+  audienceChoice?: boolean;
+};
+type Audience = "Company" | "Individual";
 
 export function LeadForm({
   topic,
@@ -49,6 +58,8 @@ export function LeadForm({
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [audience, setAudience] = useState<Audience>("Company");
+  const individual = text.audienceChoice === true && audience === "Individual";
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -63,7 +74,9 @@ export function LeadForm({
 
   function validate() {
     const e: typeof errors = {};
-    const req: (keyof Values)[] = ["full_name", "work_email", "phone", "company", "company_size", "training_topic"];
+    const req: (keyof Values)[] = individual
+      ? ["full_name", "work_email", "phone", "training_topic"]
+      : ["full_name", "work_email", "phone", "company", "company_size", "training_topic"];
     for (const k of req) if (!v[k].trim() || v[k].trim() === "+971") e[k] = "Required";
     if (!e.full_name && nameError(v.full_name)) e.full_name = nameError(v.full_name);
     if (!e.work_email && emailError(v.work_email)) e.work_email = emailError(v.work_email);
@@ -83,10 +96,12 @@ export function LeadForm({
     clarityEvent("form_submit_click");
     if (!validate()) return;
     setLoading(true);
-    const quality = leadQuality(v.company_size);
+    const quality = individual ? "standard" : leadQuality(v.company_size);
     const attr = readAttribution();
     const lead = {
       ...v,
+      ...(individual ? { company: "Individual", company_size: "" } : {}),
+      ...(text.audienceChoice ? { enquirer: audience } : {}),
       work_email: v.work_email.trim(),
       lead_quality: quality,
       ...(text.enquiryType ? { enquiry_type: text.enquiryType } : {}),
@@ -135,14 +150,35 @@ export function LeadForm({
   return (
     <form id={id} onSubmit={onSubmit} noValidate className="scroll-mt-6 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 md:p-7">
       <h2 className="font-display text-2xl text-foreground">{text.title ?? "Request a training proposal"}</h2>
+      {text.audienceChoice && (
+        <div role="radiogroup" aria-label="Who is joining?" className="mt-4 grid grid-cols-2 gap-2 rounded-full bg-muted p-1">
+          {(["Company", "Individual"] as const).map((a) => (
+            <button
+              key={a}
+              type="button"
+              role="radio"
+              aria-checked={audience === a}
+              onClick={() => {
+                setAudience(a);
+                setErrors(({ company: _c, company_size: _s, ...rest }) => rest);
+              }}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${audience === a ? "bg-primary text-primary-foreground shadow" : "text-foreground hover:bg-background"}`}
+            >
+              {a}
+            </button>
+          ))}
+        </div>
+      )}
       <div className={compact ? "mt-4 grid grid-cols-2 items-start gap-3" : "mt-5 space-y-4"}>
         {field("full_name", "Full name", <input className={inputCls} value={v.full_name} onChange={set("full_name")} autoComplete="name" />)}
         {field("work_email", "Email", <input type="email" className={inputCls} value={v.work_email} onChange={set("work_email")} autoComplete="email" />)}
         {field("phone", "Mobile or WhatsApp number", <input type="tel" className={inputCls} value={v.phone} onChange={set("phone")} autoComplete="tel" />)}
-        <div className={compact ? "contents" : "grid gap-4 sm:grid-cols-2"}>
-          {field("company", "Company name", <input className={inputCls} value={v.company} onChange={set("company")} autoComplete="organization" />)}
-          {field("company_size", "Company size", select("company_size", COMPANY_SIZES))}
-        </div>
+        {!individual && (
+          <div className={compact ? "contents" : "grid gap-4 sm:grid-cols-2"}>
+            {field("company", "Company name", <input className={inputCls} value={v.company} onChange={set("company")} autoComplete="organization" />)}
+            {field("company_size", "Company size", select("company_size", COMPANY_SIZES))}
+          </div>
+        )}
         {field("training_topic", text.topicLabel ?? "Training topic", select("training_topic", text.topicOptions ?? TOPIC_OPTIONS))}
       </div>
       {submitError && <p role="alert" className="mt-4 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{submitError}</p>}

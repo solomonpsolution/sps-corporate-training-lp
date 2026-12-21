@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CallbackButton } from "@/components/sps/CallbackButton";
 import { useEffect, useRef, useState } from "react";
 import { Check, Phone, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CourseDetails } from "@/components/sps/CourseDetails";
 import { CourseForm } from "@/components/sps/CourseForm";
-import { COURSES, DEFAULT_COURSE_HEADLINE, courseFor } from "@/lib/courses";
+import { COURSES, COURSE_OPTIONS, DEFAULT_COURSE_HEADLINE, courseFor } from "@/lib/courses";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
 import { reviewsFor } from "@/lib/reviews";
 import { ReviewMarquee } from "@/components/sps/ReviewMarquee";
@@ -291,18 +292,7 @@ function Courses() {
               <WhatsAppIcon className="h-5 w-5" />
               Chat on WhatsApp
             </a>
-            {/* Phones only: the header number is hidden below the sm breakpoint. */}
-            <a
-              href={PHONE_TEL}
-              onClick={() => {
-                pushEvent({ event: "phone_click" });
-                adsConversion(CERT_PHONE_LABEL);
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white hover:bg-white hover:text-foreground sm:hidden"
-            >
-              <Phone className="h-5 w-5" />
-              Call now
-            </a>
+            <CallbackButton topics={COURSE_OPTIONS} defaultTopic={topic} topicLabel="Course" enquiryType="Course" kind="course" />
           </div>
           </div>
           <div className="hidden lg:block">

@@ -159,7 +159,7 @@ async function postLead(to: string, cc: string, lead: Record<string, string>) {
     // keepalive lets the request finish even if the visitor closes the tab.
     keepalive: true,
     body: JSON.stringify({
-      _subject: lead["request_type"] ? `Brochure request: ${lead["course"] ?? ""} (${lead["full_name"] ?? ""})` : lead["course"] ? `New course enquiry: ${lead["course"]} (${lead["full_name"] ?? ""})` : lead["enquiry_type"] ? `New ${lead["enquiry_type"]} lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})` : `New training lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})`,
+      _subject: lead["callback"] ? `Callback request (1 minute): ${lead["training_topic"] ?? lead["course"] ?? ""} (${lead["full_name"] ?? ""}, ${lead["phone"] ?? ""})` : lead["request_type"] ? `Brochure request: ${lead["course"] ?? ""} (${lead["full_name"] ?? ""})` : lead["course"] ? `New course enquiry: ${lead["course"]} (${lead["full_name"] ?? ""})` : lead["enquiry_type"] ? `New ${lead["enquiry_type"]} lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})` : `New training lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})`,
       _template: "table",
       _captcha: "false",
       ...(cc ? { _cc: cc } : {}),
@@ -291,6 +291,9 @@ export function whatsappHref(text: string) {
 export const WHATSAPP_TEXT_CORPORATE = "Hi, I'd like a training proposal for my team.";
 export const WHATSAPP_TEXT_CONSULTING = "Hi, I'd like to discuss HR consulting support for my company.";
 export const WHATSAPP_TEXT_TALENT = "Hi, I'd like to discuss a hiring requirement with your talent search team.";
+export function whatsappTextForWorkshop(name?: string) {
+  return name ? `Hi, I'd like the next dates and fee for the ${name} public workshop.` : "Hi, I'd like the dates and fees of your public workshops.";
+}
 export function whatsappTextForCourse(courseName?: string) {
   return courseName ? `Hi, I'd like the ${courseName} course details and next batch dates.` : "Hi, I'd like details about your courses.";
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { COURSES } from "@/lib/courses";
-import { CERT_BROCHURE_LABEL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_TEXT_CORPORATE, WHATSAPP_TEXT_CONSULTING, WHATSAPP_TEXT_TALENT, WHATSAPP_URL, whatsappHref, whatsappTextForCourse, adsConversion, pageLabels, pushEvent, setEnhancedUserData } from "@/lib/sps";
+import { WORKSHOPS } from "@/lib/workshops";
+import { CERT_BROCHURE_LABEL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_TEXT_CORPORATE, WHATSAPP_TEXT_CONSULTING, WHATSAPP_TEXT_TALENT, WHATSAPP_URL, whatsappHref, whatsappTextForCourse, whatsappTextForWorkshop, adsConversion, pageLabels, pushEvent, setEnhancedUserData } from "@/lib/sps";
 
 export function Logo() {
   return (
@@ -47,6 +48,8 @@ export function WhatsAppButton({ floating = false, label }: { floating?: boolean
           ? WHATSAPP_TEXT_CONSULTING
           : path.includes("/talent-search")
           ? WHATSAPP_TEXT_TALENT
+          : path.includes("/public-workshops")
+          ? whatsappTextForWorkshop(WORKSHOPS.find((w) => w.key === (new URLSearchParams(window.location.search).get("topic") ?? "").toLowerCase())?.name)
           : WHATSAPP_TEXT_CORPORATE;
         ev.currentTarget.href = whatsappHref(text);
         pushEvent({ event: "whatsapp_click" });

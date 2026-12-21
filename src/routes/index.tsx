@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CallbackButton } from "@/components/sps/CallbackButton";
 import { useEffect, useRef, useState } from "react";
 import { Check, Phone, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -9,7 +10,7 @@ import { reviewsFor, type Review } from "@/lib/reviews";
 import { ClientLogos } from "@/components/sps/ClientLogos";
 import { ClientsAndCaseStudies } from "@/components/sps/ClientsAndCaseStudies";
 import { CONSULTING_CLIENTS, TRAINING_CLIENTS } from "@/lib/clients";
-import { ADDRESS, GOOGLE_ADS_PHONE_LABEL, GOOGLE_ADS_WHATSAPP_LABEL, PHONE_TEL, TOPICS, URL_TOPIC_TO_FORM, WHATSAPP_TEXT_CORPORATE, whatsappHref, adsConversion, captureAttribution, headlineFor, noindexMeta, pushEvent } from "@/lib/sps";
+import { ADDRESS, GOOGLE_ADS_PHONE_LABEL, GOOGLE_ADS_WHATSAPP_LABEL, PHONE_TEL, TOPICS, TOPIC_OPTIONS, URL_TOPIC_TO_FORM, WHATSAPP_TEXT_CORPORATE, whatsappHref, adsConversion, captureAttribution, headlineFor, noindexMeta, pushEvent } from "@/lib/sps";
 
 const GOOGLE_RATING = "4.9";
 const GOOGLE_REVIEWS = "482";
@@ -435,18 +436,7 @@ function Index() {
               <WhatsAppIcon className="h-5 w-5" />
               Chat on WhatsApp
             </a>
-            {/* Phones only: the header number is hidden below the sm breakpoint. */}
-            <a
-              href={PHONE_TEL}
-              onClick={() => {
-                pushEvent({ event: "phone_click" });
-                adsConversion(GOOGLE_ADS_PHONE_LABEL);
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white hover:bg-white hover:text-foreground sm:hidden"
-            >
-              <Phone className="h-5 w-5" />
-              Call now
-            </a>
+            <CallbackButton topics={TOPIC_OPTIONS} defaultTopic={topic} topicLabel="Training topic" enquiryType="Corporate Training" />
           </div>
           </div>
           <div className="hidden lg:block">

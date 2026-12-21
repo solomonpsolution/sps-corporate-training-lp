@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { CallbackButton } from "@/components/sps/CallbackButton";
 import { Check, Phone, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -132,17 +133,7 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
                 <WhatsAppIcon className="h-5 w-5" />
                 Chat on WhatsApp
               </a>
-              <a
-                href={PHONE_TEL}
-                onClick={() => {
-                  pushEvent({ event: "phone_click" });
-                  adsConversion(pageLabels().phone);
-                }}
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white hover:bg-white hover:text-foreground sm:hidden"
-              >
-                <Phone className="h-5 w-5" />
-                Call now
-              </a>
+              <CallbackButton topics={formText.topicOptions} defaultTopic={topic} topicLabel={formText.topicLabel} enquiryType={formText.enquiryType} />
             </div>
           </div>
           <div className="hidden lg:block">

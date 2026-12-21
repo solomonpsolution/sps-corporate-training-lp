@@ -64,6 +64,8 @@ const RELEVANT: Record<string, (r: Review) => boolean> = {
   management: (r) => r.topic === "leadership",
   sales: (r) => r.topic === "sales",
   communication: (r) => /communication/i.test(r.text),
+  presentation: (r) => /present|public speak|communication/i.test(r.text),
+  "hr-courses": (r) => /\bHR\b|human resource/i.test(r.text),
 };
 
 /** All reviews, with the ones about the page's subject first. Nothing is removed or edited. */
