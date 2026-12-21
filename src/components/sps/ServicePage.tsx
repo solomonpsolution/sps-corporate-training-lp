@@ -1,7 +1,7 @@
 import { tc } from "@/lib/titleCase";
 import { useEffect, useState } from "react";
 import { CallbackButton } from "@/components/sps/CallbackButton";
-import { ArrowRight, Check, Phone, Star } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Phone, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LeadForm } from "@/components/sps/LeadForm";
@@ -19,9 +19,9 @@ import { SERVICE_DETAILS } from "@/lib/serviceDetails";
 // figures and founder details already used on the Corporate Training page.
 
 /** One service card. `details` is the key in lib/serviceDetails.ts; `image` is in public/services/. */
-export type ServiceGroup = { title: string; intro: string; image: string; details: string; section?: string };
-/** Optional boxes that group the service cards (HR Consulting). Each box has one photo. */
-export type ServiceSection = { title: string; image: string };
+export type ServiceGroup = { title: string; intro: string; image: string; details: string; section?: string; featured?: boolean };
+/** Optional headings that group the service cards (HR Consulting). Featured cards show; View More opens the rest. */
+export type ServiceSection = { title: string };
 
 export type ServicePageContent = {
   /** Default H1, and H1 per ?topic= value (one per ad group). */
@@ -86,6 +86,7 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
   const [topic, setTopic] = useState(c.topicToForm[key] ?? "");
   const [open, setOpen] = useState(false);
   const [service, setService] = useState<ServiceGroup | null>(null);
+  const [openSections, setOpenSections] = useState<string[]>([]);
   const formText = c.form;
   const reviews = c.reviewNames.map((n) => REVIEWS.find((r) => r.name === n)).filter((r): r is Review => r !== undefined);
 
@@ -174,35 +175,69 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
         <h2 className="font-display text-3xl md:text-4xl">{tc(c.servicesTitle)}</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">{c.servicesIntro}</p>
         {c.serviceSections ? (
-          /* Grouped boxes: one photo per box, every service opens its full text. */
-          <div className="mt-10 space-y-6">
-            {c.serviceSections.map((sec) => (
-              <div key={sec.title} className="overflow-hidden rounded-2xl border border-border bg-card lg:grid lg:grid-cols-[300px_1fr]">
-                <img src={sec.image} alt={sec.title} width={640} height={427} loading="lazy" decoding="async" className="h-40 w-full object-cover lg:h-full" />
-                <div className="p-6 md:p-8">
-                  <h3 className="font-display text-2xl">{tc(sec.title)}</h3>
-                  <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                    {c.groups
-                      .filter((g) => g.section === sec.title)
+          /* Each heading shows its featured photo cards; View More opens the rest of that group. */
+          <div className="mt-12 space-y-16">
+            {c.serviceSections.map((sec) => {
+              const items = c.groups.filter((g) => g.section === sec.title);
+              const more = items.filter((g) => !g.featured);
+              const open = openSections.includes(sec.title);
+              return (
+                <div key={sec.title}>
+                  <h3 className="font-display text-2xl md:text-3xl">{tc(sec.title)}</h3>
+                  <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {items
+                      .filter((g) => g.featured)
                       .map((g) => (
-                        <div key={g.title} className="flex flex-col">
-                          <h4 className="font-semibold">{tc(g.title)}</h4>
-                          <p className="mt-1 flex-1 text-sm text-muted-foreground">{g.intro}</p>
+                        <article key={g.title} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
+                          <img src={g.image} alt={g.title} width={640} height={427} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
+                          <div className="flex flex-1 flex-col p-6">
+                            <h4 className="font-display text-xl">{tc(g.title)}</h4>
+                            <p className="mt-2 flex-1 text-muted-foreground">{g.intro}</p>
+                            <button
+                              onClick={() => {
+                                pushEvent({ event: "service_details_open", service: g.title });
+                                setService(g);
+                              }}
+                              className="mt-6 inline-flex items-center gap-2 self-start rounded-full border-2 border-primary px-5 py-2 font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+                            >
+                              {tc("View service")} <ArrowRight className="h-4 w-4" aria-hidden />
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                  </div>
+                  {open && (
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {more.map((g) => (
+                        <div key={g.title} className="flex flex-col rounded-2xl border border-border bg-card p-6">
+                          <h4 className="font-display text-xl">{tc(g.title)}</h4>
+                          <p className="mt-2 flex-1 text-muted-foreground">{g.intro}</p>
                           <button
                             onClick={() => {
                               pushEvent({ event: "service_details_open", service: g.title });
                               setService(g);
                             }}
-                            className="mt-2 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary hover:underline"
+                            className="mt-4 inline-flex items-center gap-2 self-start font-semibold text-primary hover:underline"
                           >
                             {tc("View service")} <ArrowRight className="h-4 w-4" aria-hidden />
                           </button>
                         </div>
                       ))}
-                  </div>
+                    </div>
+                  )}
+                  {more.length > 0 && (
+                    <button
+                      onClick={() => setOpenSections((o) => (open ? o.filter((t) => t !== sec.title) : [...o, sec.title]))}
+                      aria-expanded={open}
+                      className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
+                    >
+                      {open ? tc("Show fewer services") : `${tc("View more services")} (${more.length})`}
+                      <ChevronDown className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} aria-hidden />
+                    </button>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ) : (
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
