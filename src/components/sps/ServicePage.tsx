@@ -119,6 +119,8 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
         <div className="relative flex flex-col justify-center px-5 py-8 text-white sm:px-10 sm:py-12 lg:min-h-[560px] lg:w-[52%] lg:px-14 lg:py-10">
           {/* Phones: buttons come before the long list of services so they show on the first screen. */}
           <h1 className="order-1 font-display text-3xl leading-tight md:text-5xl lg:text-4xl">{tc(headline)}</h1>
+          {/* Proof line under the headline (Tuscan style). */}
+          <p className="order-1 mt-4 w-fit border-l-4 border-highlight bg-white/10 px-4 py-2 text-xs font-semibold text-white sm:text-sm">500+ Clients | 350+ Engagements | Founded in the UAE 2006 | 30+ Countries</p>
           <p className="order-2 mt-4 max-w-xl text-white/85 sm:mt-5 sm:text-lg">{c.heroLead}</p>
           <ul className="order-5 mt-8 grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:order-3 lg:mt-6">
             {c.heroPoints.map((p) => (
