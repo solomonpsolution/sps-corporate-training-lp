@@ -97,7 +97,7 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
 
   return (
     <div className="bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border bg-[oklch(0.9_0.015_85)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <Logo />
           <div className="flex items-center gap-5">
@@ -109,35 +109,33 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
         </div>
       </header>
 
-      {/* Hero: photo fills the whole banner on laptops, softly blurred and darkened behind the text on the left (NADIA style).
+      {/* Hero: photo fills the whole banner on laptops, softly blurred and lightened (beige) behind the text on the left (NADIA style).
           Phones: photo on top, text under it. The form opens from the buttons. */}
-      <section className="relative overflow-hidden bg-[oklch(0.18_0.03_262)] lg:min-h-[560px]">
+      <section className="relative overflow-hidden bg-background lg:min-h-[560px]">
         <img src={c.heroImage} alt={c.heroImageAlt} width={1200} height={800} fetchPriority="high" decoding="async" className={`h-40 w-full object-cover sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full ${c.heroImageShiftRight ? "lg:w-[72%] lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]" : "lg:w-full"}`} />
-        {/* Laptops: blur and darken the photo softly from the left, fading out to the right. No hard edge. */}
+        {/* Laptops: blur and lighten the photo softly from the left, fading out to the right. No hard edge. */}
         <div aria-hidden className="absolute inset-0 hidden backdrop-blur-md [mask-image:linear-gradient(to_right,black_30%,transparent_62%)] lg:block" />
-        <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(to_right,oklch(0.18_0.03_262/0.92)_0%,oklch(0.18_0.03_262/0.78)_38%,oklch(0.18_0.03_262/0.3)_58%,transparent_75%)] lg:block" />
-        <div className="relative flex flex-col justify-center px-5 py-8 text-white sm:px-10 sm:py-12 lg:min-h-[560px] lg:w-[52%] lg:px-14 lg:py-10">
+        <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(to_right,oklch(0.966_0.007_88/0.95)_0%,oklch(0.966_0.007_88/0.85)_38%,oklch(0.966_0.007_88/0.35)_58%,transparent_75%)] lg:block" />
+        <div className="relative flex flex-col justify-center px-5 py-8 text-foreground sm:px-10 sm:py-12 lg:min-h-[560px] lg:w-[52%] lg:px-14 lg:py-10">
           {/* Phones: buttons come before the long list of services so they show on the first screen. */}
           <h1 className="order-1 font-display text-3xl leading-tight md:text-5xl lg:text-4xl">{tc(headline)}</h1>
-          {/* Proof line under the headline (Tuscan style). */}
-          <p className="order-1 mt-4 w-fit border-l-4 border-highlight bg-white/10 px-4 py-2 text-xs font-semibold text-white sm:text-sm">500+ Clients | 350+ Engagements | Founded in the UAE 2006 | 30+ Countries</p>
-          <p className="order-2 mt-4 max-w-xl text-white/85 sm:mt-5 sm:text-lg">{c.heroLead}</p>
-          <ul className="order-5 mt-8 grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:order-3 lg:mt-6">
+          <p className="order-2 mt-4 max-w-xl text-foreground/80 sm:mt-5 sm:text-lg">{c.heroLead}</p>
+          <ul className="order-5 mt-8 grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:order-4 lg:mt-5">
             {c.heroPoints.map((p) => (
               <li key={p} className="flex items-start gap-2 font-medium">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-highlight" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 {tc(p)}
               </li>
             ))}
           </ul>
-          <p className="order-3 mt-6 flex flex-wrap items-center gap-2 text-sm text-white/90 lg:order-4">
+          <p className="order-3 mt-6 flex flex-wrap items-center gap-2 text-sm text-foreground/80 lg:order-3 lg:mt-5">
             <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
           </p>
           <div className="order-4 mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:whitespace-nowrap lg:order-5 lg:mt-8">
             <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
               {tc(c.primaryCta)}
             </button>
-            <CallbackButton topics={formText.topicOptions} defaultTopic={topic} topicLabel={formText.topicLabel} enquiryType={formText.enquiryType} />
+            <CallbackButton topics={formText.topicOptions} defaultTopic={topic} topicLabel={formText.topicLabel} enquiryType={formText.enquiryType} className="border-primary! text-primary! hover:bg-primary! hover:text-primary-foreground!" />
           </div>
         </div>
       </section>
