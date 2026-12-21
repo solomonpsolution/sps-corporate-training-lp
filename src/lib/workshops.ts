@@ -142,7 +142,7 @@ export const WORKSHOPS: Workshop[] = [
     h1: "Train the Trainer Course in Dubai",
     short: "Adult learning, training design, delivery, facilitation and evaluation, with a mini session you deliver.",
     heroPoints: ["2 days, 16 hours, in English", "CPD accredited certificate", "In person or online"],
-    format: "In person or online",
+    format: "Dubai, venue shared on registration",
     learn: [
       "Design and deliver training using adult learning principles",
       "Create training materials for different learning styles",
