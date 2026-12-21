@@ -19,7 +19,9 @@ import { SERVICE_DETAILS } from "@/lib/serviceDetails";
 // figures and founder details already used on the Corporate Training page.
 
 /** One service card. `details` is the key in lib/serviceDetails.ts; `image` is in public/services/. */
-export type ServiceGroup = { title: string; intro: string; image: string; details: string };
+export type ServiceGroup = { title: string; intro: string; image: string; details: string; section?: string };
+/** Optional boxes that group the service cards (HR Consulting). Each box has one photo. */
+export type ServiceSection = { title: string; image: string };
 
 export type ServicePageContent = {
   /** Default H1, and H1 per ?topic= value (one per ad group). */
@@ -42,6 +44,7 @@ export type ServicePageContent = {
   servicesTitle: string;
   servicesIntro: string;
   groups: ServiceGroup[];
+  serviceSections?: ServiceSection[];
   steps: [string, string][];
   why: string[];
   faqs: [string, string][];
@@ -170,26 +173,59 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
       <section className="mx-auto max-w-6xl px-5 py-20">
         <h2 className="font-display text-3xl md:text-4xl">{tc(c.servicesTitle)}</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">{c.servicesIntro}</p>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {c.groups.map((g) => (
-            <article key={g.title} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
-              <img src={g.image} alt={g.title} width={640} height={427} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display text-xl">{tc(g.title)}</h3>
-                <p className="mt-2 flex-1 text-muted-foreground">{g.intro}</p>
-                <button
-                  onClick={() => {
-                    pushEvent({ event: "service_details_open", service: g.title });
-                    setService(g);
-                  }}
-                  className="mt-6 inline-flex items-center gap-2 self-start rounded-full border-2 border-primary px-5 py-2 font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
-                >
-                  {tc("View service")} <ArrowRight className="h-4 w-4" aria-hidden />
-                </button>
+        {c.serviceSections ? (
+          /* Grouped boxes: one photo per box, every service opens its full text. */
+          <div className="mt-10 space-y-6">
+            {c.serviceSections.map((sec) => (
+              <div key={sec.title} className="overflow-hidden rounded-2xl border border-border bg-card lg:grid lg:grid-cols-[300px_1fr]">
+                <img src={sec.image} alt={sec.title} width={640} height={427} loading="lazy" decoding="async" className="h-40 w-full object-cover lg:h-full" />
+                <div className="p-6 md:p-8">
+                  <h3 className="font-display text-2xl">{tc(sec.title)}</h3>
+                  <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                    {c.groups
+                      .filter((g) => g.section === sec.title)
+                      .map((g) => (
+                        <div key={g.title} className="flex flex-col">
+                          <h4 className="font-semibold">{tc(g.title)}</h4>
+                          <p className="mt-1 flex-1 text-sm text-muted-foreground">{g.intro}</p>
+                          <button
+                            onClick={() => {
+                              pushEvent({ event: "service_details_open", service: g.title });
+                              setService(g);
+                            }}
+                            className="mt-2 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary hover:underline"
+                          >
+                            {tc("View service")} <ArrowRight className="h-4 w-4" aria-hidden />
+                          </button>
+                        </div>
+                      ))}
+                  </div>
+                </div>
               </div>
-            </article>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {c.groups.map((g) => (
+              <article key={g.title} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
+                <img src={g.image} alt={g.title} width={640} height={427} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-display text-xl">{tc(g.title)}</h3>
+                  <p className="mt-2 flex-1 text-muted-foreground">{g.intro}</p>
+                  <button
+                    onClick={() => {
+                      pushEvent({ event: "service_details_open", service: g.title });
+                      setService(g);
+                    }}
+                    className="mt-6 inline-flex items-center gap-2 self-start rounded-full border-2 border-primary px-5 py-2 font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+                  >
+                    {tc("View service")} <ArrowRight className="h-4 w-4" aria-hidden />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Phones and tablets: the form early on the page */}
