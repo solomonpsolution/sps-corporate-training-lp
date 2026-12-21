@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { COURSE_OPTIONS } from "@/lib/courses";
 import { adSource, clarityEvent, emailError, nameError, isValidPhone, PHONE_DISPLAY, PHONE_ERROR, pushEvent, readAttribution, sendCourseLeadToZoho, sendLeadEmail } from "@/lib/sps";
 
-const empty = { full_name: "", email: "", phone: "+971 ", course: "" };
+const empty = { full_name: "", email: "", phone: "+971 ", course: "", company: "" };
 type Values = typeof empty;
 
 const SEND_WAIT_MS = 4000;
@@ -16,6 +16,8 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false }: { 
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
+  // Individual or Company, like Learners Point. Company asks for the company name.
+  const [audience, setAudience] = useState<"Individual" | "Company">("Individual");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false }: { 
 
   function validate() {
     const e: typeof errors = {};
-    for (const k of ["full_name", "email", "phone", "course"] as const) if (!v[k].trim() || v[k].trim() === "+971") e[k] = "Required";
+    for (const k of audience === "Company" ? (["full_name", "email", "phone", "company", "course"] as const) : (["full_name", "email", "phone", "course"] as const)) if (!v[k].trim() || v[k].trim() === "+971") e[k] = "Required";
     if (!e.full_name && nameError(v.full_name)) e.full_name = nameError(v.full_name);
     if (!e.email && emailError(v.email)) e.email = emailError(v.email);
     if (!e.phone && !isValidPhone(v.phone)) e.phone = PHONE_ERROR;
@@ -52,6 +54,8 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false }: { 
     const attr = readAttribution();
     const sending = sendLeadEmail({
       ...v,
+      enquirer: audience,
+      company: audience === "Company" ? v.company.trim() : "Individual",
       ...(brochure ? { request_type: "Brochure download" } : {}),
       email: v.email.trim(),
       ad_source: adSource(attr),
@@ -86,10 +90,28 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false }: { 
     <form id={id} onSubmit={onSubmit} noValidate className="scroll-mt-6 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 md:p-7">
       <h2 className="font-display text-2xl text-foreground">{brochure ? "Get the brochure by email" : "Enquire about this course"}</h2>
       {brochure && <p className="mt-2 text-sm text-muted-foreground">We will send the brochure to your email, with the course details, batch dates and fee.</p>}
+      <div role="radiogroup" aria-label="Who is joining?" className="mt-4 grid grid-cols-2 gap-2 rounded-full bg-muted p-1">
+        {(["Individual", "Company"] as const).map((a) => (
+          <button
+            key={a}
+            type="button"
+            role="radio"
+            aria-checked={audience === a}
+            onClick={() => {
+              setAudience(a);
+              setErrors(({ company: _c, ...rest }) => rest);
+            }}
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${audience === a ? "bg-primary text-primary-foreground shadow" : "text-foreground hover:bg-background"}`}
+          >
+            {a}
+          </button>
+        ))}
+      </div>
       <div className="mt-5 space-y-4">
         {field("full_name", "Full name", <input className={inputCls} value={v.full_name} onChange={set("full_name")} autoComplete="name" />)}
         {field("email", "Email", <input type="email" className={inputCls} value={v.email} onChange={set("email")} autoComplete="email" />)}
         {field("phone", "Mobile or WhatsApp number", <input type="tel" className={inputCls} value={v.phone} onChange={set("phone")} autoComplete="tel" />)}
+        {audience === "Company" && field("company", "Company name", <input className={inputCls} value={v.company} onChange={set("company")} autoComplete="organization" />)}
         {field(
           "course",
           "Course",
