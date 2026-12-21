@@ -31,7 +31,20 @@ const SEND_WAIT_MS = 4000;
 const inputCls =
   "w-full rounded-lg border border-input bg-card px-3 py-2.5 text-[15px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
-export function LeadForm({ topic, id = "proposal-form", compact = false }: { topic: string; id?: string; compact?: boolean }) {
+/** enquiryType goes into the lead email subject, e.g. "HR Consulting". */
+export type LeadFormText = { title?: string; topicLabel?: string; topicOptions?: string[]; submitLabel?: string; enquiryType?: string };
+
+export function LeadForm({
+  topic,
+  id = "proposal-form",
+  compact = false,
+  text = {},
+}: {
+  topic: string;
+  id?: string;
+  compact?: boolean;
+  text?: LeadFormText;
+}) {
   const [v, setV] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitError, setSubmitError] = useState("");
@@ -76,6 +89,7 @@ export function LeadForm({ topic, id = "proposal-form", compact = false }: { top
       ...v,
       work_email: v.work_email.trim(),
       lead_quality: quality,
+      ...(text.enquiryType ? { enquiry_type: text.enquiryType } : {}),
       ad_source: adSource(attr),
       ...attr,
       page_url: window.location.href,
@@ -120,7 +134,7 @@ export function LeadForm({ topic, id = "proposal-form", compact = false }: { top
 
   return (
     <form id={id} onSubmit={onSubmit} noValidate className="scroll-mt-6 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 md:p-7">
-      <h2 className="font-display text-2xl text-foreground">Request a training proposal</h2>
+      <h2 className="font-display text-2xl text-foreground">{text.title ?? "Request a training proposal"}</h2>
       <div className={compact ? "mt-4 grid grid-cols-2 items-start gap-3" : "mt-5 space-y-4"}>
         {field("full_name", "Full name", <input className={inputCls} value={v.full_name} onChange={set("full_name")} autoComplete="name" />)}
         {field("work_email", "Email", <input type="email" className={inputCls} value={v.work_email} onChange={set("work_email")} autoComplete="email" />)}
@@ -129,7 +143,7 @@ export function LeadForm({ topic, id = "proposal-form", compact = false }: { top
           {field("company", "Company name", <input className={inputCls} value={v.company} onChange={set("company")} autoComplete="organization" />)}
           {field("company_size", "Company size", select("company_size", COMPANY_SIZES))}
         </div>
-        {field("training_topic", "Training topic", select("training_topic", TOPIC_OPTIONS))}
+        {field("training_topic", text.topicLabel ?? "Training topic", select("training_topic", text.topicOptions ?? TOPIC_OPTIONS))}
       </div>
       {submitError && <p role="alert" className="mt-4 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{submitError}</p>}
       <button
@@ -137,7 +151,7 @@ export function LeadForm({ topic, id = "proposal-form", compact = false }: { top
         disabled={loading}
         className="mt-5 w-full rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
       >
-        {loading ? "Sending…" : "Request my proposal"}
+        {loading ? "Sending…" : (text.submitLabel ?? "Request my proposal")}
       </button>
       <p className="mt-3 text-center text-sm text-muted-foreground">We reply within minutes during working hours.</p>
     </form>

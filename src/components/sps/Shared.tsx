@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { COURSES } from "@/lib/courses";
-import { CERT_BROCHURE_LABEL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_TEXT_CORPORATE, WHATSAPP_URL, whatsappHref, whatsappTextForCourse, adsConversion, pageLabels, pushEvent, setEnhancedUserData } from "@/lib/sps";
+import { CERT_BROCHURE_LABEL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_TEXT_CORPORATE, WHATSAPP_TEXT_CONSULTING, WHATSAPP_TEXT_TALENT, WHATSAPP_URL, whatsappHref, whatsappTextForCourse, adsConversion, pageLabels, pushEvent, setEnhancedUserData } from "@/lib/sps";
 
 export function Logo() {
   return (
@@ -41,7 +41,14 @@ export function WhatsAppButton({ floating = false, label }: { floating?: boolean
         const path = window.location.pathname;
         const key = new URLSearchParams(window.location.search).get("course") ?? "";
         const name = COURSES.find((c) => c.key === key.toLowerCase())?.name;
-        ev.currentTarget.href = whatsappHref(path.includes("/courses") ? whatsappTextForCourse(name) : WHATSAPP_TEXT_CORPORATE);
+        const text = path.includes("/courses")
+          ? whatsappTextForCourse(name)
+          : path.includes("/hr-consulting")
+          ? WHATSAPP_TEXT_CONSULTING
+          : path.includes("/talent-search")
+          ? WHATSAPP_TEXT_TALENT
+          : WHATSAPP_TEXT_CORPORATE;
+        ev.currentTarget.href = whatsappHref(text);
         pushEvent({ event: "whatsapp_click" });
         adsConversion(pageLabels().whatsapp);
       }}

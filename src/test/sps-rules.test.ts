@@ -17,7 +17,7 @@ describe("headline", () => {
     expect(headlineFor("employee")).toContain("Employee and staff training");
     expect(headlineFor("hr-training")).toContain("HR training");
     expect(headlineFor("communication")).toContain("Communication and soft skills");
-    expect(headlineFor("other")).toBe("Corporate Training built around your team");
+    expect(headlineFor("other")).toBe("Customised Corporate Training built around your team");
   });
 });
 

@@ -6,10 +6,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { LeadForm } from "@/components/sps/LeadForm";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
 import { reviewsFor, type Review } from "@/lib/reviews";
+import { ClientLogos } from "@/components/sps/ClientLogos";
+import { ClientsAndCaseStudies } from "@/components/sps/ClientsAndCaseStudies";
+import { CONSULTING_CLIENTS, TRAINING_CLIENTS } from "@/lib/clients";
 import { ADDRESS, GOOGLE_ADS_PHONE_LABEL, GOOGLE_ADS_WHATSAPP_LABEL, PHONE_TEL, TOPICS, URL_TOPIC_TO_FORM, WHATSAPP_TEXT_CORPORATE, whatsappHref, adsConversion, captureAttribution, headlineFor, noindexMeta, pushEvent } from "@/lib/sps";
 
 const GOOGLE_RATING = "4.9";
-const GOOGLE_REVIEWS = "476";
+const GOOGLE_REVIEWS = "482";
 // WebP versions of the hero photos (about 30-40 KB each instead of ~120 KB PNG).
 // [file, width, height]
 const SLIDES = [
@@ -19,6 +22,7 @@ const SLIDES = [
 
 // Figures shown on the SPS main website (latest, confirmed by SPS).
 const NUMBERS = [
+  ["500+", "Corporate clients"],
   ["30+", "Years of professional experience"],
   ["30+", "Countries served"],
   ["350+", "Consulting and learning engagements"],
@@ -70,9 +74,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Corporate Training in Dubai | Solomon People Solutions" },
-      { name: "description", content: "Corporate training built around your team: training needs analysis first, practical sessions by expert trainers, and measured results. Rated 4.9 on Google." },
+      { name: "description", content: "Customised corporate training built around your team: training needs analysis first, practical sessions by expert trainers, and measured results. Rated 4.9 on Google." },
       { property: "og:title", content: "Corporate Training in Dubai | Solomon People Solutions" },
-      { property: "og:description", content: "Corporate training built around your team. Rated 4.9 on Google." },
+      { property: "og:description", content: "Customised corporate training built around your team. Rated 4.9 on Google." },
       ...noindexMeta,
     ],
     scripts: [
@@ -406,9 +410,6 @@ function Index() {
         <div className="relative mx-auto grid min-h-[620px] max-w-6xl content-center items-center gap-10 px-5 py-20 md:min-h-[680px] lg:grid-cols-[minmax(0,1fr)_440px] lg:py-12 xl:grid-cols-[minmax(0,1fr)_480px]">
           <div>
           <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl lg:text-4xl xl:text-5xl">{headline}</h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
-            Training customised to your team's real needs, with results measured after.
-          </p>
           <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:flex-wrap sm:gap-x-7">
             {["We assess your team's needs first", "Practical, not just theory", "We reply within minutes"].map((c) => (
               <li key={c} className="flex items-center gap-2 font-medium">
@@ -454,10 +455,27 @@ function Index() {
         </div>
       </section>
 
-      {/* What participants say: real Google reviews, scrolling */}
+      {/* Numbers banner, right under the hero */}
+      <section className="bg-primary text-primary-foreground">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-6 px-5 py-8 text-center sm:grid-cols-3 lg:grid-cols-6">
+          {NUMBERS.map(([n, label]) => (
+            <div key={label} className="px-2">
+              <dt className="sr-only">{label}</dt>
+              <dd className="font-sans text-3xl font-extrabold tracking-tight md:text-4xl">
+                <CountUp value={n} />
+              </dd>
+              <dd className="mt-1 text-sm text-primary-foreground/85">{label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <ClientLogos logos={[...TRAINING_CLIENTS, ...CONSULTING_CLIENTS]} className="bg-card" onPage />
+
+      {/* What our clients say: real Google reviews, scrolling */}
       <section id="testimonials" className="scroll-mt-20 overflow-hidden py-20" style={{ contentVisibility: "auto" }}>
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-display text-3xl md:text-4xl">What participants say</h2>
+          <h2 className="font-display text-3xl md:text-4xl">What our clients say</h2>
           <p className="mt-3 flex flex-wrap items-center gap-2 text-muted-foreground">
             <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
           </p>
@@ -480,27 +498,6 @@ function Index() {
             </p>
           </div>
           <LeadForm topic={topic} />
-        </div>
-      </section>
-
-      {/* Our experience in numbers */}
-      <section className="border-b border-border bg-card py-20" style={{ contentVisibility: "auto" }}>
-        <div className="mx-auto max-w-6xl px-5 text-center">
-          <h2 className="font-display text-3xl md:text-4xl">Our experience in numbers</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Since 2006, SPS has helped organisations across the Middle East, Africa and Asia build stronger leaders and teams.
-          </p>
-          <dl className="mt-12 grid grid-cols-2 gap-y-10 md:grid-cols-5">
-            {NUMBERS.map(([n, label]) => (
-              <div key={label} className="px-2">
-                <dt className="sr-only">{label}</dt>
-                <dd className="font-sans text-4xl font-extrabold tracking-tight text-primary md:text-6xl">
-                  <CountUp value={n} />
-                </dd>
-                <dd className="mt-2 text-sm text-muted-foreground md:text-base">{label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
@@ -574,7 +571,7 @@ function Index() {
       </section>
 
       {/* How we work */}
-      <section className="bg-card py-20" style={{ contentVisibility: "auto" }}>
+      <section className="py-20" style={{ contentVisibility: "auto" }}>
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-display text-3xl md:text-4xl">How we work</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">Every programme starts with your real business needs, not a ready made course.</p>
@@ -589,6 +586,8 @@ function Index() {
           </ol>
         </div>
       </section>
+
+      <ClientsAndCaseStudies />
 
       {/* FAQ */}
       <section className="py-20" style={{ contentVisibility: "auto" }}>

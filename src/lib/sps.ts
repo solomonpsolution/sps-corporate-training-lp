@@ -53,7 +53,7 @@ export const HEADLINES: Record<string, string> = {
   communication: "Communication and soft skills training for your employees in Dubai",
   "hr-training": "HR training for HR teams and people managers in Dubai",
 };
-export const DEFAULT_HEADLINE = "Corporate Training built around your team";
+export const DEFAULT_HEADLINE = "Customised Corporate Training built around your team";
 export const URL_TOPIC_TO_FORM: Record<string, string> = {
   leadership: TOPICS[0],
   sales: TOPICS[1],
@@ -159,7 +159,7 @@ async function postLead(to: string, cc: string, lead: Record<string, string>) {
     // keepalive lets the request finish even if the visitor closes the tab.
     keepalive: true,
     body: JSON.stringify({
-      _subject: lead["request_type"] ? `Brochure request: ${lead["course"] ?? ""} (${lead["full_name"] ?? ""})` : lead["course"] ? `New course enquiry: ${lead["course"]} (${lead["full_name"] ?? ""})` : `New training lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})`,
+      _subject: lead["request_type"] ? `Brochure request: ${lead["course"] ?? ""} (${lead["full_name"] ?? ""})` : lead["course"] ? `New course enquiry: ${lead["course"]} (${lead["full_name"] ?? ""})` : lead["enquiry_type"] ? `New ${lead["enquiry_type"]} lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})` : `New training lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})`,
       _template: "table",
       _captcha: "false",
       ...(cc ? { _cc: cc } : {}),
@@ -289,6 +289,8 @@ export function whatsappHref(text: string) {
   return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 }
 export const WHATSAPP_TEXT_CORPORATE = "Hi, I'd like a training proposal for my team.";
+export const WHATSAPP_TEXT_CONSULTING = "Hi, I'd like to discuss HR consulting support for my company.";
+export const WHATSAPP_TEXT_TALENT = "Hi, I'd like to discuss a hiring requirement with your talent search team.";
 export function whatsappTextForCourse(courseName?: string) {
   return courseName ? `Hi, I'd like the ${courseName} course details and next batch dates.` : "Hi, I'd like details about your courses.";
 }

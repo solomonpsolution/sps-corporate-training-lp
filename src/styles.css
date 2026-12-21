@@ -149,3 +149,16 @@
     color: var(--color-foreground);
   }
 }
+
+/* Client logos: on phones they slide left to right in one row (the row holds
+   every logo twice, so moving it by half loops without a jump). */
+@keyframes logo-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.logo-slide {
+  animation: logo-slide 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-slide { animation: none; }
+}

@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as CoursesThankyouRouteImport } from './routes/courses-thankyou'
+import { Route as HrConsultingRouteImport } from './routes/hr-consulting'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TalentSearchRouteImport } from './routes/talent-search'
 import { Route as ThankyouRouteImport } from './routes/thankyou'
 
 const IndexRoute = IndexRouteImport.update({
@@ -36,9 +38,19 @@ const CoursesThankyouRoute = CoursesThankyouRouteImport.update({
   path: '/courses-thankyou',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrConsultingRoute = HrConsultingRouteImport.update({
+  id: '/hr-consulting',
+  path: '/hr-consulting',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TalentSearchRoute = TalentSearchRouteImport.update({
+  id: '/talent-search',
+  path: '/talent-search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThankyouRoute = ThankyouRouteImport.update({
@@ -52,7 +64,9 @@ export interface FileRoutesByFullPath {
   '/book': typeof BookRoute
   '/courses': typeof CoursesRoute
   '/courses-thankyou': typeof CoursesThankyouRoute
+  '/hr-consulting': typeof HrConsultingRoute
   '/privacy': typeof PrivacyRoute
+  '/talent-search': typeof TalentSearchRoute
   '/thankyou': typeof ThankyouRoute
 }
 export interface FileRoutesByTo {
@@ -60,7 +74,9 @@ export interface FileRoutesByTo {
   '/book': typeof BookRoute
   '/courses': typeof CoursesRoute
   '/courses-thankyou': typeof CoursesThankyouRoute
+  '/hr-consulting': typeof HrConsultingRoute
   '/privacy': typeof PrivacyRoute
+  '/talent-search': typeof TalentSearchRoute
   '/thankyou': typeof ThankyouRoute
 }
 export interface FileRoutesById {
@@ -69,23 +85,41 @@ export interface FileRoutesById {
   '/book': typeof BookRoute
   '/courses': typeof CoursesRoute
   '/courses-thankyou': typeof CoursesThankyouRoute
+  '/hr-consulting': typeof HrConsultingRoute
   '/privacy': typeof PrivacyRoute
+  '/talent-search': typeof TalentSearchRoute
   '/thankyou': typeof ThankyouRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/book' | '/courses' | '/courses-thankyou' | '/privacy' | '/thankyou'
+    | '/'
+    | '/book'
+    | '/courses'
+    | '/courses-thankyou'
+    | '/hr-consulting'
+    | '/privacy'
+    | '/talent-search'
+    | '/thankyou'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/book' | '/courses' | '/courses-thankyou' | '/privacy' | '/thankyou'
+    | '/'
+    | '/book'
+    | '/courses'
+    | '/courses-thankyou'
+    | '/hr-consulting'
+    | '/privacy'
+    | '/talent-search'
+    | '/thankyou'
   id:
     | '__root__'
     | '/'
     | '/book'
     | '/courses'
     | '/courses-thankyou'
+    | '/hr-consulting'
     | '/privacy'
+    | '/talent-search'
     | '/thankyou'
   fileRoutesById: FileRoutesById
 }
@@ -94,7 +128,9 @@ export interface RootRouteChildren {
   BookRoute: typeof BookRoute
   CoursesRoute: typeof CoursesRoute
   CoursesThankyouRoute: typeof CoursesThankyouRoute
+  HrConsultingRoute: typeof HrConsultingRoute
   PrivacyRoute: typeof PrivacyRoute
+  TalentSearchRoute: typeof TalentSearchRoute
   ThankyouRoute: typeof ThankyouRoute
 }
 
@@ -128,11 +164,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesThankyouRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hr-consulting': {
+      id: '/hr-consulting'
+      path: '/hr-consulting'
+      fullPath: '/hr-consulting'
+      preLoaderRoute: typeof HrConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talent-search': {
+      id: '/talent-search'
+      path: '/talent-search'
+      fullPath: '/talent-search'
+      preLoaderRoute: typeof TalentSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thankyou': {
@@ -150,7 +200,9 @@ const rootRouteChildren: RootRouteChildren = {
   BookRoute: BookRoute,
   CoursesRoute: CoursesRoute,
   CoursesThankyouRoute: CoursesThankyouRoute,
+  HrConsultingRoute: HrConsultingRoute,
   PrivacyRoute: PrivacyRoute,
+  TalentSearchRoute: TalentSearchRoute,
   ThankyouRoute: ThankyouRoute,
 }
 export const routeTree = rootRouteImport
