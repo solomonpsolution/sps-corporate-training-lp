@@ -75,7 +75,7 @@ function Page() {
   const facts: [typeof CalendarDays, string, string][] = [
     [CalendarDays, "Next dates", w?.dates ?? NEXT_DATES],
     [Clock, "Duration", `${DURATION}, ${LANGUAGE}`],
-    [MapPin, "Format", w?.format ?? "Classroom in Dubai, Train the Trainer also online"],
+    [MapPin, "Venue", w?.format ?? "Dubai, venue shared on registration"],
     [Wallet, "Fee", FEE],
   ];
 

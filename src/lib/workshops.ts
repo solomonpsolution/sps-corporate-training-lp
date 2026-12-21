@@ -40,7 +40,7 @@ export const WORKSHOPS: Workshop[] = [
     h1: "HR Course in Dubai: Human Resource Management",
     short: "Recruitment, HR policies, performance management, employee relations and compliance.",
     heroPoints: ["2 days, 16 hours, in English", "For HR teams, managers and business owners", "Practical HR you can apply at work"],
-    format: "Classroom, Dubai",
+    format: "Dubai, venue shared on registration",
     learn: [
       "Understand the core HR functions: recruitment, performance management and employee relations",
       "Create HR policies that fit your company goals and UAE rules",
@@ -81,7 +81,7 @@ export const WORKSHOPS: Workshop[] = [
     h1: "Public Speaking and Presentation Skills Course in Dubai",
     short: "Structure, slides, voice and body language, storytelling, nerves and tough questions.",
     heroPoints: ["2 days, 16 hours, in English", "You practise and get feedback", "Speak with confidence at work"],
-    format: "Classroom, Dubai",
+    format: "Dubai, venue shared on registration",
     learn: [
       "Communicate ideas clearly and with confidence",
       "Structure a presentation with a strong opening, message and close",
@@ -111,7 +111,7 @@ export const WORKSHOPS: Workshop[] = [
     h1: "Sales Training in Dubai: Professional Selling Skills",
     short: "The sales process, customer needs, objections, closing and sales productivity.",
     heroPoints: ["2 days, 16 hours, in English", "For sales teams and business owners", "Techniques you use on the next call"],
-    format: "Classroom, Dubai",
+    format: "Dubai, venue shared on registration",
     learn: [
       "Understand each stage of the sale, from prospecting to closing",
       "Find the customer's real needs and tailor your approach",
