@@ -279,19 +279,6 @@ function Courses() {
             >
               Get course details
             </button>
-            <a
-              href={whatsappHref(whatsappTextForCourse(current?.name))}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                pushEvent({ event: "whatsapp_click" });
-                adsConversion(CERT_WHATSAPP_LABEL);
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white hover:bg-white hover:text-foreground"
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              Chat on WhatsApp
-            </a>
             <CallbackButton topics={COURSE_OPTIONS} defaultTopic={topic} topicLabel="Course" enquiryType="Course" kind="course" />
           </div>
           </div>

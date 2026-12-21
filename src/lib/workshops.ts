@@ -13,6 +13,8 @@ export type Workshop = {
   /** One line for the workshop cards. */
   short: string;
   heroPoints: string[];
+  /** Placeholder dates until Surya confirms them. */
+  dates: string;
   format: string;
   learn: string[];
   /** What the 2 days cover, in the order of the SPS programme page. */
@@ -24,7 +26,8 @@ export type Workshop = {
 };
 
 /** Not confirmed yet. Replace with the real dates when Surya sends them. */
-export const NEXT_DATES = "To be confirmed";
+/** Overview page: the first placeholder date. */
+export const NEXT_DATES = "From 11 January 2027";
 export const FEE = "On request";
 export const DURATION = "2 days, 16 hours";
 export const LANGUAGE = "English";
@@ -32,6 +35,7 @@ export const LANGUAGE = "English";
 export const WORKSHOPS: Workshop[] = [
   {
     key: "hr-courses",
+    dates: "11 to 12 January 2027",
     name: "Human Resource Management",
     h1: "HR Course in Dubai: Human Resource Management",
     short: "Recruitment, HR policies, performance management, employee relations and compliance.",
@@ -72,6 +76,7 @@ export const WORKSHOPS: Workshop[] = [
   },
   {
     key: "public-speaking",
+    dates: "18 to 19 January 2027",
     name: "Public Speaking and Presentation Skills",
     h1: "Public Speaking and Presentation Skills Course in Dubai",
     short: "Structure, slides, voice and body language, storytelling, nerves and tough questions.",
@@ -101,6 +106,7 @@ export const WORKSHOPS: Workshop[] = [
   },
   {
     key: "sales",
+    dates: "25 to 26 January 2027",
     name: "Professional Selling Skills",
     h1: "Sales Training in Dubai: Professional Selling Skills",
     short: "The sales process, customer needs, objections, closing and sales productivity.",
@@ -131,6 +137,7 @@ export const WORKSHOPS: Workshop[] = [
   },
   {
     key: "train-the-trainer",
+    dates: "1 to 2 February 2027",
     name: "Train the Trainer",
     h1: "Train the Trainer Course in Dubai",
     short: "Adult learning, training design, delivery, facilitation and evaluation, with a mini session you deliver.",

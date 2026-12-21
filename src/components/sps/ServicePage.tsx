@@ -120,19 +120,6 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
               <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
                 {c.primaryCta}
               </button>
-              <a
-                href={whatsappHref(c.whatsappText)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  pushEvent({ event: "whatsapp_click" });
-                  adsConversion(pageLabels().whatsapp);
-                }}
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white hover:bg-white hover:text-foreground"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                Chat on WhatsApp
-              </a>
               <CallbackButton topics={formText.topicOptions} defaultTopic={topic} topicLabel={formText.topicLabel} enquiryType={formText.enquiryType} />
             </div>
           </div>

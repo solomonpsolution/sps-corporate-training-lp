@@ -423,19 +423,6 @@ function Index() {
             <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
               Request a proposal
             </button>
-            <a
-              href={whatsappHref(WHATSAPP_TEXT_CORPORATE)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                pushEvent({ event: "whatsapp_click" });
-                adsConversion(GOOGLE_ADS_WHATSAPP_LABEL);
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white hover:bg-white hover:text-foreground"
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              Chat on WhatsApp
-            </a>
             <CallbackButton topics={TOPIC_OPTIONS} defaultTopic={topic} topicLabel="Training topic" enquiryType="Corporate Training" />
           </div>
           </div>

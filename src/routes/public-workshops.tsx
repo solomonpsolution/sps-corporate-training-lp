@@ -73,7 +73,7 @@ function Page() {
   };
 
   const facts: [typeof CalendarDays, string, string][] = [
-    [CalendarDays, "Next dates", NEXT_DATES],
+    [CalendarDays, "Next dates", w?.dates ?? NEXT_DATES],
     [Clock, "Duration", `${DURATION}, ${LANGUAGE}`],
     [MapPin, "Format", w?.format ?? "Classroom in Dubai, Train the Trainer also online"],
     [Wallet, "Fee", FEE],
@@ -127,19 +127,6 @@ function Page() {
               <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
                 Get the next dates and fee
               </button>
-              <a
-                href={whatsappHref(whatsappTextForWorkshop(w?.name))}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  pushEvent({ event: "whatsapp_click" });
-                  adsConversion(pageLabels().whatsapp);
-                }}
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white hover:bg-white hover:text-foreground"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                Chat on WhatsApp
-              </a>
               <CallbackButton topics={text.topicOptions ?? []} defaultTopic={topic} topicLabel="Workshop" enquiryType={text.enquiryType ?? "Public Workshop"} />
             </div>
           </div>
@@ -166,18 +153,56 @@ function Page() {
 
       <ClientLogos logos={[...TRAINING_CLIENTS, ...CONSULTING_CLIENTS]} onPage />
 
+      {/* What our clients say */}
+      <section className="overflow-hidden bg-card py-20 [&_figure]:bg-background" style={{ contentVisibility: "auto" }}>
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="font-display text-3xl md:text-4xl">What our clients say</h2>
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-muted-foreground">
+            <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
+          </p>
+        </div>
+        <ReviewMarquee reviews={reviews} />
+      </section>
+
       {w ? (
         <>
           {/* What you will learn */}
-          <section className="bg-card py-20" style={{ contentVisibility: "auto" }}>
+          <section className="py-20" style={{ contentVisibility: "auto" }}>
             <div className="mx-auto max-w-3xl px-5">
               <h2 className="font-display text-3xl md:text-4xl">What you will learn</h2>
               <Ticks items={w.learn} className="mt-8 text-lg" />
             </div>
           </section>
+        </>
+      ) : (
+        /* All 4 workshops */
+        <section className="py-20">
+          <div className="mx-auto max-w-6xl px-5">
+            <h2 className="font-display text-3xl md:text-4xl">Our public workshops</h2>
+            <WorkshopCards list={WORKSHOPS} onAsk={openForm} />
+          </div>
+        </section>
+      )}
 
+      {/* Phones and tablets: the form */}
+      <section id="contact" className={`scroll-mt-20 ${DARK} py-20 lg:hidden`}>
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1fr_1fr]">
+          <div className="text-white">
+            <p className="text-sm font-semibold uppercase tracking-widest text-highlight">Next dates</p>
+            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Get the dates and fee.</h2>
+            <p className="mt-5 text-lg text-white/80">For your company or for yourself. We reply within minutes during working hours.</p>
+            <p className="mt-6 text-white/80">
+              Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
+            </p>
+          </div>
+          <LeadForm topic={topic} id="workshop-form" text={text} />
+        </div>
+      </section>
+
+      {w && (
+        <>
           {/* What the 2 days cover */}
-          <section className="py-20" style={{ contentVisibility: "auto" }}>
+          <section className="bg-card py-20" style={{ contentVisibility: "auto" }}>
             <div className="mx-auto max-w-3xl px-5">
               <h2 className="font-display text-3xl md:text-4xl">What the 2 days cover</h2>
               <Accordion type="single" collapsible defaultValue={w.parts[0]?.title} className="mt-8">
@@ -203,20 +228,20 @@ function Page() {
           </section>
 
           {/* Who it is for, and what you and your company get */}
-          <section className="bg-card py-20" style={{ contentVisibility: "auto" }}>
+          <section className="py-20" style={{ contentVisibility: "auto" }}>
             <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-3">
-              <article className="rounded-2xl bg-background p-7">
+              <article className="rounded-2xl bg-card p-7">
                 <h2 className="font-display text-2xl">Who it is for</h2>
                 <Ticks items={w.who} className="mt-5" />
               </article>
               {w.youGet.length > 0 && (
-                <article className="rounded-2xl bg-background p-7">
+                <article className="rounded-2xl bg-card p-7">
                   <h2 className="font-display text-2xl">What you take away</h2>
                   <Ticks items={w.youGet} className="mt-5" />
                 </article>
               )}
               {w.companyGets.length > 0 && (
-                <article className="rounded-2xl bg-background p-7">
+                <article className="rounded-2xl bg-card p-7">
                   <h2 className="font-display text-2xl">What your company gets</h2>
                   <Ticks items={w.companyGets} className="mt-5" />
                 </article>
@@ -224,33 +249,10 @@ function Page() {
             </div>
           </section>
         </>
-      ) : (
-        /* All 4 workshops */
-        <section className="bg-card py-20">
-          <div className="mx-auto max-w-6xl px-5">
-            <h2 className="font-display text-3xl md:text-4xl">Our public workshops</h2>
-            <WorkshopCards list={WORKSHOPS} onAsk={openForm} />
-          </div>
-        </section>
       )}
 
-      {/* Phones and tablets: the form */}
-      <section id="contact" className={`scroll-mt-20 ${DARK} py-20 lg:hidden`}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1fr_1fr]">
-          <div className="text-white">
-            <p className="text-sm font-semibold uppercase tracking-widest text-highlight">Next dates</p>
-            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Get the dates and fee.</h2>
-            <p className="mt-5 text-lg text-white/80">For your company or for yourself. We reply within minutes during working hours.</p>
-            <p className="mt-6 text-white/80">
-              Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
-            </p>
-          </div>
-          <LeadForm topic={topic} id="workshop-form" text={text} />
-        </div>
-      </section>
-
       {/* In house option, like Tuscan's "Or run it for your own team" */}
-      <section className="py-20" style={{ contentVisibility: "auto" }}>
+      <section className="bg-card py-20" style={{ contentVisibility: "auto" }}>
         <div className="mx-auto max-w-3xl px-5 text-center">
           <h2 className="font-display text-3xl md:text-4xl">Or run it for your own team</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
@@ -260,17 +262,6 @@ function Page() {
             Ask about a team workshop
           </button>
         </div>
-      </section>
-
-      {/* What our clients say */}
-      <section className="overflow-hidden bg-card py-20 [&_figure]:bg-background" style={{ contentVisibility: "auto" }}>
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-display text-3xl md:text-4xl">What our clients say</h2>
-          <p className="mt-3 flex flex-wrap items-center gap-2 text-muted-foreground">
-            <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
-          </p>
-        </div>
-        <ReviewMarquee reviews={reviews} />
       </section>
 
       {/* Trainer */}
@@ -358,11 +349,11 @@ function WorkshopCards({ list, onAsk }: { list: Workshop[]; onAsk: (t?: string) 
   return (
     <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {list.map((x) => (
-        <article key={x.key} className="flex flex-col rounded-2xl border border-border bg-background p-6">
+        <article key={x.key} className="flex flex-col rounded-2xl border border-border bg-card p-6">
           <h3 className="font-display text-xl">{x.name}</h3>
           <p className="mt-2 flex-1 text-sm text-muted-foreground">{x.short}</p>
           <ul className="mt-4 space-y-1 text-sm">
-            <li className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-primary" aria-hidden /> {NEXT_DATES}</li>
+            <li className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-primary" aria-hidden /> {x.dates}</li>
             <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-primary" aria-hidden /> {DURATION}</li>
             <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" aria-hidden /> {x.format}</li>
           </ul>
