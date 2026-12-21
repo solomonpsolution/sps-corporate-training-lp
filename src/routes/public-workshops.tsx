@@ -91,7 +91,7 @@ function Page() {
 
   return (
     <div className="bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border bg-[oklch(0.9_0.015_85)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <Logo />
           <div className="flex items-center gap-5">
@@ -103,36 +103,31 @@ function Page() {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className={`relative isolate overflow-hidden ${DARK}`}>
-        <img src="/corporate-training-lp/SPS-2.webp" alt="" aria-hidden width={593} height={400} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.15_0.03_262)]/90 via-[oklch(0.15_0.03_262)]/65 to-[oklch(0.15_0.03_262)]/20" />
-        <div className="relative mx-auto grid min-h-[600px] max-w-6xl content-center items-center gap-10 px-5 py-20 lg:grid-cols-[minmax(0,1fr)_440px] lg:py-12 xl:grid-cols-[minmax(0,1fr)_480px]">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-highlight">Public workshop · Dubai</p>
-            <h1 className="mt-4 max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl lg:text-4xl xl:text-5xl">
-              {tc(w?.h1 ?? "Public Workshops in Dubai")}
-            </h1>
-            <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:flex-wrap sm:gap-x-7">
-              {(w?.heroPoints ?? ["4 day workshops, in English", "For companies, individuals can also join", "Train the Trainer, sales leadership, presentation and AI in HR"]).map((p) => (
-                <li key={p} className="flex items-center gap-2 font-medium">
-                  <Check className="h-5 w-5 text-highlight" />
-                  {tc(p)}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-white/90">
-              <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:whitespace-nowrap">
-              <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
-                Get the Next Dates and Fee
-              </button>
-              <CallbackButton topics={text.topicOptions ?? []} defaultTopic={topic} topicLabel="Workshop" enquiryType={text.enquiryType ?? "Public Workshop"} />
-            </div>
-          </div>
-          <div className="hidden lg:block">
-            <LeadForm topic={topic} id="workshop-form-hero" compact text={text} />
+      {/* Hero: same style as HR Consulting. Photo fills the banner on laptops, softly blurred and lightened (beige)
+          behind the text on the left. Phones: photo on top, text under it. The form opens from the buttons. */}
+      <section className="relative overflow-hidden bg-background lg:min-h-[560px]">
+        <img src="/corporate-training-lp/SPS-2.webp" alt="Participants at an SPS public workshop in Dubai" width={593} height={400} fetchPriority="high" decoding="async" className="h-40 w-full object-cover sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-full" />
+        <div aria-hidden className="absolute inset-0 hidden backdrop-blur-md [mask-image:linear-gradient(to_right,black_30%,transparent_62%)] lg:block" />
+        <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(to_right,oklch(0.966_0.007_88/0.95)_0%,oklch(0.966_0.007_88/0.85)_38%,oklch(0.966_0.007_88/0.35)_58%,transparent_75%)] lg:block" />
+        <div className="relative flex flex-col justify-center px-5 py-8 text-foreground sm:px-10 sm:py-12 lg:min-h-[560px] lg:w-[52%] lg:px-14 lg:py-10">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Public workshop · Dubai</p>
+          <h1 className="mt-4 font-display text-3xl leading-tight md:text-5xl lg:text-4xl">{tc(w?.h1 ?? "Public Workshops in Dubai")}</h1>
+          <ul className="mt-6 grid gap-y-2.5 text-sm">
+            {(w?.heroPoints ?? ["4 day workshops, in English", "For companies, individuals can also join", "Train the Trainer, sales leadership, presentation and AI in HR"]).map((p) => (
+              <li key={p} className="flex items-start gap-2 font-medium">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                {tc(p)}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-foreground/80">
+            <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:whitespace-nowrap">
+            <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
+              Get the Next Dates and Fee
+            </button>
+            <CallbackButton topics={text.topicOptions ?? []} defaultTopic={topic} topicLabel="Workshop" enquiryType={text.enquiryType ?? "Public Workshop"} className="border-primary! text-primary! hover:bg-primary! hover:text-primary-foreground!" />
           </div>
         </div>
       </section>
@@ -152,7 +147,7 @@ function Page() {
         </dl>
       </section>
 
-      <ClientLogos logos={[...TRAINING_CLIENTS, ...CONSULTING_CLIENTS]} onPage />
+      <ClientLogos logos={[...TRAINING_CLIENTS, ...CONSULTING_CLIENTS]} onPage caseStudies={false} />
 
       {/* What our clients say */}
       <section className="overflow-hidden bg-card py-20 [&_figure]:bg-background" style={{ contentVisibility: "auto" }}>
@@ -287,7 +282,8 @@ function Page() {
         </div>
       </section>
 
-      <ClientsAndCaseStudies />
+      {/* No case studies: the 3 SPS case studies are consulting work, not training. */}
+      <ClientsAndCaseStudies caseStudies={false} />
 
       {w && (
         <section className="py-20" style={{ contentVisibility: "auto" }}>

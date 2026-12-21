@@ -4,7 +4,7 @@ import { CLIENTS_SECTION_ID } from "@/components/sps/ClientsAndCaseStudies";
 
 // "Trusted by leading organisations": a grid on computers, one sliding row on phones,
 // then a button to the case studies on the main website.
-export function ClientLogos({ logos, className = "", onPage = false }: { logos: ClientLogo[]; className?: string; onPage?: boolean }) {
+export function ClientLogos({ logos, className = "", onPage = false, caseStudies = true }: { logos: ClientLogo[]; className?: string; onPage?: boolean; caseStudies?: boolean }) {
   return (
   <section className={`py-16 ${className}`}>
     <div className="mx-auto max-w-6xl px-5 text-center">
@@ -46,7 +46,7 @@ export function ClientLogos({ logos, className = "", onPage = false }: { logos: 
           : { href: CASE_STUDIES_URL, target: "_blank", rel: "noopener noreferrer" })}
         className="mt-8 inline-block rounded-full border-2 border-primary px-6 py-3 font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
       >
-        View more clients and case studies
+        {caseStudies ? "View more clients and case studies" : "View more clients"}
       </a>
     </div>
   </section>

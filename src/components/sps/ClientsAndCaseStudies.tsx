@@ -12,11 +12,11 @@ const GROUPS: [string, ClientLogo[]][] = [
 
 // Every client logo and case study from the SPS website, lower on the page.
 // The "View more clients and case studies" button jumps here.
-export function ClientsAndCaseStudies({ className = "" }: { className?: string }) {
+export function ClientsAndCaseStudies({ className = "", caseStudies = true }: { className?: string; caseStudies?: boolean }) {
   return (
     <section id={CLIENTS_SECTION_ID} className={`scroll-mt-20 bg-card py-20 ${className}`}>
       <div className="mx-auto max-w-6xl px-5">
-        <h2 className="font-display text-3xl md:text-4xl">Our Clients and Case Studies</h2>
+        <h2 className="font-display text-3xl md:text-4xl">{caseStudies ? "Our Clients and Case Studies" : "Our Clients"}</h2>
 
         {GROUPS.map(([label, logos]) => (
           <div key={label} className="mt-10">
@@ -31,6 +31,8 @@ export function ClientsAndCaseStudies({ className = "" }: { className?: string }
           </div>
         ))}
 
+        {caseStudies && (
+          <>
         <h3 className="mt-14 text-sm font-semibold uppercase tracking-widest text-muted-foreground">Case Studies</h3>
         <div className="mt-4 grid gap-5 md:grid-cols-3">
           {CASE_STUDIES.map((cs) => (
@@ -56,6 +58,8 @@ export function ClientsAndCaseStudies({ className = "" }: { className?: string }
         <p className="mt-6 text-sm text-muted-foreground">
           SPS respects client confidentiality and shares engagement information only where publication has been expressly approved.
         </p>
+          </>
+        )}
       </div>
     </section>
   );

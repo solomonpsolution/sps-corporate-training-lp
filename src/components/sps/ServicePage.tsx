@@ -24,6 +24,8 @@ export type ServiceGroup = { title: string; intro: string; image: string; detail
 export type ServiceSection = { title: string };
 
 export type ServicePageContent = {
+  /** false hides the case studies (Talent Search: all 3 SPS case studies are consulting work). */
+  caseStudies?: boolean;
   /** Default H1, and H1 per ?topic= value (one per ad group). */
   headline: string;
   headlines: Record<string, string>;
@@ -157,7 +159,7 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
         </dl>
       </section>
 
-      <ClientLogos logos={c.logos} onPage />
+      <ClientLogos logos={c.logos} onPage caseStudies={c.caseStudies !== false} />
 
       {/* What our clients say: real Google reviews */}
       <section className="overflow-hidden bg-card py-20 [&_figure]:bg-background" style={{ contentVisibility: "auto" }}>
@@ -331,7 +333,7 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
         </div>
       </section>
 
-      <ClientsAndCaseStudies />
+      <ClientsAndCaseStudies caseStudies={c.caseStudies !== false} />
 
       {/* FAQ */}
       <section className="py-20" style={{ contentVisibility: "auto" }}>
