@@ -106,7 +106,7 @@ function Page() {
       {/* Hero: same style as HR Consulting. Photo fills the banner on laptops, softly blurred and lightened (beige)
           behind the text on the left. Phones: photo on top, text under it. The form opens from the buttons. */}
       <section className="relative overflow-hidden bg-background lg:min-h-[560px]">
-        <img src="/corporate-training-lp/SPS-2.webp" alt="Participants at an SPS public workshop in Dubai" width={593} height={400} fetchPriority="high" decoding="async" className="h-40 w-full object-cover sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-full" />
+        <img src="/corporate-training-lp/workshop-hero.webp" alt="Participants at an SPS public workshop in Dubai" width={1280} height={960} fetchPriority="high" decoding="async" className="h-40 w-full object-cover sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-full" />
         <div aria-hidden className="absolute inset-0 hidden backdrop-blur-md [mask-image:linear-gradient(to_right,black_30%,transparent_62%)] lg:block" />
         <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(to_right,oklch(0.966_0.007_88/0.95)_0%,oklch(0.966_0.007_88/0.85)_38%,oklch(0.966_0.007_88/0.35)_58%,transparent_75%)] lg:block" />
         <div className="relative flex flex-col justify-center px-5 py-8 text-foreground sm:px-10 sm:py-12 lg:min-h-[560px] lg:w-[52%] lg:px-14 lg:py-10">
