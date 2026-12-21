@@ -1,10 +1,10 @@
-// The 4 public workshops chosen in the meeting of Friday 18 December 2026: the corporate
-// training topics with the most Google searches (Keyword Planner, UAE, checked Sunday 20 December 2026):
-// hr courses in dubai 590, public speaking course dubai 390, sales training dubai 170, train the trainer 140.
-// Course content comes from the SPS website programme pages (read Monday 21 December 2026):
-// /corporate-training/programmes/human-resource-management, /presentation-skills,
-// /professional-selling-skills-training and /train-the-trainer.
-// DATES, VENUE and FEE are not published anywhere yet: Surya confirms them (minutes, 18 December).
+// The 4 public workshops and their dates, as sent by the SPS team on Monday 21 December 2026.
+// All 4 run Monday to Thursday, 4 days. SPS gave no hours per day, so the pages say "4 days" only.
+// Content: Train the Trainer from the SPS programme page; Presentation from the SPS article
+// "Advanced presentation skills training in Dubai"; Sales Leadership from the SPS article
+// "Performance management is more than an annual appraisal" plus common modules on Meirc's sales courses;
+// AI in HR from the SPS article "How artificial intelligence is changing recruitment and people management"
+// plus common modules on Meirc's AI for HR course (all read 21 December 2026). Drafted for Solomon's approval.
 
 export type Workshop = {
   key: string;
@@ -13,11 +13,11 @@ export type Workshop = {
   /** One line for the workshop cards. */
   short: string;
   heroPoints: string[];
-  /** Placeholder dates until Surya confirms them. */
+  /** Dates sent by the SPS team. */
   dates: string;
   format: string;
   learn: string[];
-  /** What the 2 days cover, in the order of the SPS programme page. */
+  /** What the 4 days cover. */
   parts: { title: string; items: string[] }[];
   who: string[];
   youGet: string[];
@@ -25,123 +25,20 @@ export type Workshop = {
   extraFaqs: [string, string][];
 };
 
-/** Not confirmed yet. Replace with the real dates when Surya sends them. */
-/** Overview page: the first placeholder date. */
-export const NEXT_DATES = "From 11 January 2027";
+/** Overview page: the first date. */
+export const NEXT_DATES = "From 18 January 2027";
 export const FEE = "On request";
-export const DURATION = "2 days, 16 hours";
+export const DURATION = "4 days";
 export const LANGUAGE = "English";
 
 export const WORKSHOPS: Workshop[] = [
   {
-    key: "hr-courses",
-    dates: "11 to 12 January 2027",
-    name: "Human Resource Management",
-    h1: "HR Course in Dubai: Human Resource Management",
-    short: "Recruitment, HR policies, performance management, employee relations and compliance.",
-    heroPoints: ["2 days, 16 hours, in English", "For HR teams, managers and business owners", "Practical HR you can apply at work"],
-    format: "Dubai, venue shared on registration",
-    learn: [
-      "Understand the core HR functions: recruitment, performance management and employee relations",
-      "Create HR policies that fit your company goals and UAE rules",
-      "Attract, interview and hire the right people",
-      "Set up a performance management system that supports growth",
-      "Handle employee issues, grievances and disputes",
-      "Apply the key employment laws and reduce legal risk",
-    ],
-    parts: [
-      {
-        title: "Core HR functions and policies",
-        items: [
-          "Introduction to HRM: key HR functions and roles",
-          "Recruitment and selection: job descriptions, interviewing, selection decisions",
-          "HR policies and compliance: writing policies, applying employment laws",
-          "Performance management: systems, goals and KPIs, appraisals and feedback",
-        ],
-      },
-      {
-        title: "Employee relations and advanced topics",
-        items: [
-          "Employee relations and conflict resolution",
-          "Training and development: needs, programmes and measuring results",
-          "Compensation and benefits: packages, benefits, links to company goals",
-          "Strategic HR: HR metrics and analytics, future trends in HR",
-        ],
-      },
-    ],
-    who: ["HR managers, specialists and coordinators", "Team leaders and managers", "Business owners and executives", "People new to HR"],
-    youGet: ["Practical HR skills you can use straight away", "A clear view of how HR supports company strategy", "Confidence with difficult HR situations", "Contacts with HR peers"],
-    companyGets: ["Better HR practices", "Better hiring and retention", "Lower legal risk through compliance", "More engaged employees"],
-    extraFaqs: [],
-  },
-  {
-    key: "public-speaking",
-    dates: "18 to 19 January 2027",
-    name: "Public Speaking and Presentation Skills",
-    h1: "Public Speaking and Presentation Skills Course in Dubai",
-    short: "Structure, slides, voice and body language, storytelling, nerves and tough questions.",
-    heroPoints: ["2 days, 16 hours, in English", "You practise and get feedback", "Speak with confidence at work"],
-    format: "Dubai, venue shared on registration",
-    learn: [
-      "Communicate ideas clearly and with confidence",
-      "Structure a presentation with a strong opening, message and close",
-      "Use slides, charts and visuals that support your message",
-      "Manage nerves and stay composed in front of an audience",
-      "Use body language, voice and storytelling to hold attention",
-      "Handle questions, objections and criticism professionally",
-    ],
-    parts: [
-      { title: "Foundations of effective presentations", items: ["Principles of business communication", "Overcoming common communication barriers"] },
-      { title: "Structuring your presentation", items: ["Why structure matters", "Organising content", "Openings and closings that engage"] },
-      { title: "Content and visual aids", items: ["Persuasive key messages", "Slides and multimedia", "Graphs, charts and visuals"] },
-      { title: "Practical session: building your presentation", items: ["Your outline, with trainer feedback", "Peer review"] },
-      { title: "Delivery and audience engagement", items: ["Overcoming fear and nerves", "Voice, eye contact and body language", "Keeping the audience's attention"] },
-      { title: "Storytelling", items: ["Stories that persuade", "Linking stories to business messages", "Real world examples"] },
-      { title: "Questions and feedback", items: ["Difficult questions and objections"] },
-    ],
-    who: ["Professionals who present to clients and executives", "Managers and team leaders who run meetings", "Sales and marketing professionals", "Entrepreneurs and business owners", "Anyone who wants to speak with more confidence"],
-    youGet: [],
-    companyGets: [],
-    extraFaqs: [],
-  },
-  {
-    key: "sales",
-    dates: "25 to 26 January 2027",
-    name: "Professional Selling Skills",
-    h1: "Sales Training in Dubai: Professional Selling Skills",
-    short: "The sales process, customer needs, objections, closing and sales productivity.",
-    heroPoints: ["2 days, 16 hours, in English", "For sales teams and business owners", "Techniques you use on the next call"],
-    format: "Dubai, venue shared on registration",
-    learn: [
-      "Understand each stage of the sale, from prospecting to closing",
-      "Find the customer's real needs and tailor your approach",
-      "Present your offer persuasively",
-      "Build trust and keep customers for the long term",
-      "Handle objections and close with confidence",
-      "Plan your time and sales activities for more results",
-    ],
-    parts: [
-      {
-        title: "The sales process and core skills",
-        items: ["Introduction to professional selling", "Stages of the sale, qualifying prospects", "Customer needs: active listening and questioning", "Communication and sales presentations"],
-      },
-      {
-        title: "Selling techniques in practice",
-        items: ["Building and keeping customer relationships", "Handling objections and turning them into opportunities", "Closing: buying signals and timing", "Time management and sales productivity", "Your personal sales action plan"],
-      },
-    ],
-    who: ["Sales professionals", "Account managers", "Business development managers", "Sales managers and team leaders", "Marketing professionals", "Entrepreneurs and small business owners"],
-    youGet: ["Practical techniques that raise conversion", "Sales skills that support promotion", "Confidence in every sales situation", "A wider sales network"],
-    companyGets: ["Higher sales revenue", "Happier customers who stay", "An edge over competitors", "A stronger sales team", "More accurate sales forecasts"],
-    extraFaqs: [],
-  },
-  {
     key: "train-the-trainer",
-    dates: "1 to 2 February 2027",
-    name: "Train the Trainer",
-    h1: "Train the Trainer Course in Dubai",
+    dates: "18 to 21 January 2027",
+    name: "CPD UK Certified Train the Trainer",
+    h1: "CPD UK Certified Train the Trainer (TTT) Course in Dubai",
     short: "Adult learning, training design, delivery, facilitation and evaluation, with a mini session you deliver.",
-    heroPoints: ["2 days, 16 hours, in English", "CPD accredited certificate", "In person or online"],
+    heroPoints: ["4 days, 18 to 21 January 2027", "CPD UK certified", "In person or online"],
     format: "Dubai, venue shared on registration",
     learn: [
       "Design and deliver training using adult learning principles",
@@ -167,8 +64,96 @@ export const WORKSHOPS: Workshop[] = [
       ["Can I join online?", "Yes. Train the Trainer runs in person and online."],
     ],
   },
+  {
+    key: "sales-leadership",
+    dates: "25 to 28 January 2027",
+    name: "Sales Leadership and Performance Management",
+    h1: "Sales Leadership and Performance Management Training Course in Dubai",
+    short: "Lead a sales team: culture, targets, pipeline, KPIs, coaching, feedback and performance reviews.",
+    heroPoints: ["4 days, 25 to 28 January 2027", "For sales managers and team leaders", "Tools you use with your team on Monday"],
+    format: "Dubai, venue shared on registration",
+    learn: [
+      "Move from top seller to leader of a sales team",
+      "Build a sales culture where people want to hit target",
+      "Set clear targets and KPIs for every salesperson",
+      "Manage the pipeline and forecast with more accuracy",
+      "Coach your salespeople and give feedback that changes results",
+      "Handle underperformance early and fairly",
+      "Run reviews that link results to development",
+    ],
+    parts: [
+      { title: "Day 1: The sales leader's role and culture", items: ["From top seller to sales leader", "What a high performing sales culture looks like", "Motivation and a can do attitude in the team"] },
+      { title: "Day 2: Targets, pipeline and KPIs", items: ["Setting SMART sales targets", "Pipeline management and forecasting", "Sales KPIs and dashboards that matter"] },
+      { title: "Day 3: Managing sales performance", items: ["Continuous feedback and one to ones", "Coaching salespeople", "Recognition and rewards", "Dealing with underperformance"] },
+      { title: "Day 4: Results and your plan", items: ["Performance reviews linked to development", "Leading negotiations and big deals", "Managing pressure in high performing teams", "Your 90 day sales leadership plan"] },
+    ],
+    who: ["Sales managers and sales directors", "Sales team leaders and supervisors", "Senior salespeople moving into a leadership role", "Business development managers", "Business owners who lead their own sales team"],
+    youGet: ["A clear way to lead and coach your team", "KPIs and a review routine you can use straight away", "Confidence handling difficult performance talks", "A 90 day plan for your own team"],
+    companyGets: ["A sales team that hits target more often", "More accurate forecasts", "Lower turnover of good salespeople", "Managers who coach instead of chase"],
+    extraFaqs: [],
+  },
+  {
+    key: "public-speaking",
+    dates: "1 to 4 February 2027",
+    name: "Advanced Presentation Skills and Public Speaking",
+    h1: "Advanced Presentation Skills and Public Speaking Course in Dubai",
+    short: "Structure, storytelling, slides, voice and body language, persuasion and tough questions, with video feedback.",
+    heroPoints: ["4 days, 1 to 4 February 2027", "You practise on video and get feedback", "Speak with confidence and persuade"],
+    format: "Dubai, venue shared on registration",
+    learn: [
+      "Manage nerves and present with confidence",
+      "Structure a presentation with a strong opening, message and close",
+      "Use stories that make your message stick",
+      "Design slides and visuals that support you, not replace you",
+      "Use your voice and body language to hold attention",
+      "Persuade and influence decision makers",
+      "Handle questions, objections and criticism calmly",
+    ],
+    parts: [
+      { title: "Day 1: Confidence and structure", items: ["Overcoming presentation anxiety", "Structuring a presentation", "Openings and closings that engage"] },
+      { title: "Day 2: Content, stories and visuals", items: ["Storytelling for business", "Persuasive key messages", "Visual aids and PowerPoint design"] },
+      { title: "Day 3: Delivery and influence", items: ["Body language", "Voice and delivery", "Audience engagement", "Persuasion and influence"] },
+      { title: "Day 4: Leadership presentations and practice", items: ["Handling questions and objections", "Presentation skills for leaders", "Practice with video feedback, peer review and simulations"] },
+    ],
+    who: ["Managers, supervisors and team leaders", "Sales, marketing and business development professionals", "HR professionals and project managers", "Executives and entrepreneurs", "Anyone who presents to clients or senior management"],
+    youGet: ["Confidence in front of any audience", "A clear method to build any presentation", "Feedback on your own delivery, on video", "Skills that help your career"],
+    companyGets: ["Clearer meetings and presentations", "Stronger pitches to clients", "Leaders who communicate with impact"],
+    extraFaqs: [],
+  },
+  {
+    key: "ai-in-hr",
+    dates: "8 to 11 February 2027",
+    name: "AI in Human Resources Management",
+    h1: "AI in Human Resources Management Training Course in Dubai",
+    short: "Use AI in recruitment, workforce planning and people analytics, safely and fairly.",
+    heroPoints: ["4 days, 8 to 11 February 2027", "For HR managers and HR teams", "Practical exercises with AI tools"],
+    format: "Dubai, venue shared on registration",
+    learn: [
+      "Understand what AI can and cannot do for HR",
+      "Use AI to write job descriptions, screen CVs and schedule interviews",
+      "Keep people in charge of hiring decisions",
+      "Use AI for workforce planning, skills analysis and learning",
+      "Read people analytics and survey feedback with AI",
+      "Manage bias, privacy and transparency",
+      "Plan how to bring AI into your own HR team",
+    ],
+    parts: [
+      { title: "Day 1: AI basics for HR", items: ["What AI and machine learning are, in plain words", "Generative AI tools for HR work", "Where AI fits in the HR cycle"] },
+      { title: "Day 2: AI in recruitment", items: ["Job descriptions and job adverts", "CV screening and interview scheduling", "Candidate chatbots", "Keeping humans in the hiring decision"] },
+      { title: "Day 3: AI in people management", items: ["Workforce planning and skills analysis", "Learning recommendations", "People analytics", "Sentiment analysis of surveys and feedback"] },
+      { title: "Day 4: Responsible AI and your plan", items: ["Bias, privacy and transparency", "Questions to ask before adopting an AI tool", "Human skills that matter more with AI", "Your AI in HR action plan"] },
+    ],
+    who: ["HR managers and HR directors", "HR business partners", "Recruitment and talent acquisition specialists", "Learning and development professionals", "HR teams starting to use AI"],
+    youGet: ["Hands on practice with AI for real HR tasks", "A clear view of the risks and how to manage them", "An action plan for your own HR team", "Skills that keep your HR career current"],
+    companyGets: ["Faster hiring with less admin", "Fairer, better documented decisions", "Better use of people data", "An HR team ready for AI"],
+    extraFaqs: [],
+  },
 ];
 
+// Old links from before the SPS team's list of 21 December 2026.
+const OLD_KEYS: Record<string, string> = { "hr-courses": "ai-in-hr", sales: "sales-leadership" };
+
 export function workshopFor(key: string | undefined): Workshop | undefined {
-  return WORKSHOPS.find((w) => w.key === (key ?? "").toLowerCase());
+  const k = (key ?? "").toLowerCase();
+  return WORKSHOPS.find((w) => w.key === (OLD_KEYS[k] ?? k));
 }

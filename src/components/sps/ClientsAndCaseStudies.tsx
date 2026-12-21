@@ -1,3 +1,4 @@
+import { tc } from "@/lib/titleCase";
 import { Check } from "lucide-react";
 import { CASE_STUDIES, CONSULTING_CLIENTS, TALENT_CLIENTS, TRAINING_CLIENTS, logoSrc, type ClientLogo } from "@/lib/clients";
 
@@ -15,11 +16,11 @@ export function ClientsAndCaseStudies({ className = "" }: { className?: string }
   return (
     <section id={CLIENTS_SECTION_ID} className={`scroll-mt-20 bg-card py-20 ${className}`}>
       <div className="mx-auto max-w-6xl px-5">
-        <h2 className="font-display text-3xl md:text-4xl">Our clients and case studies</h2>
+        <h2 className="font-display text-3xl md:text-4xl">Our Clients and Case Studies</h2>
 
         {GROUPS.map(([label, logos]) => (
           <div key={label} className="mt-10">
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{label}</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{tc(label)}</h3>
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
               {logos.map((l) => (
                 <li key={l.name} className="flex h-20 items-center justify-center rounded-xl border border-border bg-white p-3">
@@ -30,12 +31,12 @@ export function ClientsAndCaseStudies({ className = "" }: { className?: string }
           </div>
         ))}
 
-        <h3 className="mt-14 text-sm font-semibold uppercase tracking-widest text-muted-foreground">Case studies</h3>
+        <h3 className="mt-14 text-sm font-semibold uppercase tracking-widest text-muted-foreground">Case Studies</h3>
         <div className="mt-4 grid gap-5 md:grid-cols-3">
           {CASE_STUDIES.map((cs) => (
             <article key={cs.title} className="rounded-2xl border border-border bg-background p-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-primary">{cs.place}</p>
-              <h4 className="mt-2 font-display text-xl">{cs.title}</h4>
+              <h4 className="mt-2 font-display text-xl">{tc(cs.title)}</h4>
               <p className="mt-4 text-sm font-semibold">The challenge</p>
               <p className="mt-1 text-sm text-muted-foreground">{cs.challenge}</p>
               <p className="mt-4 text-sm font-semibold">The approach</p>

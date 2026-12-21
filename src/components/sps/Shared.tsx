@@ -82,8 +82,9 @@ export function PhoneLink({ className = "" }: { className?: string }) {
 
 /** Thank-you page: fires the Google Ads lead conversion once per real submission. */
 /** Fires the thank-you conversion. Returns true when the visitor asked for the brochure. */
-export function useThankYouEvent() {
+export function useThankYouEvent(): { brochure: boolean; download: string } {
   const [brochure, setBrochure] = useState(false);
+  const [download, setDownload] = useState("");
   useEffect(() => {
     let stored: Record<string, unknown> = {};
     try {
@@ -100,9 +101,19 @@ export function useThankYouEvent() {
     setEnhancedUserData(stored["email"], stored["phone"]);
     const isBrochure = stored["request_type"] === "brochure";
     setBrochure(isBrochure);
+    if (typeof stored["download_url"] === "string" && stored["download_url"].startsWith("/corporate-training-lp/brochures/")) setDownload(stored["download_url"]);
     adsConversion(isBrochure && CERT_BROCHURE_LABEL ? CERT_BROCHURE_LABEL : pageLabels().lead);
   }, []);
-  return brochure;
+  return { brochure, download };
+}
+
+/** Download button shown on the thank-you page after a brochure or catalogue request. */
+export function DownloadButton({ href, label }: { href: string; label: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" download className="inline-flex rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
+      {label}
+    </a>
+  );
 }
 
 export function SimpleShell({ children }: { children: React.ReactNode }) {

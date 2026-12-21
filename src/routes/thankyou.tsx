@@ -1,5 +1,6 @@
+import { tc } from "@/lib/titleCase";
 import { createFileRoute } from "@tanstack/react-router";
-import { SimpleShell, WhatsAppButton, useThankYouEvent } from "@/components/sps/Shared";
+import { DownloadButton, SimpleShell, WhatsAppButton, useThankYouEvent } from "@/components/sps/Shared";
 import { noindexMeta } from "@/lib/sps";
 
 export const Route = createFileRoute("/thankyou")({
@@ -16,10 +17,16 @@ export const Route = createFileRoute("/thankyou")({
 });
 
 function ThankYou() {
-  useThankYouEvent();
+  const { download } = useThankYouEvent();
   return (
     <SimpleShell>
-      <h1 className="mt-10 font-display text-3xl leading-tight md:text-4xl">Thank you, our team will reply within minutes during working hours.</h1>
+      <h1 className="mt-10 font-display text-3xl leading-tight md:text-4xl">{tc(download ? "Thank you, your course catalogue is ready." : "Thank you, our team will reply within minutes during working hours.")}</h1>
+      {download && (
+        <div className="mt-8">
+          <DownloadButton href={download} label="Download the course catalogue" />
+          <p className="mt-4 text-muted-foreground">Our team will also contact you to plan training for your team.</p>
+        </div>
+      )}
       <div className="mt-8"><WhatsAppButton /></div>
     </SimpleShell>
   );

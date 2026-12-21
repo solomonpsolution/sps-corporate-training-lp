@@ -19,7 +19,7 @@ function Book() {
   useThankYouEvent();
   return (
     <SimpleShell>
-      <h1 className="mt-6 font-display text-3xl leading-tight md:text-4xl">Thank you, your request is in.</h1>
+      <h1 className="mt-6 font-display text-3xl leading-tight md:text-4xl">Thank You, Your Request Is In.</h1>
       <p className="mt-4 text-lg text-muted-foreground">Pick a time for a 20 minute discovery call with our training team.</p>
       {/* PLACEHOLDER: replace ZOHO_BOOKINGS_URL in src/lib/sps.ts with the real Zoho Bookings link */}
       <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card">

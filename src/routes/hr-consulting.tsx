@@ -5,6 +5,7 @@ import { WHATSAPP_TEXT_CONSULTING, noindexMeta } from "@/lib/sps";
 
 // HR Consulting landing page for Google Ads.
 // Services and wording come from the SPS website page /consulting (read Sunday 20 December 2026).
+// Hero photo and service photos and texts from the SPS website, Monday 21 December 2026 (see lib/serviceDetails.ts).
 // Keywords it answers (Keyword Planner, UAE): hr consultancy dubai 720, hr consultancy near me 210,
 // hr consultancy abu dhabi 210, best hr consultancy in dubai 90, hr outsourcing dubai 90,
 // workforce planning 90, salary benchmarking uae 50.
@@ -32,8 +33,22 @@ const C: ServicePageContent = {
     planning: "Workforce and manpower planning in the UAE",
     "abu-dhabi": "HR Consultancy for companies in Abu Dhabi and Dubai",
   },
-  intro: "We find the gaps in your HR, fix the structure and policies, and stay with you while the changes go in.",
-  heroPoints: ["We review your HR before we advise", "Practical, built for your company", "We reply within minutes"],
+  heroImage: "/corporate-training-lp/services/hero-hr.webp",
+  heroImageAlt: "SPS HR consultants in a meeting with a client",
+  heroLead: "Grow your business by aligning your HR strategy, structure and people with your goals. We stay with you while the changes go in.",
+  // Grouped from the 28 services on solomonpeoplesolutions.com/consulting (read Monday 21 December 2026).
+  heroPoints: [
+    "Strategic HR and HR transformation",
+    "Outsourced HR on retainer",
+    "HR audits and organisational diagnostics",
+    "Organisation design and job evaluation",
+    "Performance management and Balanced Scorecard",
+    "Compensation and benefits",
+    "HR policies and procedures",
+    "Talent, succession and competency frameworks",
+    "Employee engagement and surveys",
+    "Manpower planning and training needs analysis",
+  ],
   primaryCta: "Book a free consultation",
   logos: [...CONSULTING_CLIENTS, ...TRAINING_CLIENTS],
   reviewNames: ["Prasad V.", "Premalatha T.", "Remigious K.", "Mohammed M.", "Leo", "Houria R.", "SALEH A.", "Majid M.", "Roshan R."],
@@ -55,42 +70,49 @@ const C: ServicePageContent = {
     planning: "Workforce and Manpower Planning",
   },
   servicesTitle: "HR consulting services",
-  servicesIntro: "Pick one service or combine them. Every project starts with a review of where your HR stands today.",
+  servicesIntro: "Our experienced team gives strategic and hands on HR support to growing companies, government bodies and multinationals in Dubai and the UAE. Open any service to see the full scope.",
   groups: [
     {
       title: "HR Audit",
       intro: "A clear, evidence based view of your HR risks, gaps and priorities before you decide where to invest or change.",
-      items: ["HR audit and HR assessment", "Culture, systems and process audits", "Organisational diagnostics", "Employee and leadership surveys"],
+      image: "/corporate-training-lp/services/hr-audit.webp",
+      details: "hr-audit",
     },
     {
       title: "Outsourced HR (HR Retainer)",
       intro: "Senior HR judgement and practical support for growing companies, without building a full HR leadership team.",
-      items: ["Ongoing HR advice on retainer", "Support for managers on people issues", "HR set up for new and growing companies", "HR transformation"],
+      image: "/corporate-training-lp/services/outsourced-hr.webp",
+      details: "outsourced-hr",
     },
     {
       title: "Organisation Design",
       intro: "Structures, roles and decision rights that match how your company needs to work now.",
-      items: ["Organisation structure and reporting lines", "Job analysis and job evaluation", "Role profiles and responsibilities", "Balanced Scorecard"],
+      image: "/corporate-training-lp/services/organisation-design.webp",
+      details: "organisation-design",
     },
     {
       title: "Performance Management",
       intro: "Goals, feedback and accountability your managers actually use, linked to your strategy.",
-      items: ["Performance management systems", "KPIs and goal setting", "Competency frameworks", "Talent management and succession planning"],
+      image: "/corporate-training-lp/services/performance-management.webp",
+      details: "performance-management",
     },
     {
       title: "Compensation and Benefits",
       intro: "Pay and reward that is fair inside the company and competitive in the market.",
-      items: ["Salary structures and grading", "Salary benchmarking", "Benefits review", "Reward policy"],
+      image: "/corporate-training-lp/services/compensation-benefits.webp",
+      details: "compensation-benefits",
     },
     {
       title: "HR Policies and Procedures",
       intro: "Clear, consistent people policies that cut manager guesswork and reduce risk.",
-      items: ["HR policy and procedure manual", "Employee handbook", "Review of outdated policies", "Policy roll out to managers"],
+      image: "/corporate-training-lp/services/policies.webp",
+      details: "policies",
     },
     {
       title: "Workforce and Manpower Planning",
       intro: "The right people, with the right skills, in the right roles, now and as you grow.",
-      items: ["Manpower planning", "Workforce planning", "Training needs analysis", "Learning and development strategy"],
+      image: "/corporate-training-lp/services/manpower-planning.webp",
+      details: "manpower-planning",
     },
   ],
   steps: [

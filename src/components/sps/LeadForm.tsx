@@ -1,3 +1,4 @@
+import { tc } from "@/lib/titleCase";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import {
@@ -40,6 +41,8 @@ export type LeadFormText = {
   enquiryType?: string;
   /** Show a "Company or Individual" switch (public workshops). Individuals skip the company fields. */
   audienceChoice?: boolean;
+  /** A file the visitor downloads on the thank-you page, e.g. the course catalogue. */
+  downloadUrl?: string;
 };
 type Audience = "Company" | "Individual";
 
@@ -121,7 +124,7 @@ export function LeadForm({
     try {
       await Promise.race([sending, slow]);
       pushEvent({ event: "generate_lead", lead_quality: quality, training_topic: v.training_topic, company_size: v.company_size });
-      sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: v.training_topic, company_size: v.company_size, lead_quality: quality, email: v.work_email.trim(), phone: v.phone }));
+      sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: v.training_topic, company_size: v.company_size, lead_quality: quality, email: v.work_email.trim(), phone: v.phone, download_url: text.downloadUrl ?? "" }));
       navigate({ to: "/thankyou" });
     } catch {
       setSubmitError(`Sorry, we couldn't send your request. Please try again, or call us on ${PHONE_DISPLAY}. Your details are still here.`);
@@ -149,7 +152,7 @@ export function LeadForm({
 
   return (
     <form id={id} onSubmit={onSubmit} noValidate className="scroll-mt-6 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 md:p-7">
-      <h2 className="font-display text-2xl text-foreground">{text.title ?? "Request a training proposal"}</h2>
+      <h2 className="font-display text-2xl text-foreground">{tc(text.title ?? "Request a training proposal")}</h2>
       {text.audienceChoice && (
         <div role="radiogroup" aria-label="Who is joining?" className="mt-4 grid grid-cols-2 gap-2 rounded-full bg-muted p-1">
           {(["Company", "Individual"] as const).map((a) => (
@@ -164,7 +167,7 @@ export function LeadForm({
               }}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${audience === a ? "bg-primary text-primary-foreground shadow" : "text-foreground hover:bg-background"}`}
             >
-              {a}
+              {tc(a)}
             </button>
           ))}
         </div>
@@ -187,7 +190,7 @@ export function LeadForm({
         disabled={loading}
         className="mt-5 w-full rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
       >
-        {loading ? "Sending…" : (text.submitLabel ?? "Request my proposal")}
+        {tc(loading ? "Sending…" : (text.submitLabel ?? "Request my proposal"))}
       </button>
       <p className="mt-3 text-center text-sm text-muted-foreground">We reply within minutes during working hours.</p>
     </form>

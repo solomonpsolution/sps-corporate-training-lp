@@ -5,6 +5,7 @@ import { WHATSAPP_TEXT_TALENT, noindexMeta } from "@/lib/sps";
 
 // Talent Search landing page for Google Ads. For employers only, not job seekers.
 // Services and wording come from the SPS website page /talent-search (read Sunday 20 December 2026).
+// Hero photo and service photos and texts from the SPS website, Monday 21 December 2026 (see lib/serviceDetails.ts).
 // Keywords it answers (Keyword Planner, UAE): recruitment services uae 390, headhunters dubai 320,
 // executive search dubai 210, hr recruitment companies in dubai 90, executive search firms dubai 40,
 // recruitment process outsourcing 30.
@@ -27,8 +28,20 @@ const C: ServicePageContent = {
     rpo: "Recruitment Process Outsourcing in the UAE",
     assessment: "Candidate assessment and structured interviews in Dubai",
   },
-  intro: "We find, assess and bring you leaders and specialists who fit the role, the team and your culture.",
-  heroPoints: ["For employers hiring in the UAE and GCC", "Candidates assessed, not just shortlisted", "We reply within minutes"],
+  heroImage: "/corporate-training-lp/services/hero-talent.webp",
+  heroImageAlt: "An SPS consultant reviewing a CV during a video interview",
+  heroLead: "We find, assess and bring you leaders and specialists who fit the role, the team and your culture.",
+  // Grouped from the 13 services on solomonpeoplesolutions.com/talent-search (read Monday 21 December 2026).
+  heroPoints: [
+    "Executive search for senior and leadership roles",
+    "Headhunting and specialist headhunting",
+    "Permanent recruitment and selection",
+    "Project recruitment and mobilisations",
+    "Recruitment process outsourcing",
+    "Candidate, personality and psychometric assessment",
+    "Structured interview support",
+    "For employers hiring in the UAE and GCC",
+  ],
   primaryCta: "Book a free consultation",
   logos: [...TALENT_CLIENTS, ...TRAINING_CLIENTS],
   reviewNames: ["Prasad V.", "Premalatha T.", "Remigious K.", "Mohammed M.", "Leo", "SALEH A.", "Anu S.", "Roshan R.", "Saad A."],
@@ -48,32 +61,37 @@ const C: ServicePageContent = {
     assessment: "Candidate Assessment",
   },
   servicesTitle: "Search and assessment services",
-  servicesIntro: "Support at each stage of hiring, from the role brief to the appointment.",
+  servicesIntro: "Our team supports employers at each stage of hiring, from the role brief to the appointment. Open any service to see the full scope.",
   groups: [
     {
       title: "Executive Search",
       intro: "For senior and strategic appointments that shape strategy, culture and performance.",
-      items: ["CEO, director and senior manager roles", "Discreet, confidential search", "Leadership fit assessed against your future needs", "Shortlist with clear evidence for each candidate"],
+      image: "/corporate-training-lp/services/executive-search.webp",
+      details: "executive-search",
     },
     {
       title: "Headhunting",
       intro: "Access to passive, highly skilled candidates who are not applying to job adverts.",
-      items: ["Specialist headhunting", "Direct, discreet approach to candidates", "Industry networks across the UAE and GCC", "Hard to fill and niche roles"],
+      image: "/corporate-training-lp/services/headhunting.webp",
+      details: "headhunting",
     },
     {
       title: "Permanent Recruitment",
       intro: "A dependable route from role requirement to appointment for professional, managerial and operational hiring.",
-      items: ["Permanent recruitment", "Project recruitment and mobilisations", "Recruitment and selection", "Clear updates at every stage"],
+      image: "/corporate-training-lp/services/permanent-recruitment.webp",
+      details: "permanent-recruitment",
     },
     {
       title: "Recruitment Process Outsourcing",
       intro: "When hiring demand is bigger than your internal team can handle.",
-      items: ["Part or full recruitment outsourcing", "Process, reporting and ownership set up", "Support for your in house recruiters", "Consistent hiring across sites"],
+      image: "/corporate-training-lp/services/rpo.webp",
+      details: "rpo",
     },
     {
       title: "Candidate Assessment",
       intro: "Lower hiring risk with evidence linked to the role, not first impressions.",
-      items: ["Personality and psychometric assessments", "Structured interview support", "Competency based interviews", "Assessment reports for each candidate"],
+      image: "/corporate-training-lp/services/candidate-assessment.webp",
+      details: "candidate-assessment",
     },
   ],
   steps: [

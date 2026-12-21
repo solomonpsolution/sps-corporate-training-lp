@@ -8,7 +8,7 @@ export function ClientLogos({ logos, className = "", onPage = false }: { logos: 
   return (
   <section className={`py-16 ${className}`}>
     <div className="mx-auto max-w-6xl px-5 text-center">
-      <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Trusted by leading organisations</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Trusted by Leading Organisations</h2>
       {/* Phones: one row sliding left to right */}
       <div className="mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] md:hidden">
         <ul className="logo-slide flex w-max gap-4">

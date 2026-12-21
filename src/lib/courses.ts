@@ -8,6 +8,10 @@ export type Course = {
   points: readonly string[];
   badge?: string;
   eligibility?: string; // short "who can take the exam" line shown in the first screen
+  /** Next batch, as sent by the SPS team on Monday 21 December 2026. */
+  nextBatch?: string;
+  /** Brochure PDF, given after the brochure form. */
+  brochure?: string;
   details?: CourseDetailsContent;
 };
 
@@ -452,6 +456,8 @@ export const COURSES: readonly Course[] = [
     intro: "Prepare for the PMI Project Management Professional exam with structured, PMBOK based training led by experienced trainers.",
     points: ["PMBOK based exam preparation", "Covers the 180 question, 240 minute PMP exam", "Online or classroom sessions in Dubai"],
     badge: "Exam prep for PMI's PMP",
+    nextBatch: "Next batch: 9 January to 6 February 2027, 5 Saturdays, online",
+    brochure: "/corporate-training-lp/brochures/SPS-PMP-Brochure.pdf",
     details: PMP_DETAILS,
   },
   {
@@ -507,6 +513,8 @@ export const COURSES: readonly Course[] = [
     points: ["Exam preparation for IFMA's CFM", "For facility management professionals", "Covers the 180 question, 240 minute CFM exam"],
     badge: "Exam prep for IFMA's CFM",
     eligibility: "Who can take the CFM exam: a facility management degree plus 3 years of FM work, or 5 years of FM work without the degree.",
+    nextBatch: "Next batch: 10 January to 7 February 2027, 5 Sundays, online",
+    brochure: "/corporate-training-lp/brochures/SPS-CFM-Brochure.pdf",
     details: CFM_DETAILS,
   },
   {
@@ -517,6 +525,8 @@ export const COURSES: readonly Course[] = [
     points: ["CPD UK approved certificate", "Training needs analysis, budgets and ROI", "For companies nominating staff and for individuals"],
     badge: "CPD UK approved",
     eligibility: "Companies nominate their training and HR teams. Individuals can enrol directly.",
+    nextBatch: "Next batch: 23 January to 13 February 2027, 4 Saturdays, online",
+    brochure: "/corporate-training-lp/brochures/SPS-CTFM-Brochure.pdf",
     details: CTFM_DETAILS,
   },
   {

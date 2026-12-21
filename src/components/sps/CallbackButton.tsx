@@ -1,3 +1,4 @@
+import { tc } from "@/lib/titleCase";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Phone } from "lucide-react";
@@ -105,11 +106,11 @@ export function CallbackButton({
         className={`inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white hover:bg-white hover:text-foreground ${className}`}
       >
         <Phone className="h-5 w-5" />
-        Get a callback in 1 minute
+        Get a Callback in 1 Minute
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md">
-          <DialogTitle className="font-serif text-2xl">Get a callback in 1 minute</DialogTitle>
+          <DialogTitle className="font-serif text-2xl">Get a Callback in 1 Minute</DialogTitle>
           <p className="text-sm text-muted-foreground">
             Leave your name and mobile. We call you back within 1 minute during working hours.
           </p>
@@ -135,7 +136,7 @@ export function CallbackButton({
               {errors.topic && <span className="mt-1 block text-sm text-destructive">{errors.topic}</span>}
             </label>
             <button type="submit" disabled={loading} className="w-full rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60">
-              {loading ? "Sending..." : "Call me back"}
+              {tc(loading ? "Sending..." : "Call me back")}
             </button>
             {submitError && <p className="text-sm text-destructive">{submitError}</p>}
           </form>

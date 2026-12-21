@@ -1,7 +1,8 @@
+import { tc } from "@/lib/titleCase";
 import { createFileRoute } from "@tanstack/react-router";
 import { CallbackButton } from "@/components/sps/CallbackButton";
 import { useEffect, useRef, useState } from "react";
-import { Check, Phone, Star } from "lucide-react";
+import { CalendarDays, Check, Download, Phone, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CourseDetails } from "@/components/sps/CourseDetails";
@@ -183,6 +184,7 @@ function Courses() {
   const topicKey = current?.key ?? "";
   const [topic, setTopic] = useState(current?.name ?? "");
   const [open, setOpen] = useState(false);
+  const [brochureOpen, setBrochureOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
@@ -244,7 +246,7 @@ function Courses() {
           <div className="flex items-center gap-5">
             <PhoneLink className="hidden text-sm font-semibold text-foreground hover:text-primary sm:inline" />
             <button onClick={() => openForm()} className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-              Get in touch
+              Get in Touch
             </button>
           </div>
         </div>
@@ -255,7 +257,7 @@ function Courses() {
         <HeroSlides />
         <div className="relative mx-auto grid min-h-[620px] max-w-6xl content-center items-center gap-10 px-5 py-20 md:min-h-[680px] lg:grid-cols-[minmax(0,1fr)_400px] lg:py-12 xl:grid-cols-[minmax(0,1fr)_420px]">
           <div>
-          <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl lg:text-4xl xl:text-5xl">{headline}</h1>
+          <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl lg:text-4xl xl:text-5xl">{tc(headline)}</h1>
           <p className="mt-6 max-w-2xl text-lg text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
             {current?.intro ?? "PMP, CISA, CISM, CISSP, CFPS, CFM, CTFM, Train the Trainer, communication and management courses. Online or in a classroom in Dubai, led by experienced trainers."}
           </p>
@@ -263,10 +265,15 @@ function Courses() {
             {[current?.badge ?? "Online or classroom", "Led by expert trainers", "We reply within minutes", "Pay in instalments with Tabby or Tamara"].map((c) => (
               <li key={c} className="flex items-center gap-2 font-medium">
                 <Check className="h-5 w-5 text-highlight" />
-                {c}
+                {tc(c)}
               </li>
             ))}
           </ul>
+          {current?.nextBatch && (
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-highlight px-4 py-2 text-sm font-semibold text-foreground md:text-base">
+              <CalendarDays className="h-5 w-5" aria-hidden /> {current.nextBatch}
+            </p>
+          )}
           {current?.eligibility && (
             <p className="mt-6 max-w-2xl rounded-xl bg-white/10 px-4 py-3 text-sm text-white [text-shadow:0_1px_6px_rgb(0_0_0/0.5)] md:text-base">
               {current.eligibility}
@@ -277,9 +284,20 @@ function Courses() {
               onClick={() => (current?.details ? showDetails() : openForm())}
               className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90"
             >
-              Get course details
+              Get Course Details
             </button>
             <CallbackButton topics={COURSE_OPTIONS} defaultTopic={topic} topicLabel="Course" enquiryType="Course" kind="course" />
+            {current?.brochure && (
+              <button
+                onClick={() => {
+                  markEngaged();
+                  setBrochureOpen(true);
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white hover:bg-white/10"
+              >
+                <Download className="h-5 w-5" aria-hidden /> Download the Brochure
+              </button>
+            )}
           </div>
           </div>
           <div className="hidden lg:block">
@@ -291,7 +309,7 @@ function Courses() {
       {/* What our clients say: real Google reviews, scrolling */}
       <section id="testimonials" className="scroll-mt-20 overflow-hidden py-20" style={{ contentVisibility: "auto" }}>
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-display text-3xl md:text-4xl">What our clients say</h2>
+          <h2 className="font-display text-3xl md:text-4xl">What Our Clients Say</h2>
           <p className="mt-3 flex flex-wrap items-center gap-2 text-muted-foreground">
             <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
           </p>
@@ -307,7 +325,7 @@ function Courses() {
             <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-highlight">
               Contact us
             </p>
-            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Ask about the next batch.</h2>
+            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Ask About the Next Batch.</h2>
             <p className="mt-5 text-lg text-white/80">Tell us the course you want. We reply with dates, timings and format within minutes during working hours.</p>
             <p className="mt-6 text-white/80">
               Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
@@ -320,7 +338,7 @@ function Courses() {
       {/* Our experience in numbers */}
       <section className="border-b border-border bg-card py-20" style={{ contentVisibility: "auto" }}>
         <div className="mx-auto max-w-6xl px-5 text-center">
-          <h2 className="font-display text-3xl md:text-4xl">Our experience in numbers</h2>
+          <h2 className="font-display text-3xl md:text-4xl">Our Experience in Numbers</h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
             Since 2006, SPS has helped organisations across the Middle East, Africa and Asia build stronger leaders and teams.
           </p>
@@ -331,7 +349,7 @@ function Courses() {
                 <dd className="font-sans text-4xl font-extrabold tracking-tight text-primary md:text-6xl">
                   <CountUp value={n} />
                 </dd>
-                <dd className="mt-2 text-sm text-muted-foreground md:text-base">{label}</dd>
+                <dd className="mt-2 text-sm text-muted-foreground md:text-base">{tc(label)}</dd>
               </div>
             ))}
           </dl>
@@ -343,7 +361,7 @@ function Courses() {
       {/* Why SPS */}
       <section id="why" className="scroll-mt-20 bg-card py-20" style={{ contentVisibility: "auto" }}>
         <div className="mx-auto max-w-3xl px-5">
-          <h2 className="font-display text-3xl md:text-4xl">Why choose SPS?</h2>
+          <h2 className="font-display text-3xl md:text-4xl">Why Choose SPS?</h2>
           <ul className="mt-8 space-y-4">
             {WHY.map((w) => (
               <li key={w} className="flex gap-3 text-lg">
@@ -357,7 +375,7 @@ function Courses() {
 
       {/* Courses */}
       <section id="courses" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20" style={{ contentVisibility: "auto" }}>
-        <h2 className="font-display text-3xl md:text-4xl">Our courses</h2>
+        <h2 className="font-display text-3xl md:text-4xl">Our Courses</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">Online or classroom options. Ask us for the next batch dates.</p>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {/* Phone: only the searched course until "See all". Desktop: the first 6. */}
@@ -368,8 +386,9 @@ function Courses() {
                 showAll || !current || i === 0 ? "flex" : i < 6 ? "hidden md:flex" : "hidden"
               }`}
             >
-              <h3 className="font-display text-xl">{c.name}</h3>
+              <h3 className="font-display text-xl">{tc(c.name)}</h3>
               {c.badge && <p className="mt-1 text-sm font-semibold text-primary">{c.badge}</p>}
+              {c.nextBatch && <p className="mt-2 text-sm font-medium text-foreground">{c.nextBatch}</p>}
               <ul className="mt-4 flex-1 space-y-2 text-muted-foreground">
                 {c.points.map((pt) => (
                   <li key={pt} className="flex gap-2">
@@ -386,7 +405,7 @@ function Courses() {
         </div>
         {current && !showAll && (
           <button onClick={() => setShowAll(true)} className="mt-6 rounded-full border-2 border-primary px-6 py-2.5 font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
-            See all {COURSES.length} courses
+            See All {COURSES.length} Courses
           </button>
         )}
       </section>
@@ -414,7 +433,7 @@ function Courses() {
               rel="noopener noreferrer"
               className="mt-8 inline-block rounded-full border-2 border-white/80 px-6 py-3 font-semibold text-white hover:bg-white hover:text-foreground"
             >
-              Read his full profile
+              Read His Full Profile
             </a>
           </div>
           <img src="/corporate-training-lp/SPS-1.webp" alt="Solomon People Solutions certificate presentation" width={563} height={461} loading="lazy" decoding="async" className="w-full rounded-2xl object-cover shadow-2xl" />
@@ -424,13 +443,13 @@ function Courses() {
       {/* How we work */}
       <section id="steps" className="scroll-mt-20 bg-card py-20" style={{ contentVisibility: "auto" }}>
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-display text-3xl md:text-4xl">How we work</h2>
+          <h2 className="font-display text-3xl md:text-4xl">How We Work</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">From enquiry to your first session in four simple steps.</p>
           <ol className="mt-10 grid gap-6 md:grid-cols-4">
             {STEPS.map(([t, d], i) => (
               <li key={t} className="rounded-2xl bg-background p-6">
                 <span className="font-display text-3xl text-secondary">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 text-lg font-semibold">{t}</h3>
+                <h3 className="mt-3 text-lg font-semibold">{tc(t)}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{d}</p>
               </li>
             ))}
@@ -441,11 +460,11 @@ function Courses() {
       {/* FAQ */}
       <section id="faq" className="scroll-mt-20 py-20" style={{ contentVisibility: "auto" }}>
         <div className="mx-auto max-w-3xl px-5">
-          <h2 className="font-display text-3xl md:text-4xl">Frequently asked questions</h2>
+          <h2 className="font-display text-3xl md:text-4xl">Frequently Asked Questions</h2>
           <Accordion type="single" collapsible className="mt-8">
             {FAQS.map(([q, a]) => (
               <AccordionItem key={q} value={q}>
-                <AccordionTrigger className="text-left text-base font-semibold">{q}</AccordionTrigger>
+                <AccordionTrigger className="text-left text-base font-semibold">{tc(q)}</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
               </AccordionItem>
             ))}
@@ -457,11 +476,11 @@ function Courses() {
       <section className="bg-[oklch(0.18_0.03_262)] py-14 text-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="font-display text-2xl md:text-3xl">Get the next batch dates and course outline</h2>
+            <h2 className="font-display text-2xl md:text-3xl">Get the Next Batch Dates and Course Outline</h2>
             <p className="mt-2 max-w-xl text-white/80">Send an enquiry and we'll share the dates, timings and format within minutes during working hours.</p>
           </div>
           <button onClick={() => openForm()} className="shrink-0 rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
-            Enquire now
+            Enquire Now
           </button>
         </div>
       </section>
@@ -475,14 +494,23 @@ function Courses() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[92vh] max-w-lg overflow-y-auto border-0 bg-transparent p-0 shadow-none">
-          <DialogTitle className="sr-only">Enquire about a course</DialogTitle>
+          <DialogTitle className="sr-only">Enquire About a Course</DialogTitle>
           <CourseForm course={topic} id="enquiry-form-popup" />
         </DialogContent>
       </Dialog>
 
+      {current?.brochure && (
+        <Dialog open={brochureOpen} onOpenChange={setBrochureOpen}>
+          <DialogContent className="max-h-[92vh] max-w-lg overflow-y-auto border-0 bg-transparent p-0 shadow-none">
+            <DialogTitle className="sr-only">Download the Brochure</DialogTitle>
+            <CourseForm course={current.name} id="brochure-form" brochure brochureUrl={current.brochure} />
+          </DialogContent>
+        </Dialog>
+      )}
+
       <Dialog open={exitOpen} onOpenChange={setExitOpen}>
         <DialogContent className="max-w-md rounded-2xl border-0 bg-card p-8 text-center">
-          <DialogTitle className="font-display text-2xl font-normal text-foreground">Before you go</DialogTitle>
+          <DialogTitle className="font-display text-2xl font-normal text-foreground">Before You Go</DialogTitle>
           <p className="text-muted-foreground">
             Get the next batch dates and course outline. We reply within minutes during working hours.
           </p>
@@ -499,10 +527,10 @@ function Courses() {
             }}
             className="mt-4 w-full rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground hover:bg-primary/90"
           >
-            Yes, send me the details
+            Yes, Send Me the Details
           </button>
           <button onClick={() => setExitOpen(false)} className="text-sm text-muted-foreground underline hover:text-foreground">
-            No thanks
+            No Thanks
           </button>
         </DialogContent>
       </Dialog>

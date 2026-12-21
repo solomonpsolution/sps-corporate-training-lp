@@ -1,3 +1,4 @@
+import { tc } from "@/lib/titleCase";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { COURSE_OPTIONS } from "@/lib/courses";
@@ -11,7 +12,7 @@ const SEND_WAIT_MS = 4000;
 const inputCls =
   "w-full rounded-lg border border-input bg-card px-3 py-2.5 text-[15px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
-export function CourseForm({ course, id = "enquiry-form", brochure = false }: { course: string; id?: string; brochure?: boolean }) {
+export function CourseForm({ course, id = "enquiry-form", brochure = false, brochureUrl = "" }: { course: string; id?: string; brochure?: boolean; brochureUrl?: string }) {
   const [v, setV] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitError, setSubmitError] = useState("");
@@ -70,7 +71,7 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false }: { 
     try {
       await Promise.race([sending, slow]);
       pushEvent({ event: "generate_lead", course: v.course });
-      sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: v.course, email: v.email.trim(), phone: v.phone, request_type: brochure ? "brochure" : "" }));
+      sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: v.course, email: v.email.trim(), phone: v.phone, request_type: brochure ? "brochure" : "", download_url: brochure ? brochureUrl : "" }));
       navigate({ to: "/courses-thankyou" });
     } catch {
       setSubmitError(`Sorry, we couldn't send your enquiry. Please try again, or call us on ${PHONE_DISPLAY}. Your details are still here.`);
@@ -88,8 +89,8 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false }: { 
 
   return (
     <form id={id} onSubmit={onSubmit} noValidate className="scroll-mt-6 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 md:p-7">
-      <h2 className="font-display text-2xl text-foreground">{brochure ? "Get the brochure by email" : "Enquire about this course"}</h2>
-      {brochure && <p className="mt-2 text-sm text-muted-foreground">We will send the brochure to your email, with the course details, batch dates and fee.</p>}
+      <h2 className="font-display text-2xl text-foreground">{tc(brochure ? "Download the brochure" : "Enquire about this course")}</h2>
+      {brochure && <p className="mt-2 text-sm text-muted-foreground">Leave your details and download the brochure straight away: course outline, batch dates and exam details.</p>}
       <div role="radiogroup" aria-label="Who is joining?" className="mt-4 grid grid-cols-2 gap-2 rounded-full bg-muted p-1">
         {(["Individual", "Company"] as const).map((a) => (
           <button
@@ -103,7 +104,7 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false }: { 
             }}
             className={`rounded-full px-4 py-2 text-sm font-semibold transition ${audience === a ? "bg-primary text-primary-foreground shadow" : "text-foreground hover:bg-background"}`}
           >
-            {a}
+            {tc(a)}
           </button>
         ))}
       </div>
@@ -129,7 +130,7 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false }: { 
         disabled={loading}
         className="mt-5 w-full rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
       >
-        {loading ? "Sending…" : brochure ? "Email me the brochure" : "Get course details"}
+        {tc(loading ? "Sending…" : brochure ? "Download the brochure" : "Get course details")}
       </button>
       <p className="mt-3 text-center text-sm text-muted-foreground">We reply within minutes during working hours.</p>
     </form>
