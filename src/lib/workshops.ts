@@ -39,7 +39,7 @@ export const WORKSHOPS: Workshop[] = [
     h1: "CPD UK Certified Train the Trainer (TTT) Course in Dubai",
     short: "Adult learning, training design, delivery, facilitation and evaluation, with a mini session you deliver.",
     heroPoints: ["4 days, 18 to 21 January 2027", "CPD UK certified", "In person or online"],
-    format: "Dubai, venue shared on registration",
+    format: "Venue shared on registration",
     learn: [
       "Design and deliver training using adult learning principles",
       "Create training materials for different learning styles",
@@ -71,7 +71,7 @@ export const WORKSHOPS: Workshop[] = [
     h1: "Sales Leadership and Performance Management Training Course in Dubai",
     short: "Lead a sales team: culture, targets, pipeline, KPIs, coaching, feedback and performance reviews.",
     heroPoints: ["4 days, 25 to 28 January 2027", "For sales managers and team leaders", "Tools you use with your team on Monday"],
-    format: "Dubai, venue shared on registration",
+    format: "Venue shared on registration",
     learn: [
       "Move from top seller to leader of a sales team",
       "Build a sales culture where people want to hit target",
@@ -99,7 +99,7 @@ export const WORKSHOPS: Workshop[] = [
     h1: "Advanced Presentation Skills and Public Speaking Course in Dubai",
     short: "Structure, storytelling, slides, voice and body language, persuasion and tough questions, with video feedback.",
     heroPoints: ["4 days, 1 to 4 February 2027", "You practise on video and get feedback", "Speak with confidence and persuade"],
-    format: "Dubai, venue shared on registration",
+    format: "Venue shared on registration",
     learn: [
       "Manage nerves and present with confidence",
       "Structure a presentation with a strong opening, message and close",
@@ -127,7 +127,7 @@ export const WORKSHOPS: Workshop[] = [
     h1: "AI in Human Resources Management Training Course in Dubai",
     short: "Use AI in recruitment, workforce planning and people analytics, safely and fairly.",
     heroPoints: ["4 days, 8 to 11 February 2027", "For HR managers and HR teams", "Practical exercises with AI tools"],
-    format: "Dubai, venue shared on registration",
+    format: "Venue shared on registration",
     learn: [
       "Understand what AI can and cannot do for HR",
       "Use AI to write job descriptions, screen CVs and schedule interviews",

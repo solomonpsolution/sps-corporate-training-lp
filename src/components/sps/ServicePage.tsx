@@ -21,7 +21,7 @@ import { SERVICE_DETAILS } from "@/lib/serviceDetails";
 /** One service card. `details` is the key in lib/serviceDetails.ts; `image` is in public/services/. */
 export type ServiceGroup = { title: string; intro: string; image: string; details: string; section?: string; featured?: boolean };
 /** Optional headings that group the service cards (HR Consulting). Featured cards show; View More opens the rest. */
-export type ServiceSection = { title: string };
+export type ServiceSection = { title: string; intro?: string };
 
 export type ServicePageContent = {
   /** false hides the case studies (Talent Search: all 3 SPS case studies are consulting work). */
@@ -48,7 +48,14 @@ export type ServicePageContent = {
   groups: ServiceGroup[];
   serviceSections?: ServiceSection[];
   steps: [string, string][];
-  why: string[];
+  /** Heading of the Why section, per page. */
+  whyTitle?: string;
+  /** A plain point, or [title, detail] for the longer Tuscan style points. */
+  why: (string | [string, string])[];
+  /** Optional "How to choose" section: [question, what to look for, our answer]. */
+  howToChoose?: { title: string; intro: string; items: [string, string, string][] };
+  /** Optional heading over the case studies (HR: the results heading). */
+  casesTitle?: string;
   faqs: [string, string][];
   closingTitle: string;
   closingText: string;
@@ -186,6 +193,7 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
               return (
                 <div key={sec.title}>
                   <h3 className="font-display text-2xl md:text-3xl">{tc(sec.title)}</h3>
+                  {sec.intro && <p className="mt-3 max-w-3xl text-muted-foreground">{sec.intro}</p>}
                   <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {items
                       .filter((g) => g.featured)
@@ -298,18 +306,57 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
 
       {/* Why SPS */}
       <section className="py-20" style={{ contentVisibility: "auto" }}>
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="font-display text-3xl md:text-4xl">Why Choose SPS?</h2>
-          <ul className="mt-8 space-y-4">
-            {c.why.map((w) => (
-              <li key={w} className="flex gap-3 text-lg">
-                <Check className="mt-1 h-5 w-5 shrink-0 text-primary" />
-                {w}
-              </li>
-            ))}
-          </ul>
+        <div className={`mx-auto px-5 ${c.why.some((w) => Array.isArray(w)) ? "max-w-6xl" : "max-w-3xl"}`}>
+          <h2 className="font-display text-3xl md:text-4xl">{tc(c.whyTitle ?? "Why Choose SPS?")}</h2>
+          {c.why.some((w) => Array.isArray(w)) ? (
+            <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {c.why.map((w, k) => {
+                const [title, detail] = Array.isArray(w) ? w : [w, ""];
+                return (
+                  <li key={title} className="rounded-2xl border border-border bg-card p-6">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{k + 1}</span>
+                    <h3 className="mt-4 font-display text-xl">{tc(title)}</h3>
+                    {detail && <p className="mt-2 text-muted-foreground">{detail}</p>}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <ul className="mt-8 space-y-4">
+              {c.why.map((w) => (
+                <li key={String(w)} className="flex gap-3 text-lg">
+                  <Check className="mt-1 h-5 w-5 shrink-0 text-primary" />
+                  {w}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
+
+      {/* How to choose (HR Consulting): questions to ask any firm, with what to look for and our answer */}
+      {c.howToChoose && (
+        <section className="bg-card py-20" style={{ contentVisibility: "auto" }}>
+          <div className="mx-auto max-w-6xl px-5">
+            <h2 className="font-display text-3xl md:text-4xl">{tc(c.howToChoose.title)}</h2>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">{c.howToChoose.intro}</p>
+            <ol className="mt-10 grid gap-5 md:grid-cols-2">
+              {c.howToChoose.items.map(([q, look, ours], k) => (
+                <li key={q} className="rounded-2xl border border-border bg-background p-6">
+                  <h3 className="flex gap-3 font-display text-xl">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-sans text-sm font-bold text-primary-foreground">{k + 1}</span>
+                    {tc(q)}
+                  </h3>
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">What to look for</p>
+                  <p className="mt-1 text-muted-foreground">{look}</p>
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-primary">SPS</p>
+                  <p className="mt-1">{ours}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {/* Founder */}
       <section className="bg-[oklch(0.18_0.03_262)] py-20 text-white" style={{ contentVisibility: "auto" }}>
@@ -333,7 +380,7 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
         </div>
       </section>
 
-      <ClientsAndCaseStudies caseStudies={c.caseStudies !== false} />
+      <ClientsAndCaseStudies caseStudies={c.caseStudies !== false} {...(c.casesTitle ? { casesTitle: c.casesTitle } : {})} />
 
       {/* FAQ */}
       <section className="py-20" style={{ contentVisibility: "auto" }}>

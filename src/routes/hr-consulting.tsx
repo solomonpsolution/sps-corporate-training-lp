@@ -268,13 +268,28 @@ const C: ServicePageContent = {
     ["Shape", "We design a practical fix around the priorities we agree with you."],
     ["Support", "We stay with you while the changes go in and adjust them where needed."],
   ],
+  // Sources: solomonpeoplesolutions.com /about, /founder, /consulting and the client logos (read Monday 21 December 2026).
+  whyTitle: "Why Do UAE Businesses Choose SPS for HR Consulting?",
   why: [
-    "Led by Solomon Vijayanand, 30+ years in HR consulting and training",
-    "Context first: we review your company before we recommend anything",
-    "Practical frameworks your managers can use, not reports that sit on a shelf",
-    "Consulting, training and recruitment under one roof",
-    "Work across Dubai, Abu Dhabi, the UAE and the GCC since 2006",
+    ["Led by Solomon Vijayanand, 30+ years in HR consulting and training", "Our founder leads SPS. His credentials include Advisor for the Investors in People Award (UK), Certified Predictive Index Analyst (USA) and Certified Quality Internal Auditor (BSI, UK)."],
+    ["Work across Dubai, Abu Dhabi, the UAE and the GCC since 2006", "SPS was founded in Dubai in 2006 as Solomon Management Consultants, and has worked with organisations across the UAE and the GCC for 20 years."],
+    ["Practical frameworks your managers can use, not reports that sit on a shelf", "Every engagement starts with your company, not a template. We review your documents, systems and people first, design the answer with your team, and stay with you while the changes go in."],
+    ["Consulting, training and recruitment in one firm", "When a project needs training for managers or new hires for key roles, SPS can deliver those too, so you work with one firm from the plan to the people."],
+    ["Government and enterprise clients", "Our consulting clients include UAE government bodies and companies such as Nestlé, Oman Oil Company, Dalma Energy and Al Tayer Travel, as well as small and medium sized businesses."],
+    ["Experience across 25+ industries and 30+ countries", "More than 350 consulting and learning engagements across the GCC, Asia, Africa and North America, from engineering and manufacturing to retail and services."],
   ],
+  howToChoose: {
+    title: "How to Choose an HR Consultancy in Dubai: Six Questions to Ask",
+    intro: "A list of firms won't tell you which one fits your problem. Put these six questions to every HR consultancy on your shortlist. Here are our answers.",
+    items: [
+      ["Is HR consulting their core work?", "A firm that works on structure, performance, pay and policies every week, not once in a while.", "HR consulting has been core to SPS since 2006. We offer 22 consulting services, from HR audits and organisation design to succession planning."],
+      ["Have they worked with organisations like yours?", "Named clients in your sector, and case studies with real outcomes.", "500+ corporate clients across 25+ industries, including UAE government bodies, Nestlé, Oman Oil Company and Dalma Energy. See our clients and case studies on this page."],
+      ["Who will lead the work?", "Senior, qualified people, not only a good sales pitch.", "SPS is led by Solomon Vijayanand, with more than 30 years in HR consulting, an Advisor for the Investors in People Award (UK) and a Certified Predictive Index Analyst (USA)."],
+      ["Do they look at your company before they advise?", "A diagnosis first. Beware of a ready made answer before anyone has looked at your situation.", "Every project follows four steps: understand, diagnose, shape and support. We review your documents, systems and the views of your people before we recommend anything."],
+      ["Will your managers be able to use what you get?", "Practical tools your team can run, not a report that sits on a shelf.", "Each service ends with something your managers can use, such as a structure, a policy manual, a performance system or a pay framework, and we support you while it goes in."],
+      ["Can they show you proof?", "Real reviews, and clients who will talk about the work.", "4.9 on Google from 482 reviews, plus the client logos and case studies on this page."],
+    ],
+  },
   faqs: [
     ["What does an HR consultancy do?", "An HR consultancy helps companies improve workforce planning, people processes, structure, policies and performance through practical advice and hands on support."],
     ["Do you work with small and growing companies?", "Yes. Our outsourced HR retainer is built for companies that need senior HR advice without a full internal HR team."],

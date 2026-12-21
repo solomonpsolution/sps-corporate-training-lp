@@ -12,13 +12,13 @@ const GROUPS: [string, ClientLogo[]][] = [
 
 // Every client logo and case study from the SPS website, lower on the page.
 // The "View more clients and case studies" button jumps here.
-export function ClientsAndCaseStudies({ className = "", caseStudies = true }: { className?: string; caseStudies?: boolean }) {
+export function ClientsAndCaseStudies({ className = "", caseStudies = true, casesTitle = "Case Studies", only }: { className?: string; caseStudies?: boolean; casesTitle?: string; only?: string }) {
   return (
     <section id={CLIENTS_SECTION_ID} className={`scroll-mt-20 bg-card py-20 ${className}`}>
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="font-display text-3xl md:text-4xl">{caseStudies ? "Our Clients and Case Studies" : "Our Clients"}</h2>
 
-        {GROUPS.map(([label, logos]) => (
+        {GROUPS.filter(([label]) => !only || label === only).map(([label, logos]) => (
           <div key={label} className="mt-10">
             <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{tc(label)}</h3>
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
@@ -33,7 +33,7 @@ export function ClientsAndCaseStudies({ className = "", caseStudies = true }: { 
 
         {caseStudies && (
           <>
-        <h3 className="mt-14 text-sm font-semibold uppercase tracking-widest text-muted-foreground">Case Studies</h3>
+        <h3 className={casesTitle === "Case Studies" ? "mt-14 text-sm font-semibold uppercase tracking-widest text-muted-foreground" : "mt-16 font-display text-2xl md:text-3xl"}>{tc(casesTitle)}</h3>
         <div className="mt-4 grid gap-5 md:grid-cols-3">
           {CASE_STUDIES.map((cs) => (
             <article key={cs.title} className="rounded-2xl border border-border bg-background p-6">

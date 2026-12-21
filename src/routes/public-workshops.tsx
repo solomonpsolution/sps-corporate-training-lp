@@ -76,7 +76,7 @@ function Page() {
   const facts: [typeof CalendarDays, string, string][] = [
     [CalendarDays, "Next dates", w?.dates ?? NEXT_DATES],
     [Clock, "Duration", `${DURATION}, ${LANGUAGE}`],
-    [MapPin, "Venue", w?.format ?? "Dubai, venue shared on registration"],
+    [MapPin, "Venue", w?.format ?? "Venue shared on registration"],
     [Wallet, "Fee", FEE],
   ];
 
@@ -110,8 +110,7 @@ function Page() {
         <div aria-hidden className="absolute inset-0 hidden backdrop-blur-md [mask-image:linear-gradient(to_right,black_30%,transparent_62%)] lg:block" />
         <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(to_right,oklch(0.966_0.007_88/0.95)_0%,oklch(0.966_0.007_88/0.85)_38%,oklch(0.966_0.007_88/0.35)_58%,transparent_75%)] lg:block" />
         <div className="relative flex flex-col justify-center px-5 py-8 text-foreground sm:px-10 sm:py-12 lg:min-h-[560px] lg:w-[52%] lg:px-14 lg:py-10">
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Public workshop · Dubai</p>
-          <h1 className="mt-4 font-display text-3xl leading-tight md:text-5xl lg:text-4xl">{tc(w?.h1 ?? "Public Workshops in Dubai")}</h1>
+          <h1 className="font-display text-3xl leading-tight md:text-5xl lg:text-4xl">{tc(w?.h1 ?? "Public Workshops in Dubai")}</h1>
           <ul className="mt-6 grid gap-y-2.5 text-sm">
             {(w?.heroPoints ?? ["4 day workshops, in English", "For companies, individuals can also join", "Train the Trainer, sales leadership, presentation and AI in HR"]).map((p) => (
               <li key={p} className="flex items-start gap-2 font-medium">
@@ -282,8 +281,8 @@ function Page() {
         </div>
       </section>
 
-      {/* No case studies: the 3 SPS case studies are consulting work, not training. */}
-      <ClientsAndCaseStudies caseStudies={false} />
+      {/* No case studies (the 3 SPS case studies are consulting work), and only the training clients. */}
+      <ClientsAndCaseStudies caseStudies={false} only="Corporate training" />
 
       {w && (
         <section className="py-20" style={{ contentVisibility: "auto" }}>
