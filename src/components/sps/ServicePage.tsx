@@ -1,6 +1,7 @@
 import { tc } from "@/lib/titleCase";
 import { useEffect, useState } from "react";
 import { CallbackButton } from "@/components/sps/CallbackButton";
+import { WhySps, type WhyCard } from "@/components/sps/WhySps";
 import { ArrowRight, Check, ChevronDown, Phone, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -51,7 +52,7 @@ export type ServicePageContent = {
   /** Heading of the Why section, per page. */
   whyTitle?: string;
   /** A plain point, or [title, detail] for the longer Tuscan style points. */
-  why: (string | [string, string])[];
+  why: WhyCard[];
   /** Optional "How to choose" section: [question, what to look for, our answer]. */
   howToChoose?: { title: string; intro: string; items: [string, string, string][] };
   /** Optional heading over the case studies (HR: the results heading). */
@@ -305,34 +306,7 @@ export function ServicePage({ c, topic: urlTopic }: { c: ServicePageContent; top
       </section>
 
       {/* Why SPS */}
-      <section className="py-20" style={{ contentVisibility: "auto" }}>
-        <div className={`mx-auto px-5 ${c.why.some((w) => Array.isArray(w)) ? "max-w-6xl" : "max-w-3xl"}`}>
-          <h2 className="font-display text-3xl md:text-4xl">{tc(c.whyTitle ?? "Why Choose SPS?")}</h2>
-          {c.why.some((w) => Array.isArray(w)) ? (
-            <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {c.why.map((w, k) => {
-                const [title, detail] = Array.isArray(w) ? w : [w, ""];
-                return (
-                  <li key={title} className="rounded-2xl border border-border bg-card p-6">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{k + 1}</span>
-                    <h3 className="mt-4 font-display text-xl">{tc(title)}</h3>
-                    {detail && <p className="mt-2 text-muted-foreground">{detail}</p>}
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <ul className="mt-8 space-y-4">
-              {c.why.map((w) => (
-                <li key={String(w)} className="flex gap-3 text-lg">
-                  <Check className="mt-1 h-5 w-5 shrink-0 text-primary" />
-                  {w}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
+      <WhySps title={c.whyTitle ?? "Why choose SPS?"} items={c.why} />
 
       {/* How to choose (HR Consulting): questions to ask any firm, with what to look for and our answer */}
       {c.howToChoose && (

@@ -9,6 +9,7 @@ import { ForYouOrTeam, type JoinAs } from "@/components/sps/ForYouOrTeam";
 import { LeadForm, type LeadFormText } from "@/components/sps/LeadForm";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
 import { StatusBadge } from "@/components/sps/StatusBadge";
+import { WHY_WORKSHOPS, WhySps } from "@/components/sps/WhySps";
 import { ClientLogos } from "@/components/sps/ClientLogos";
 import { ClientsAndCaseStudies } from "@/components/sps/ClientsAndCaseStudies";
 import { ReviewMarquee } from "@/components/sps/ReviewMarquee";
@@ -117,7 +118,7 @@ function Page() {
         <img src="/corporate-training-lp/workshop-hero.webp" alt="Participants at an SPS workshop" width={1280} height={960} fetchPriority="high" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover object-[62%_center] lg:object-center" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(0.27_0.07_255/0.9)_0%,oklch(0.29_0.07_255/0.78)_45%,oklch(0.32_0.06_235/0.38)_100%)]" />
         <div className="mx-auto flex min-h-[560px] max-w-6xl flex-col justify-center px-5 py-14 text-white">
-          <h1 className="max-w-2xl font-display text-4xl leading-tight [text-shadow:0_2px_12px_rgb(0_0_0/0.45)] md:text-5xl">{tc(w?.h1 ?? "Training programmes backed by 30+ years of experience")}</h1>
+          <h1 className="max-w-2xl font-display text-4xl leading-tight [text-shadow:0_2px_12px_rgb(0_0_0/0.45)] md:text-5xl">{tc(w?.h1 ?? "Training programmes for trainers, managers and HR teams")}</h1>
           {!w && <p className="mt-4 max-w-xl text-lg text-white/90">Choose your training, pick a date and register.</p>}
           <ul className="mt-6 grid gap-y-2.5 text-sm">
             {(w?.heroPoints ?? ["Train the Trainer, sales leadership, presentation and AI in HR", "In person or online, in English", "Confirmed dates in January and February 2027"]).map((p) => (
@@ -282,6 +283,9 @@ function Page() {
           </button>
         </div>
       </section>
+
+      {/* Why SPS */}
+      <WhySps title="Why choose SPS for your training?" items={WHY_WORKSHOPS} />
 
       {/* Trainer */}
       <section className={`${DARK} py-20 text-white`} style={{ contentVisibility: "auto" }}>

@@ -1,6 +1,7 @@
 import { tc } from "@/lib/titleCase";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { TTT_WORKSHOP_KEY } from "@/lib/workshops";
+import { WHY_COURSES, WhySps } from "@/components/sps/WhySps";
 import { CallbackButton } from "@/components/sps/CallbackButton";
 import { useEffect, useRef, useState } from "react";
 import { CalendarDays, Check, Download, Phone, Star } from "lucide-react";
@@ -55,14 +56,6 @@ const STEPS = [
   ["Get the course details", "We share the outline, dates, timings and format."],
   ["Book your seat", "Choose the batch and format that suits you."],
   ["Learn and prepare", "Practical sessions led by expert trainers."],
-] as const;
-
-const WHY = [
-  "30+ years of training experience, led by Solomon Vijayanand",
-  "Rated 4.9 on Google from 482 reviews",
-  "Online and classroom options",
-  "Course outline and dates shared before you book",
-  "Support from enquiry to exam day",
 ] as const;
 
 export const Route = createFileRoute("/courses")({
@@ -382,19 +375,7 @@ function Courses() {
       {current?.details && <CourseDetails title={current.name} details={current.details} onAsk={() => openForm(current.name)} />}
 
       {/* Why SPS */}
-      <section id="why" className="scroll-mt-20 bg-card py-20" style={{ contentVisibility: "auto" }}>
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="font-display text-3xl md:text-4xl">Why Choose SPS?</h2>
-          <ul className="mt-8 space-y-4">
-            {WHY.map((w) => (
-              <li key={w} className="flex gap-3 text-lg">
-                <Check className="mt-1 h-5 w-5 shrink-0 text-primary" />
-                {w}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <WhySps id="why" title="Why choose SPS for your course?" items={WHY_COURSES} onCard />
 
       {/* Courses */}
       <section id="courses" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20" style={{ contentVisibility: "auto" }}>

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LeadForm } from "@/components/sps/LeadForm";
 import { TTT_WORKSHOP_KEY } from "@/lib/workshops";
+import { WHY_CORPORATE, WhySps } from "@/components/sps/WhySps";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
 import { reviewsFor, type Review } from "@/lib/reviews";
 import { ClientLogos } from "@/components/sps/ClientLogos";
@@ -64,14 +65,6 @@ const STEPS = [
   ["Tailored proposal", "Course outline, materials, dates and cost, shared before you commit."],
   ["Training delivered", "Practical, interactive sessions led by expert trainers."],
   ["Measure results", "We agree a baseline and review progress after the training."],
-] as const;
-
-const WHY = [
-  "Practical training your staff can use at work, not just theory",
-  "Full course outline and materials shared before you commit",
-  "Confirmed dates and timely communication at every step",
-  "Support for your team during and after the training",
-  "30+ years of training experience, led by Solomon Vijayanand",
 ] as const;
 
 export const Route = createFileRoute("/")({
@@ -494,19 +487,7 @@ function Index() {
       </section>
 
       {/* Why SPS */}
-      <section className="bg-card py-20" style={{ contentVisibility: "auto" }}>
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="font-display text-3xl md:text-4xl">Why Choose SPS?</h2>
-          <ul className="mt-8 space-y-4">
-            {WHY.map((w) => (
-              <li key={w} className="flex gap-3 text-lg">
-                <Check className="mt-1 h-5 w-5 shrink-0 text-primary" />
-                {w}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <WhySps title="Why do companies choose SPS for corporate training?" items={WHY_CORPORATE} onCard />
 
       {/* Programmes */}
       <section className="mx-auto max-w-6xl px-5 py-20" style={{ contentVisibility: "auto" }}>
