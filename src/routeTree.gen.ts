@@ -16,6 +16,7 @@ import { Route as CoursesThankyouRouteImport } from './routes/courses-thankyou'
 import { Route as HrConsultingRouteImport } from './routes/hr-consulting'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PublicWorkshopsRouteImport } from './routes/public-workshops'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as TalentSearchRouteImport } from './routes/talent-search'
 import { Route as ThankyouRouteImport } from './routes/thankyou'
 
@@ -54,6 +55,11 @@ const PublicWorkshopsRoute = PublicWorkshopsRouteImport.update({
   path: '/public-workshops',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TalentSearchRoute = TalentSearchRouteImport.update({
   id: '/talent-search',
   path: '/talent-search',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/hr-consulting': typeof HrConsultingRoute
   '/privacy': typeof PrivacyRoute
   '/public-workshops': typeof PublicWorkshopsRoute
+  '/register': typeof RegisterRoute
   '/talent-search': typeof TalentSearchRoute
   '/thankyou': typeof ThankyouRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/hr-consulting': typeof HrConsultingRoute
   '/privacy': typeof PrivacyRoute
   '/public-workshops': typeof PublicWorkshopsRoute
+  '/register': typeof RegisterRoute
   '/talent-search': typeof TalentSearchRoute
   '/thankyou': typeof ThankyouRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/hr-consulting': typeof HrConsultingRoute
   '/privacy': typeof PrivacyRoute
   '/public-workshops': typeof PublicWorkshopsRoute
+  '/register': typeof RegisterRoute
   '/talent-search': typeof TalentSearchRoute
   '/thankyou': typeof ThankyouRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/hr-consulting'
     | '/privacy'
     | '/public-workshops'
+    | '/register'
     | '/talent-search'
     | '/thankyou'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/hr-consulting'
     | '/privacy'
     | '/public-workshops'
+    | '/register'
     | '/talent-search'
     | '/thankyou'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/hr-consulting'
     | '/privacy'
     | '/public-workshops'
+    | '/register'
     | '/talent-search'
     | '/thankyou'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   HrConsultingRoute: typeof HrConsultingRoute
   PrivacyRoute: typeof PrivacyRoute
   PublicWorkshopsRoute: typeof PublicWorkshopsRoute
+  RegisterRoute: typeof RegisterRoute
   TalentSearchRoute: typeof TalentSearchRoute
   ThankyouRoute: typeof ThankyouRoute
 }
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicWorkshopsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/talent-search': {
       id: '/talent-search'
       path: '/talent-search'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   HrConsultingRoute: HrConsultingRoute,
   PrivacyRoute: PrivacyRoute,
   PublicWorkshopsRoute: PublicWorkshopsRoute,
+  RegisterRoute: RegisterRoute,
   TalentSearchRoute: TalentSearchRoute,
   ThankyouRoute: ThankyouRoute,
 }

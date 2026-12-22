@@ -12,13 +12,13 @@ const SEND_WAIT_MS = 4000;
 const inputCls =
   "w-full rounded-lg border border-input bg-card px-3 py-2.5 text-[15px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
-export function CourseForm({ course, id = "enquiry-form", brochure = false, brochureUrl = "" }: { course: string; id?: string; brochure?: boolean; brochureUrl?: string }) {
+export function CourseForm({ course, id = "enquiry-form", brochure = false, brochureUrl = "", startAs = "Individual" }: { course: string; id?: string; brochure?: boolean; brochureUrl?: string; startAs?: "Individual" | "Company" }) {
   const [v, setV] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
   // Individual or Company, like Learners Point. Company asks for the company name.
-  const [audience, setAudience] = useState<"Individual" | "Company">("Individual");
+  const [audience, setAudience] = useState<"Individual" | "Company">(startAs);
   const navigate = useNavigate();
 
   useEffect(() => {

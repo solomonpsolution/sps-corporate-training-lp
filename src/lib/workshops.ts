@@ -16,6 +16,8 @@ export type Workshop = {
   /** Dates sent by the SPS team. */
   dates: string;
   format: string;
+  /** "Confirmed": SPS says the date will run. "Filling up": only when people have really registered for it. */
+  status?: "Confirmed" | "Filling up";
   learn: string[];
   /** What the 4 days cover. */
   parts: { title: string; items: string[] }[];
@@ -35,11 +37,12 @@ export const WORKSHOPS: Workshop[] = [
   {
     key: "train-the-trainer",
     dates: "18 to 21 January 2027",
+    status: "Confirmed",
     name: "CPD UK Certified Train the Trainer",
-    h1: "CPD UK Certified Train the Trainer (TTT) Course in Dubai",
+    h1: "CPD UK Certified Train the Trainer (TTT) Course",
     short: "Adult learning, training design, delivery, facilitation and evaluation, with a mini session you deliver.",
     heroPoints: ["4 days, 18 to 21 January 2027", "CPD UK certified", "In person or online"],
-    format: "Venue shared on registration",
+    format: "In person or online",
     learn: [
       "Design and deliver training using adult learning principles",
       "Create training materials for different learning styles",
@@ -61,17 +64,17 @@ export const WORKSHOPS: Workshop[] = [
     companyGets: ["The same training standard across departments", "More engaged employees", "Lower cost, with less need for outside trainers"],
     extraFaqs: [
       ["Is the certificate accredited?", "Yes. Train the Trainer comes with a CPD accredited certificate after the final assessment."],
-      ["Can I join online?", "Yes. Train the Trainer runs in person and online."],
     ],
   },
   {
     key: "sales-leadership",
     dates: "25 to 28 January 2027",
+    status: "Confirmed",
     name: "Sales Leadership and Performance Management",
-    h1: "Sales Leadership and Performance Management Training Course in Dubai",
+    h1: "Sales Leadership and Performance Management Training Course",
     short: "Lead a sales team: culture, targets, pipeline, KPIs, coaching, feedback and performance reviews.",
-    heroPoints: ["4 days, 25 to 28 January 2027", "For sales managers and team leaders", "Tools you use with your team on Monday"],
-    format: "Venue shared on registration",
+    heroPoints: ["4 days, 25 to 28 January 2027", "For sales managers and sales leaders", "In person or online"],
+    format: "In person or online",
     learn: [
       "Move from top seller to leader of a sales team",
       "Build a sales culture where people want to hit target",
@@ -95,11 +98,12 @@ export const WORKSHOPS: Workshop[] = [
   {
     key: "public-speaking",
     dates: "1 to 4 February 2027",
+    status: "Confirmed",
     name: "Advanced Presentation Skills and Public Speaking",
-    h1: "Advanced Presentation Skills and Public Speaking Course in Dubai",
+    h1: "Advanced Presentation Skills and Public Speaking Course",
     short: "Structure, storytelling, slides, voice and body language, persuasion and tough questions, with video feedback.",
-    heroPoints: ["4 days, 1 to 4 February 2027", "You practise on video and get feedback", "Speak with confidence and persuade"],
-    format: "Venue shared on registration",
+    heroPoints: ["4 days, 1 to 4 February 2027", "You practise on video and get feedback", "In person or online"],
+    format: "In person or online",
     learn: [
       "Manage nerves and present with confidence",
       "Structure a presentation with a strong opening, message and close",
@@ -123,11 +127,12 @@ export const WORKSHOPS: Workshop[] = [
   {
     key: "ai-in-hr",
     dates: "8 to 11 February 2027",
+    status: "Confirmed",
     name: "AI in Human Resources Management",
-    h1: "AI in Human Resources Management Training Course in Dubai",
+    h1: "AI in Human Resources Management Training Course",
     short: "Use AI in recruitment, workforce planning and people analytics, safely and fairly.",
-    heroPoints: ["4 days, 8 to 11 February 2027", "For HR managers and HR teams", "Practical exercises with AI tools"],
-    format: "Venue shared on registration",
+    heroPoints: ["4 days, 8 to 11 February 2027", "Practical exercises with AI tools for HR", "In person or online"],
+    format: "In person or online",
     learn: [
       "Understand what AI can and cannot do for HR",
       "Use AI to write job descriptions, screen CVs and schedule interviews",
@@ -152,6 +157,9 @@ export const WORKSHOPS: Workshop[] = [
 
 // Old links from before the SPS team's list of 21 December 2026.
 const OLD_KEYS: Record<string, string> = { "hr-courses": "ai-in-hr", sales: "sales-leadership" };
+
+/** Old Train the Trainer links go to its public workshop page. Ad tracking in the link is kept. */
+export const TTT_WORKSHOP_KEY = "train-the-trainer";
 
 export function workshopFor(key: string | undefined): Workshop | undefined {
   const k = (key ?? "").toLowerCase();

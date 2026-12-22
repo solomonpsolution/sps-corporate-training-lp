@@ -248,50 +248,6 @@ const CFPS_DETAILS: CourseDetailsContent = [
   },
 ];
 
-const TTT_DETAILS: CourseDetailsContent = [
-  {
-    title: "What you will learn",
-    intro: "A 16 hour course, taught in English.",
-    items: [
-      "Adult learning principles: design and deliver training using proven theories",
-      "Create engaging training materials for different learning styles",
-      "Presentation and public speaking skills for trainers",
-      "Interactive techniques that boost engagement and retention",
-      "Assess training impact, gather feedback and improve future sessions",
-    ],
-  },
-  {
-    title: "Course topics",
-    items: [
-      "Designing effective programmes: learning objectives, session structure, presentations, handouts and activities",
-      "Effective delivery: engaging participants, group dynamics, questions and facilitation",
-      "Interactive training: group activities, role play and simulations",
-      "Assessment and evaluation: quizzes, practical exercises, measuring outcomes and feedback",
-      "Using technology: training tools, e-learning, virtual and hybrid training",
-      "Practical application: hands on sessions, peer feedback and your own mini training session",
-      "Final assessment and certification",
-    ],
-  },
-  {
-    title: "Who it is for",
-    items: [
-      "Current trainers who want to refine their skills",
-      "Team leaders and managers who train their teams",
-      "HR and learning and development professionals",
-      "New and aspiring trainers",
-    ],
-  },
-  {
-    title: "How it helps you and your company",
-    items: [
-      "Confidence and skills to run high impact training",
-      "Hands on practice in planning, designing and delivering sessions",
-      "Consistent training methods across departments",
-      "Less reliance on external trainers",
-    ],
-  },
-];
-
 const COMMUNICATION_DETAILS: CourseDetailsContent = [
   {
     title: "Course modules",
@@ -486,15 +442,6 @@ export const COURSES: readonly Course[] = [
     points: ["Exam focused preparation for ISC2's CISSP", "Built for experienced security professionals", "Online or classroom sessions in Dubai"],
     badge: "Exam prep for ISC2's CISSP",
     details: CISSP_DETAILS,
-  },
-  {
-    key: "ttt",
-    name: "Train the Trainer",
-    headline: "CPD accredited Train the Trainer course in Dubai",
-    intro: "Learn to design and deliver training that people remember. Also available: Certified Training Function Manager, a CPD course designed by SPS.",
-    points: ["CPD UK accredited certificate", "Design and deliver engaging sessions", "Present with confidence and handle difficult participants"],
-    badge: "CPD UK accredited",
-    details: TTT_DETAILS,
   },
   {
     key: "cfps",

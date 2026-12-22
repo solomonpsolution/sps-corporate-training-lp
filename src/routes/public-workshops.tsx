@@ -1,12 +1,14 @@
 import { tc } from "@/lib/titleCase";
 import { useEffect, useState } from "react";
 import { CallbackButton } from "@/components/sps/CallbackButton";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { CalendarDays, Check, Clock, MapPin, Phone, Star, Wallet } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ForYouOrTeam, type JoinAs } from "@/components/sps/ForYouOrTeam";
 import { LeadForm, type LeadFormText } from "@/components/sps/LeadForm";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
+import { StatusBadge } from "@/components/sps/StatusBadge";
 import { ClientLogos } from "@/components/sps/ClientLogos";
 import { ClientsAndCaseStudies } from "@/components/sps/ClientsAndCaseStudies";
 import { ReviewMarquee } from "@/components/sps/ReviewMarquee";
@@ -60,7 +62,11 @@ function Page() {
   const w = workshopFor(urlTopic);
   const [topic, setTopic] = useState(w?.name ?? "");
   const [open, setOpen] = useState(false);
+  const [joinAs, setJoinAs] = useState<JoinAs | null>(null);
   const text = formText(w);
+  // "For your team" opens the form for a team proposal. "For yourself" goes to the registration page.
+  const popupText: LeadFormText = joinAs === "Company" ? { ...text, startAs: "Company", title: "Ask for a team proposal", submitLabel: "Send my request" } : text;
+  const navigate = useNavigate();
   const others = WORKSHOPS.filter((x) => x.key !== w?.key);
   const reviews = reviewsFor(w?.key ?? "general", true);
 
@@ -68,20 +74,22 @@ function Page() {
     captureAttribution();
   }, []);
 
-  const openForm = (t?: string) => {
+  const openForm = (t?: string, as: JoinAs | null = null) => {
     if (t) setTopic(t);
+    setJoinAs(as);
     setOpen(true);
   };
 
   const facts: [typeof CalendarDays, string, string][] = [
     [CalendarDays, "Next dates", w?.dates ?? NEXT_DATES],
     [Clock, "Duration", `${DURATION}, ${LANGUAGE}`],
-    [MapPin, "Venue", w?.format ?? "Venue shared on registration"],
+    [MapPin, "Where", w?.format ?? "In person or online"],
     [Wallet, "Fee", FEE],
   ];
 
   const faqs: [string, string][] = [
-    ["Who can join?", "Public workshops are open to anyone working in the topic. Companies send one or more staff, and individuals can register for themselves."],
+    ["Who can join?", "The workshops are open to anyone working in the topic. Register yourself, or register several people together."],
+    ["Can I join online?", "Yes. You can join in person or online. We share the venue or the online link after you register."],
     ["When is the next workshop?", w ? `The next ${w.name} workshop runs ${w.dates}, Monday to Thursday.` : "Train the Trainer 18 to 21 January, Sales Leadership 25 to 28 January, Presentation Skills 1 to 4 February, AI in HR 8 to 11 February 2027."],
     ["How long is each workshop?", "Each workshop runs for 4 days, Monday to Thursday, in English."],
     ["Can you run it for our team only?", "Yes. We run the same workshop for your team, at your office or ours, on dates that suit you."],
@@ -103,30 +111,30 @@ function Page() {
         </div>
       </header>
 
-      {/* Hero: same style as HR Consulting. Photo fills the banner on laptops, softly blurred and lightened (beige)
-          behind the text on the left. Phones: photo on top, text under it. The form opens from the buttons. */}
-      <section className="relative overflow-hidden bg-background lg:min-h-[560px]">
-        <img src="/corporate-training-lp/workshop-hero.webp" alt="Participants at an SPS public workshop in Dubai" width={1280} height={960} fetchPriority="high" decoding="async" className="h-40 w-full object-cover sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-full" />
-        <div aria-hidden className="absolute inset-0 hidden backdrop-blur-md [mask-image:linear-gradient(to_right,black_30%,transparent_62%)] lg:block" />
-        <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(to_right,oklch(0.966_0.007_88/0.95)_0%,oklch(0.966_0.007_88/0.85)_38%,oklch(0.966_0.007_88/0.35)_58%,transparent_75%)] lg:block" />
-        <div className="relative flex flex-col justify-center px-5 py-8 text-foreground sm:px-10 sm:py-12 lg:min-h-[560px] lg:w-[52%] lg:px-14 lg:py-10">
-          <h1 className="font-display text-3xl leading-tight md:text-5xl lg:text-4xl">{tc(w?.h1 ?? "Public Workshops in Dubai")}</h1>
+      {/* Hero: the photo fills the whole banner on every screen, under a see-through navy cover (darker on the left,
+          behind the white text), so people and room stay visible. The form opens from the buttons. */}
+      <section className="relative isolate overflow-hidden bg-[oklch(0.25_0.06_255)]">
+        <img src="/corporate-training-lp/workshop-hero.webp" alt="Participants at an SPS workshop" width={1280} height={960} fetchPriority="high" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover object-[62%_center] lg:object-center" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(0.27_0.07_255/0.9)_0%,oklch(0.29_0.07_255/0.78)_45%,oklch(0.32_0.06_235/0.38)_100%)]" />
+        <div className="mx-auto flex min-h-[560px] max-w-6xl flex-col justify-center px-5 py-14 text-white">
+          <h1 className="max-w-2xl font-display text-4xl leading-tight [text-shadow:0_2px_12px_rgb(0_0_0/0.45)] md:text-5xl">{tc(w?.h1 ?? "Training programmes backed by 30+ years of experience")}</h1>
+          {!w && <p className="mt-4 max-w-xl text-lg text-white/90">Choose your training, pick a date and register.</p>}
           <ul className="mt-6 grid gap-y-2.5 text-sm">
-            {(w?.heroPoints ?? ["4 day workshops, in English", "For companies, individuals can also join", "Train the Trainer, sales leadership, presentation and AI in HR"]).map((p) => (
+            {(w?.heroPoints ?? ["Train the Trainer, sales leadership, presentation and AI in HR", "In person or online, in English", "Confirmed dates in January and February 2027"]).map((p) => (
               <li key={p} className="flex items-start gap-2 font-medium">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-highlight" />
                 {tc(p)}
               </li>
             ))}
           </ul>
-          <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-foreground/80">
+          <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-white/90">
             <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:whitespace-nowrap">
             <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
               Get the Next Dates and Fee
             </button>
-            <CallbackButton topics={text.topicOptions ?? []} defaultTopic={topic} topicLabel="Workshop" enquiryType={text.enquiryType ?? "Public Workshop"} className="border-primary! text-primary! hover:bg-primary! hover:text-primary-foreground!" />
+            <CallbackButton topics={text.topicOptions ?? []} defaultTopic={topic} topicLabel="Workshop" enquiryType={text.enquiryType ?? "Public Workshop"} />
           </div>
         </div>
       </section>
@@ -140,11 +148,27 @@ function Page() {
               <div>
                 <dt className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/80">{label}</dt>
                 <dd className="mt-1 text-lg font-semibold">{value}</dd>
+                {label === "Next dates" && w?.status && <dd className="mt-2"><StatusBadge status={w.status} /></dd>}
               </div>
             </div>
           ))}
         </dl>
       </section>
+
+      <ForYouOrTeam
+        className="bg-card"
+        onPick={(as) => (as === "Individual" ? navigate({ to: "/register", search: { workshop: w?.key } }) : openForm(w?.name, as))}
+        self={{
+          title: w ? "Join the next workshop" : "Join a workshop",
+          text: w ? `${DURATION}, ${w.dates}. Register and we reply with the fee and the details to join.` : "Pick one of our 4 workshops and register. We reply with the fee and the details to join.",
+          button: w ? "Register for this date" : "Register for a workshop",
+        }}
+        team={{
+          title: "Train your team together",
+          text: "The same workshop for your team only, at your office or ours, on dates that suit you.",
+          button: "Ask for a team proposal",
+        }}
+      />
 
       <ClientLogos logos={[...TRAINING_CLIENTS, ...CONSULTING_CLIENTS]} onPage caseStudies={false} />
 
@@ -173,8 +197,8 @@ function Page() {
         /* All 4 workshops */
         <section className="py-20">
           <div className="mx-auto max-w-6xl px-5">
-            <h2 className="font-display text-3xl md:text-4xl">Our Public Workshops</h2>
-            <WorkshopCards list={WORKSHOPS} onAsk={openForm} />
+            <h2 className="font-display text-3xl md:text-4xl">Choose Your Training</h2>
+            <WorkshopCards list={WORKSHOPS} />
           </div>
         </section>
       )}
@@ -253,7 +277,7 @@ function Page() {
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
             The same workshop for your team only, at your office or ours, on dates that suit you, built around your company.
           </p>
-          <button onClick={() => openForm(w?.name)} className="mt-8 rounded-full border-2 border-primary px-6 py-3 font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
+          <button onClick={() => openForm(w?.name, "Company")} className="mt-8 rounded-full border-2 border-primary px-6 py-3 font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
             Ask About a Team Workshop
           </button>
         </div>
@@ -287,8 +311,8 @@ function Page() {
       {w && (
         <section className="py-20" style={{ contentVisibility: "auto" }}>
           <div className="mx-auto max-w-6xl px-5">
-            <h2 className="font-display text-3xl md:text-4xl">Other Public Workshops</h2>
-            <WorkshopCards list={others} onAsk={openForm} />
+            <h2 className="font-display text-3xl md:text-4xl">Other Workshops</h2>
+            <WorkshopCards list={others} />
           </div>
         </section>
       )}
@@ -330,8 +354,8 @@ function Page() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[92vh] max-w-lg overflow-y-auto border-0 bg-transparent p-0 shadow-none">
-          <DialogTitle className="sr-only">{tc(text.title)}</DialogTitle>
-          <LeadForm topic={topic} id="workshop-form-popup" text={text} />
+          <DialogTitle className="sr-only">{tc(popupText.title ?? "")}</DialogTitle>
+          <LeadForm topic={topic} id="workshop-form-popup" text={popupText} />
         </DialogContent>
       </Dialog>
 
@@ -341,11 +365,12 @@ function Page() {
 }
 
 // Meirc style cards: name, short line, dates, duration, and a button.
-function WorkshopCards({ list, onAsk }: { list: Workshop[]; onAsk: (t?: string) => void }) {
+function WorkshopCards({ list }: { list: Workshop[] }) {
   return (
     <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {list.map((x) => (
         <article key={x.key} className="flex flex-col rounded-2xl border border-border bg-card p-6">
+          {x.status && <p className="mb-3"><StatusBadge status={x.status} /></p>}
           <h3 className="font-display text-xl">{tc(x.name)}</h3>
           <p className="mt-2 flex-1 text-sm text-muted-foreground">{x.short}</p>
           <ul className="mt-4 space-y-1 text-sm">
@@ -356,9 +381,9 @@ function WorkshopCards({ list, onAsk }: { list: Workshop[]; onAsk: (t?: string) 
           <a href={`?topic=${x.key}`} className="mt-5 font-semibold text-primary underline underline-offset-4">
             See the Full Outline
           </a>
-          <button onClick={() => onAsk(x.name)} className="mt-3 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-            Get Dates and Fee
-          </button>
+          <Link to="/register" search={{ workshop: x.key }} className="mt-3 rounded-full bg-primary px-5 py-2.5 text-center text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+            Register
+          </Link>
         </article>
       ))}
     </div>
@@ -368,10 +393,10 @@ function WorkshopCards({ list, onAsk }: { list: Workshop[]; onAsk: (t?: string) 
 export const Route = createFileRoute("/public-workshops")({
   head: () => ({
     meta: [
-      { title: "Public Workshops in Dubai | Solomon People Solutions" },
-      { name: "description", content: "4 day public workshops in Dubai: Train the Trainer, Sales Leadership, Advanced Presentation Skills and Public Speaking, and AI in HR. For companies, individuals can also join. Rated 4.9 on Google." },
-      { property: "og:title", content: "Public Workshops in Dubai | Solomon People Solutions" },
-      { property: "og:description", content: "4 day public workshops in Dubai. Rated 4.9 on Google." },
+      { title: "Training Programmes, In Person or Online | Solomon People Solutions" },
+      { name: "description", content: "4 day training workshops: Train the Trainer, Sales Leadership, Advanced Presentation Skills and Public Speaking, and AI in HR. In person or online. Rated 4.9 on Google." },
+      { property: "og:title", content: "Training Programmes, In Person or Online | Solomon People Solutions" },
+      { property: "og:description", content: "4 day training workshops with confirmed dates, in person or online. Rated 4.9 on Google." },
       ...noindexMeta,
     ],
   }),

@@ -1,11 +1,12 @@
 import { tc } from "@/lib/titleCase";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { CallbackButton } from "@/components/sps/CallbackButton";
 import { useEffect, useRef, useState } from "react";
 import { Check, Download, Phone, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LeadForm } from "@/components/sps/LeadForm";
+import { TTT_WORKSHOP_KEY } from "@/lib/workshops";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
 import { reviewsFor, type Review } from "@/lib/reviews";
 import { ClientLogos } from "@/components/sps/ClientLogos";
@@ -55,7 +56,6 @@ const PROGRAMMES = [
   { title: TOPICS[0], points: ["Lead and motivate teams with confidence", "Delegate, give feedback and coach", "Make decisions and manage priorities"] },
   { title: TOPICS[1], points: ["Understand customer needs and objections", "Build trust and close with structure", "Deliver consistent, standout service"] },
   { title: TOPICS[2], points: ["Communicate clearly in person and in writing", "Handle difficult conversations calmly", "Collaborate across teams and cultures"] },
-  { title: TOPICS[3], points: ["CPD accredited Train the Trainer certificate", "Present with confidence and handle difficult participants", "Design and deliver engaging sessions"] },
 ] as const;
 
 const STEPS = [
@@ -72,7 +72,6 @@ const WHY = [
   "Confirmed dates and timely communication at every step",
   "Support for your team during and after the training",
   "30+ years of training experience, led by Solomon Vijayanand",
-  "CPD accredited Train the Trainer and Certified Training Function Manager",
 ] as const;
 
 export const Route = createFileRoute("/")({
@@ -101,6 +100,10 @@ export const Route = createFileRoute("/")({
     ...s,
     topic: typeof s["topic"] === "string" ? s["topic"] : undefined,
   }),
+  // Train the Trainer is a public workshop only. Old links (?topic=hr) go there, with the ad tracking kept.
+  beforeLoad: ({ search }) => {
+    if (search.topic?.toLowerCase() === "hr") throw redirect({ to: "/public-workshops", search: { ...search, topic: TTT_WORKSHOP_KEY } });
+  },
   component: Index,
 });
 
@@ -147,7 +150,7 @@ function HeroSlides() {
           />
         ) : null,
       )}
-      <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.15_0.03_262)]/85 via-[oklch(0.15_0.03_262)]/55 to-[oklch(0.15_0.03_262)]/10" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,oklch(0.27_0.07_255/0.9)_0%,oklch(0.29_0.07_255/0.78)_45%,oklch(0.32_0.06_235/0.38)_100%)]" />
     </>
   );
 }
@@ -416,6 +419,7 @@ function Index() {
         <div className="relative mx-auto grid min-h-[620px] max-w-6xl content-center items-center gap-10 px-5 py-20 md:min-h-[680px] lg:grid-cols-[minmax(0,1fr)_440px] lg:py-12 xl:grid-cols-[minmax(0,1fr)_480px]">
           <div>
           <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl lg:text-4xl xl:text-5xl">{tc(headline)}</h1>
+          <p className="mt-4 max-w-xl text-lg text-white/90">Tell us what your people need to do better. We send you a proposal.</p>
           <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:flex-wrap sm:gap-x-7">
             {["We assess your team's needs first", "Practical, not just theory", "We reply within minutes"].map((c) => (
               <li key={c} className="flex items-center gap-2 font-medium">

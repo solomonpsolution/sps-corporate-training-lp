@@ -1,11 +1,13 @@
 import { tc } from "@/lib/titleCase";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { TTT_WORKSHOP_KEY } from "@/lib/workshops";
 import { CallbackButton } from "@/components/sps/CallbackButton";
 import { useEffect, useRef, useState } from "react";
 import { CalendarDays, Check, Download, Phone, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CourseDetails } from "@/components/sps/CourseDetails";
+import { ForYouOrTeam, type JoinAs } from "@/components/sps/ForYouOrTeam";
 import { CourseForm } from "@/components/sps/CourseForm";
 import { COURSES, COURSE_OPTIONS, DEFAULT_COURSE_HEADLINE, courseFor } from "@/lib/courses";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
@@ -43,7 +45,7 @@ const FAQS = [
   ["When does the next batch start?", "Batches run through the year. Send an enquiry or WhatsApp us and we'll share the next dates and timings."],
   ["Can I study online?", "Yes. Most courses are available online or in a classroom in Dubai. Tell us which suits you."],
   ["Can I pay in instalments?", "Yes, with Tabby or Tamara, subject to their approval and terms. Send an enquiry or WhatsApp us for details."],
-  ["Do I get a certificate?", "Train the Trainer and Certified Training Function Manager are CPD UK accredited. For PMP, CISA, CISM, CISSP and CFPS, our training prepares you for the official exam, and the certification is awarded by the exam body when you pass."],
+  ["Do I get a certificate?", "Certified Training Function Manager is CPD UK approved. For PMP, CISA, CISM, CISSP and CFPS, our training prepares you for the official exam, and the certification is awarded by the exam body when you pass."],
   ["Who are the trainers?", "Experienced trainers led by Solomon Vijayanand, a CPD Certified Master Trainer with 30+ years in training."],
   ["How soon will you reply?", "We reply to your enquiry within minutes during working hours."],
 ] as const;
@@ -67,7 +69,7 @@ export const Route = createFileRoute("/courses")({
   head: () => ({
     meta: [
       { title: "Certification Courses in Dubai | Solomon People Solutions" },
-      { name: "description", content: "PMP, CISA, CISM, CISSP, CFPS, Train the Trainer and more. Online or classroom courses in Dubai, rated 4.9 on Google." },
+      { name: "description", content: "PMP, CISA, CISM, CISSP, CFPS, CFM and more. Online or classroom courses in Dubai, rated 4.9 on Google." },
       { property: "og:title", content: "Certification Courses in Dubai | Solomon People Solutions" },
       { property: "og:description", content: "Certification courses in Dubai. Rated 4.9 on Google." },
       ...noindexMeta,
@@ -88,6 +90,10 @@ export const Route = createFileRoute("/courses")({
     ...s,
     course: typeof s["course"] === "string" ? s["course"] : undefined,
   }),
+  // Train the Trainer is a public workshop only, so its old course link goes there. Ad tracking is kept.
+  beforeLoad: ({ search }) => {
+    if (search.course?.toLowerCase() === "ttt") throw redirect({ to: "/public-workshops", search: { ...search, course: undefined, topic: TTT_WORKSHOP_KEY } });
+  },
   component: Courses,
 });
 
@@ -184,6 +190,7 @@ function Courses() {
   const topicKey = current?.key ?? "";
   const [topic, setTopic] = useState(current?.name ?? "");
   const [open, setOpen] = useState(false);
+  const [joinAs, setJoinAs] = useState<JoinAs>("Individual");
   const [brochureOpen, setBrochureOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
 
@@ -199,8 +206,9 @@ function Courses() {
     } catch {}
   };
 
-  const openForm = (t?: string) => {
+  const openForm = (t?: string, as: JoinAs = "Individual") => {
     if (t) setTopic(t);
+    setJoinAs(as);
     markEngaged();
     setOpen(true);
   };
@@ -259,7 +267,7 @@ function Courses() {
           <div>
           <h1 className="max-w-3xl font-display text-3xl leading-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:text-5xl lg:text-4xl xl:text-5xl">{tc(headline)}</h1>
           <p className="mt-6 max-w-2xl text-lg text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
-            {current?.intro ?? "PMP, CISA, CISM, CISSP, CFPS, CFM, CTFM, Train the Trainer, communication and management courses. Online or in a classroom in Dubai, led by experienced trainers."}
+            {current?.intro ?? "PMP, CISA, CISM, CISSP, CFPS, CFM, CTFM, communication and management courses. Online or in a classroom in Dubai, led by experienced trainers."}
           </p>
           <ul className="mt-7 flex flex-col gap-3 text-white sm:flex-row sm:flex-wrap sm:gap-x-7">
             {[current?.badge ?? "Online or classroom", "Led by expert trainers", "We reply within minutes", "Pay in instalments with Tabby or Tamara"].map((c) => (
@@ -305,6 +313,21 @@ function Courses() {
           </div>
         </div>
       </section>
+
+      <ForYouOrTeam
+        className="bg-card"
+        onPick={(as) => openForm(current?.name, as)}
+        self={{
+          title: current ? "Join the next batch" : "Join a course",
+          text: "Online or classroom. Tell us what you need and we reply with the dates, timings and fee.",
+          button: "Ask about the next batch",
+        }}
+        team={{
+          title: "Send people from your company",
+          text: "Leave your company details. We reply with dates, format and a price for your group.",
+          button: "Ask for a team price",
+        }}
+      />
 
       {/* What our clients say: real Google reviews, scrolling */}
       <section id="testimonials" className="scroll-mt-20 overflow-hidden py-20" style={{ contentVisibility: "auto" }}>
@@ -495,7 +518,7 @@ function Courses() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[92vh] max-w-lg overflow-y-auto border-0 bg-transparent p-0 shadow-none">
           <DialogTitle className="sr-only">Enquire About a Course</DialogTitle>
-          <CourseForm course={topic} id="enquiry-form-popup" />
+          <CourseForm startAs={joinAs} course={topic} id="enquiry-form-popup" />
         </DialogContent>
       </Dialog>
 

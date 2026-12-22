@@ -39,7 +39,6 @@ export const TOPICS = [
   "Leadership and Management",
   "Sales and Customer Service",
   "Communication and Soft Skills",
-  "Train the Trainer",
   "HR Training",
 ] as const;
 export const TOPIC_OPTIONS = [...TOPICS, "Not sure yet"];
@@ -48,18 +47,16 @@ export const COMPANY_SIZES = ["1 to 50", "51 to 200", "201 to 500", "501 to 1,00
 export const HEADLINES: Record<string, string> = {
   leadership: "When leadership slips, results follow. Training built for your managers in Dubai",
   sales: "Sales and customer service training that lifts team performance",
-  hr: "CPD accredited Train the Trainer for HR and L&D teams in Dubai",
   employee: "Employee and staff training that builds skills your team uses at work",
   communication: "Communication and soft skills training for your employees in Dubai",
   "hr-training": "HR training for HR teams and people managers in Dubai",
 };
-export const DEFAULT_HEADLINE = "Customised Corporate Training built around your team";
+export const DEFAULT_HEADLINE = "Corporate training programmes built around your team";
 export const URL_TOPIC_TO_FORM: Record<string, string> = {
   leadership: TOPICS[0],
   sales: TOPICS[1],
-  hr: TOPICS[3],
   communication: TOPICS[2],
-  "hr-training": TOPICS[4],
+  "hr-training": TOPICS[3],
 };
 
 export function headlineFor(topic: string | null | undefined) {
@@ -292,7 +289,7 @@ export const WHATSAPP_TEXT_CORPORATE = "Hi, I'd like a training proposal for my 
 export const WHATSAPP_TEXT_CONSULTING = "Hi, I'd like to discuss HR consulting support for my company.";
 export const WHATSAPP_TEXT_TALENT = "Hi, I'd like to discuss a hiring requirement with your talent search team.";
 export function whatsappTextForWorkshop(name?: string) {
-  return name ? `Hi, I'd like the next dates and fee for the ${name} public workshop.` : "Hi, I'd like the dates and fees of your public workshops.";
+  return name ? `Hi, I'd like the next dates and fee for the ${name} workshop.` : "Hi, I'd like the dates and fees of your workshops.";
 }
 export function whatsappTextForCourse(courseName?: string) {
   return courseName ? `Hi, I'd like the ${courseName} course details and next batch dates.` : "Hi, I'd like details about your courses.";
