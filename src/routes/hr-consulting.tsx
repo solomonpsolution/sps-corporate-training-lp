@@ -271,12 +271,9 @@ const C: ServicePageContent = {
   // Sources: solomonpeoplesolutions.com /about, /founder, /consulting and the client logos (read Monday 21 December 2026).
   whyTitle: "Why Do UAE Businesses Choose SPS for HR Consulting?",
   why: [
-    ["Led by Solomon Vijayanand, 30+ years in HR consulting and training", "Our founder leads SPS. His credentials include Advisor for the Investors in People Award (UK), Certified Predictive Index Analyst (USA) and Certified Quality Internal Auditor (BSI, UK)."],
     ["Work across Dubai, Abu Dhabi, the UAE and the GCC since 2006", "SPS was founded in Dubai in 2006 as Solomon Management Consultants, and has worked with organisations across the UAE and the GCC for 20 years."],
     ["Practical frameworks your managers can use, not reports that sit on a shelf", "Every engagement starts with your company, not a template. We review your documents, systems and people first, design the answer with your team, and stay with you while the changes go in."],
     ["Consulting, training and recruitment in one firm", "When a project needs training for managers or new hires for key roles, SPS can deliver those too, so you work with one firm from the plan to the people."],
-    ["Government and enterprise clients", "Our consulting clients include UAE government bodies and companies such as Nestlé, Oman Oil Company, Dalma Energy and Al Tayer Travel, as well as small and medium sized businesses."],
-    ["Experience across 25+ industries and 30+ countries", "More than 350 consulting and learning engagements across the GCC, Asia, Africa and North America, from engineering and manufacturing to retail and services."],
   ],
   howToChoose: {
     title: "How to Choose an HR Consultancy in Dubai: Six Questions to Ask",

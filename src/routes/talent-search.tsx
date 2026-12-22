@@ -1,4 +1,3 @@
-import { WHY_EXPERIENCE, WHY_SINCE_2006 } from "@/components/sps/WhySps";
 import { TALENT_CLIENTS, TRAINING_CLIENTS } from "@/lib/clients";
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, type ServicePageContent } from "@/components/sps/ServicePage";
@@ -103,12 +102,9 @@ const C: ServicePageContent = {
   ],
   whyTitle: "Why Do UAE Employers Choose SPS for Talent Search?",
   why: [
-    ["Led by Solomon Vijayanand, 30+ years in HR and talent work", "Our founder leads SPS. His credentials include Advisor for the Investors in People Award (UK) and Certified Predictive Index Analyst (USA)."],
-    WHY_SINCE_2006,
     ["Candidates assessed with structured tools, not CVs alone", "You get a structured view of each candidate's ability, experience and fit before you decide."],
     ["Discreet approach for confidential and senior roles", "We approach the right people directly and keep communication clear through selection, offer and appointment."],
     ["Recruitment, HR consulting and training in one firm", "When the new hire also needs training, or the role needs a clear structure around it, SPS can deliver that too."],
-    WHY_EXPERIENCE,
   ],
   faqs: [
     ["What is executive search?", "Executive search is a targeted way to find senior or strategic leaders, often people who are not actively looking, through a discreet and structured process."],

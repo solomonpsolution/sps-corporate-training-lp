@@ -49,7 +49,7 @@ export function WhatsAppButton({ floating = false, label }: { floating?: boolean
           : path.includes("/talent-search")
           ? WHATSAPP_TEXT_TALENT
           : path.includes("/public-workshops") || path.includes("/register")
-          ? whatsappTextForWorkshop(WORKSHOPS.find((w) => w.key === (new URLSearchParams(window.location.search).get(path.includes("/register") ? "workshop" : "topic") ?? "").toLowerCase())?.name)
+          ? whatsappTextForWorkshop(WORKSHOPS.find((w) => w.key === (new URLSearchParams(window.location.search).get(path.includes("/register") ? "workshop" : "topic") ?? "").toLowerCase()))
           : WHATSAPP_TEXT_CORPORATE;
         ev.currentTarget.href = whatsappHref(text);
         pushEvent({ event: "whatsapp_click" });

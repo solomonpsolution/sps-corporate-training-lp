@@ -5,9 +5,9 @@ import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { CalendarDays, Check, Clock, MapPin, Phone, Star, Wallet } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ForYouOrTeam, type JoinAs } from "@/components/sps/ForYouOrTeam";
 import { LeadForm, type LeadFormText } from "@/components/sps/LeadForm";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
+import { ForYouOrTeam } from "@/components/sps/ForYouOrTeam";
 import { StatusBadge } from "@/components/sps/StatusBadge";
 import { WHY_WORKSHOPS, WhySps } from "@/components/sps/WhySps";
 import { ClientLogos } from "@/components/sps/ClientLogos";
@@ -50,12 +50,11 @@ function Ticks({ items, className = "" }: { items: string[]; className?: string 
 }
 
 const formText = (w: Workshop | undefined): LeadFormText => ({
-  title: "Get the next dates and fee",
+  title: "Ask for a team workshop",
   topicLabel: "Workshop",
   topicOptions: [...WORKSHOPS.map((x) => x.name), "Not sure yet"],
-  submitLabel: "Send me the dates",
+  submitLabel: "Send my request",
   enquiryType: w ? `Public Workshop: ${w.name}` : "Public Workshop",
-  audienceChoice: true,
 });
 
 function Page() {
@@ -63,10 +62,7 @@ function Page() {
   const w = workshopFor(urlTopic);
   const [topic, setTopic] = useState(w?.name ?? "");
   const [open, setOpen] = useState(false);
-  const [joinAs, setJoinAs] = useState<JoinAs | null>(null);
   const text = formText(w);
-  // "For your team" opens the form for a team proposal. "For yourself" goes to the registration page.
-  const popupText: LeadFormText = joinAs === "Company" ? { ...text, startAs: "Company", title: "Ask for a team proposal", submitLabel: "Send my request" } : text;
   const navigate = useNavigate();
   const others = WORKSHOPS.filter((x) => x.key !== w?.key);
   const reviews = reviewsFor(w?.key ?? "general", true);
@@ -75,9 +71,9 @@ function Page() {
     captureAttribution();
   }, []);
 
-  const openForm = (t?: string, as: JoinAs | null = null) => {
+  // The only form on this page: a workshop for your own team. Everyone else registers on /register.
+  const openForm = (t?: string) => {
     if (t) setTopic(t);
-    setJoinAs(as);
     setOpen(true);
   };
 
@@ -105,9 +101,7 @@ function Page() {
           <Logo />
           <div className="flex items-center gap-5">
             <PhoneLink className="hidden text-sm font-semibold text-foreground hover:text-primary sm:inline" />
-            <button onClick={() => openForm()} className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-              Get the Dates
-            </button>
+            <RegisterLink w={w} className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Register</RegisterLink>
           </div>
         </div>
       </header>
@@ -132,9 +126,7 @@ function Page() {
             <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:whitespace-nowrap">
-            <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
-              Get the Next Dates and Fee
-            </button>
+            <RegisterLink w={w} className="rounded-full bg-primary px-8 py-4 text-center text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">{w ? "Register for This Workshop" : "See the Dates and Register"}</RegisterLink>
             <CallbackButton topics={text.topicOptions ?? []} defaultTopic={topic} topicLabel="Workshop" enquiryType={text.enquiryType ?? "Public Workshop"} />
           </div>
         </div>
@@ -158,7 +150,7 @@ function Page() {
 
       <ForYouOrTeam
         className="bg-card"
-        onPick={(as) => (as === "Individual" ? navigate({ to: "/register", search: { workshop: w?.key } }) : openForm(w?.name, as))}
+        onPick={(as) => (as === "Individual" ? navigate({ to: "/register", search: { workshop: w?.key } }) : openForm(w?.name))}
         self={{
           title: w ? "Join the next workshop" : "Join a workshop",
           text: w ? `${DURATION}, ${w.dates}. Register and we reply with the fee and the details to join.` : "Pick one of our 4 workshops and register. We reply with the fee and the details to join.",
@@ -196,28 +188,13 @@ function Page() {
         </>
       ) : (
         /* All 4 workshops */
-        <section className="py-20">
+        <section id="workshops" className="scroll-mt-20 py-20">
           <div className="mx-auto max-w-6xl px-5">
             <h2 className="font-display text-3xl md:text-4xl">Choose Your Training</h2>
             <WorkshopCards list={WORKSHOPS} />
           </div>
         </section>
       )}
-
-      {/* Phones and tablets: the form */}
-      <section id="contact" className={`scroll-mt-20 ${DARK} py-20 lg:hidden`}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1fr_1fr]">
-          <div className="text-white">
-            <p className="text-sm font-semibold uppercase tracking-widest text-highlight">Next dates</p>
-            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Get the Dates and Fee.</h2>
-            <p className="mt-5 text-lg text-white/80">For your company or for yourself. We reply within minutes during working hours.</p>
-            <p className="mt-6 text-white/80">
-              Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
-            </p>
-          </div>
-          <LeadForm topic={topic} id="workshop-form" text={text} />
-        </div>
-      </section>
 
       {w && (
         <>
@@ -271,21 +248,8 @@ function Page() {
         </>
       )}
 
-      {/* In house option, like Tuscan's "Or run it for your own team" */}
-      <section className="bg-card py-20" style={{ contentVisibility: "auto" }}>
-        <div className="mx-auto max-w-3xl px-5 text-center">
-          <h2 className="font-display text-3xl md:text-4xl">Or Run It for Your Own Team</h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-            The same workshop for your team only, at your office or ours, on dates that suit you, built around your company.
-          </p>
-          <button onClick={() => openForm(w?.name, "Company")} className="mt-8 rounded-full border-2 border-primary px-6 py-3 font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
-            Ask About a Team Workshop
-          </button>
-        </div>
-      </section>
-
       {/* Why SPS */}
-      <WhySps title="Why choose SPS for your training?" items={WHY_WORKSHOPS} />
+      <WhySps title="Why choose SPS for your training?" items={WHY_WORKSHOPS} onCard />
 
       {/* Trainer */}
       <section className={`${DARK} py-20 text-white`} style={{ contentVisibility: "auto" }}>
@@ -336,20 +300,7 @@ function Page() {
         </div>
       </section>
 
-      {/* Closing call to action */}
-      <section className={`${DARK} py-14 text-white`}>
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="font-display text-2xl md:text-3xl">Save Your Seat for the Next Workshop</h2>
-            <p className="mt-2 max-w-xl text-white/80">Tell us which workshop. We will send the dates and fee.</p>
-          </div>
-          <button onClick={() => openForm()} className="shrink-0 rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
-            Get the Next Dates and Fee
-          </button>
-        </div>
-      </section>
-
-      <footer className="mx-auto max-w-6xl space-y-1 px-5 py-10 pb-24 text-sm text-muted-foreground md:pb-10">
+      <footer className="mx-auto max-w-6xl border-t border-border space-y-1 px-5 py-10 pb-24 text-sm text-muted-foreground md:pb-10">
         <p className="font-semibold text-foreground">Solomon People Solutions</p>
         <p>{ADDRESS}</p>
         <p><PhoneLink className="hover:text-primary" /></p>
@@ -358,13 +309,22 @@ function Page() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[92vh] max-w-lg overflow-y-auto border-0 bg-transparent p-0 shadow-none">
-          <DialogTitle className="sr-only">{tc(popupText.title ?? "")}</DialogTitle>
-          <LeadForm topic={topic} id="workshop-form-popup" text={popupText} />
+          <DialogTitle className="sr-only">{tc(text.title ?? "")}</DialogTitle>
+          <LeadForm topic={topic} id="workshop-form-popup" text={text} />
         </DialogContent>
       </Dialog>
 
       <WhatsAppButton floating />
     </div>
+  );
+}
+
+/** One workshop: straight to its registration. Overview: down to the 4 workshops, each with its date and Register button. */
+function RegisterLink({ w, className, children }: { w: Workshop | undefined; className: string; children: React.ReactNode }) {
+  return w ? (
+    <Link to="/register" search={{ workshop: w.key }} className={className}>{children}</Link>
+  ) : (
+    <a href="#workshops" className={className}>{children}</a>
   );
 }
 

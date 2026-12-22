@@ -41,8 +41,6 @@ export type LeadFormText = {
   enquiryType?: string;
   /** Show a "Company or Individual" switch (public workshops). Individuals skip the company fields. */
   audienceChoice?: boolean;
-  /** Which side of that switch is picked when the form opens. */
-  startAs?: "Company" | "Individual";
   /** A file the visitor downloads on the thank-you page, e.g. the course catalogue. */
   downloadUrl?: string;
 };
@@ -63,7 +61,7 @@ export function LeadForm({
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [audience, setAudience] = useState<Audience>(text.startAs ?? "Company");
+  const [audience, setAudience] = useState<Audience>("Company");
   const individual = text.audienceChoice === true && audience === "Individual";
   const navigate = useNavigate();
 

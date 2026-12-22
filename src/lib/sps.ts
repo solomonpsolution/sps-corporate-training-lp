@@ -288,8 +288,8 @@ export function whatsappHref(text: string) {
 export const WHATSAPP_TEXT_CORPORATE = "Hi, I'd like a training proposal for my team.";
 export const WHATSAPP_TEXT_CONSULTING = "Hi, I'd like to discuss HR consulting support for my company.";
 export const WHATSAPP_TEXT_TALENT = "Hi, I'd like to discuss a hiring requirement with your talent search team.";
-export function whatsappTextForWorkshop(name?: string) {
-  return name ? `Hi, I'd like the next dates and fee for the ${name} workshop.` : "Hi, I'd like the dates and fees of your workshops.";
+export function whatsappTextForWorkshop(w?: { name: string; dates: string }) {
+  return w ? `Hi, I would like to register for the ${w.name} workshop on ${w.dates}.` : "Hi, I would like to register for one of your workshops.";
 }
 export function whatsappTextForCourse(courseName?: string) {
   return courseName ? `Hi, I'd like the ${courseName} course details and next batch dates.` : "Hi, I'd like details about your courses.";

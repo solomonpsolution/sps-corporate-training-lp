@@ -217,7 +217,7 @@ function Register() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <Field label="Workshop" error={errors["workshop"]}>
-                    <select className={inputCls} value={key} onChange={(e) => { setKey(e.target.value); clear("workshop"); }}>
+                    <select className={inputCls} value={key} onChange={(e) => { setKey(e.target.value); clear("workshop"); navigate({ to: "/register", search: (prev) => ({ ...prev, workshop: e.target.value || undefined }), replace: true, resetScroll: false }); }}>
                       <option value="">Select…</option>
                       {WORKSHOPS.map((x) => (
                         <option key={x.key} value={x.key}>{`${x.name}, ${x.dates}`}</option>
