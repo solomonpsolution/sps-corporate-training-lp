@@ -84,3 +84,22 @@ describe("Zoho channel", () => {
     expect(zohoChannel({})).toBe("Form");
   });
 });
+
+import * as ads from "@/lib/sps";
+describe("Google Ads conversion of a request", () => {
+  const at = (path: string, stored: Record<string, unknown>) => {
+    window.history.pushState({}, "", path);
+    return ads.submitLabel(stored);
+  };
+  it("counts each request once, under its own name", () => {
+    const course = "/corporate-training-lp/courses-thankyou";
+    const corporate = "/corporate-training-lp/thankyou";
+    expect(at(course, { lead_quality: "callback" })).toBe(ads.CERT_CALLBACK_LABEL);
+    expect(at(corporate, { lead_quality: "callback" })).toBe(ads.GOOGLE_ADS_CALLBACK_LABEL);
+    expect(at(course, { request_type: "brochure" })).toBe(ads.CERT_BROCHURE_LABEL);
+    expect(at(course, { request_type: "" })).toBe(ads.CERT_LEAD_LABEL);
+    expect(at(corporate, { lead_quality: "standard" })).toBe(ads.GOOGLE_ADS_LEAD_LABEL);
+    expect(at(corporate, { lead_quality: "standard", enquiry_type: "Course catalogue download" })).toBe(ads.CATALOGUE_LABEL);
+    expect(at(corporate, { lead_quality: "standard", enquiry_type: "HR consulting" })).toBe(ads.GOOGLE_ADS_LEAD_LABEL);
+  });
+});

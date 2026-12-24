@@ -14,12 +14,25 @@ export const CERT_WHATSAPP_LABEL = "B26pCIuEnr8dEIWevrkD"; // SPS CERT LP - WHAT
 export const CERT_PHONE_LABEL = "SCv1CI6Enr8dEIWevrkD"; // SPS CERT LP - PHONE CLICK
 export const CERT_BROCHURE_LABEL = "Mk-xCM-tuMYdEIWevrkD"; // SPS CERT LP - BROCHURE REQUEST (primary)
 
+export const GOOGLE_ADS_CALLBACK_LABEL = "dLKFCPmN3NMdEIWevrkD"; // SPS NEW CT LP - CALLBACK REQUEST (primary)
+export const CATALOGUE_LABEL = "ZaBvCMrf2tMdEIWevrkD"; // SPS NEW CT LP - CATALOGUE REQUEST (primary)
+export const CATALOGUE_ENQUIRY = "Course catalogue download";
+export const CERT_CALLBACK_LABEL = "wl26COqN3NMdEIWevrkD"; // SPS CERT LP - CALLBACK REQUEST (primary)
+
 /** Conversion labels for the page the visitor is on. */
 export function pageLabels() {
   const courses = typeof window !== "undefined" && window.location.pathname.includes("/courses");
   return courses
-    ? { lead: CERT_LEAD_LABEL, whatsapp: CERT_WHATSAPP_LABEL, phone: CERT_PHONE_LABEL }
-    : { lead: GOOGLE_ADS_LEAD_LABEL, whatsapp: GOOGLE_ADS_WHATSAPP_LABEL, phone: GOOGLE_ADS_PHONE_LABEL };
+    ? { lead: CERT_LEAD_LABEL, whatsapp: CERT_WHATSAPP_LABEL, phone: CERT_PHONE_LABEL, callback: CERT_CALLBACK_LABEL }
+    : { lead: GOOGLE_ADS_LEAD_LABEL, whatsapp: GOOGLE_ADS_WHATSAPP_LABEL, phone: GOOGLE_ADS_PHONE_LABEL, callback: GOOGLE_ADS_CALLBACK_LABEL };
+}
+
+/** The one Google Ads conversion a submitted request counts as: callback, brochure, catalogue or form. */
+export function submitLabel(stored: Record<string, unknown>): string {
+  if (stored["lead_quality"] === "callback") return pageLabels().callback;
+  if (stored["request_type"] === "brochure") return CERT_BROCHURE_LABEL;
+  if (stored["enquiry_type"] === CATALOGUE_ENQUIRY) return CATALOGUE_LABEL;
+  return pageLabels().lead;
 }
 export const CLARITY_ID = "zh0l06j1pj"; // Microsoft Clarity project "sps"
 
@@ -199,7 +212,7 @@ const ZOHO_FORM_KEYS = {
 export function zohoChannel(lead: Record<string, string>, brochure = false): string {
   if (lead["callback"]) return "Call Back Request";
   if (brochure) return "Brochure Request";
-  if (lead["enquiry_type"] === "Course catalogue download") return "Catalogue Request";
+  if (lead["enquiry_type"] === CATALOGUE_ENQUIRY) return "Catalogue Request";
   return "Form";
 }
 

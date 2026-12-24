@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { batchDates, COURSES } from "@/lib/courses";
 import { WORKSHOPS } from "@/lib/workshops";
-import { CERT_BROCHURE_LABEL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_TEXT_CORPORATE, WHATSAPP_TEXT_CONSULTING, WHATSAPP_TEXT_TALENT, WHATSAPP_URL, whatsappHref, whatsappTextForCourse, whatsappTextForWorkshop, adsConversion, pageLabels, pushEvent, setEnhancedUserData } from "@/lib/sps";
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_TEXT_CORPORATE, WHATSAPP_TEXT_CONSULTING, WHATSAPP_TEXT_TALENT, WHATSAPP_URL, whatsappHref, whatsappTextForCourse, whatsappTextForWorkshop, adsConversion, pageLabels, pushEvent, setEnhancedUserData, submitLabel } from "@/lib/sps";
 
 export function Logo() {
   return (
@@ -102,7 +102,7 @@ export function useThankYouEvent(): { brochure: boolean; download: string } {
     const isBrochure = stored["request_type"] === "brochure";
     setBrochure(isBrochure);
     if (typeof stored["download_url"] === "string" && stored["download_url"].startsWith("/corporate-training-lp/brochures/")) setDownload(stored["download_url"]);
-    adsConversion(isBrochure && CERT_BROCHURE_LABEL ? CERT_BROCHURE_LABEL : pageLabels().lead);
+    adsConversion(submitLabel(stored));
   }, []);
   return { brochure, download };
 }
