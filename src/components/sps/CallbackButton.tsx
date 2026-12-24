@@ -82,7 +82,7 @@ export function CallbackButton({
     const sending = sendLeadEmail(lead);
     sending.catch(() => {});
     // Also save it in Zoho. A failure there must not block the email.
-    (kind === "course" ? sendCourseLeadToZoho(lead, false) : sendLeadToZoho(lead)).catch(() => {});
+    (kind === "course" ? sendCourseLeadToZoho({ ...lead, course: topic }, false) : sendLeadToZoho(lead)).catch(() => {});
     const slow = new Promise<"slow">((r) => setTimeout(() => r("slow"), SEND_WAIT_MS));
     try {
       await Promise.race([sending, slow]);

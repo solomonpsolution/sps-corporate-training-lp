@@ -73,3 +73,14 @@ describe("course details", () => {
     for (const c of COURSES) expect(c.details?.length, c.key).toBeGreaterThan(0);
   });
 });
+
+import { zohoChannel } from "@/lib/sps";
+describe("Zoho channel", () => {
+  it("labels each kind of request", () => {
+    expect(zohoChannel({ callback: "yes" })).toBe("Get Call Back");
+    expect(zohoChannel({}, true)).toBe("Brochure Request");
+    expect(zohoChannel({ enquiry_type: "Course catalogue download" })).toBe("Catalogue Request");
+    expect(zohoChannel({ enquiry_type: "HR consulting" })).toBe("Form");
+    expect(zohoChannel({})).toBe("Form");
+  });
+});

@@ -195,6 +195,14 @@ const ZOHO_FORM_KEYS = {
   actionType: "TGVhZHM=",
 };
 
+/** The Channel choice in Zoho. Each text must match the choice in Zoho exactly. */
+export function zohoChannel(lead: Record<string, string>, brochure = false): string {
+  if (lead["callback"]) return "Get Call Back";
+  if (brochure) return "Brochure Request";
+  if (lead["enquiry_type"] === "Course catalogue download") return "Catalogue Request";
+  return "Form";
+}
+
 export async function sendLeadToZoho(lead: Record<string, string>) {
   const body = new URLSearchParams({
     ...ZOHO_FORM_KEYS,
@@ -210,7 +218,7 @@ export async function sendLeadToZoho(lead: Record<string, string>) {
     "Lead Source": "Google Ads",
     "Lead Status": "Not Contacted",
     LEADCF22: "New", // Lead Stage
-    LEADCF26: "Form", // Channel pick list: Form / WhatsApp / Phone Call / Brochure Request
+    LEADCF26: zohoChannel(lead), // Channel pick list
     LEADCF31: "Corporate Training", // Campaign pick list: Corporate Training / PMP / Certifications
     LEADCF30: searchKeyword(), // Search Keyword (text field)
   });
@@ -239,7 +247,7 @@ export async function sendCourseLeadToZoho(lead: Record<string, string>, brochur
     "Lead Source": "Google Ads",
     "Lead Status": "Not Contacted",
     LEADCF22: "New", // Lead Stage
-    LEADCF26: brochure ? "Brochure Request" : "Form", // Channel pick list
+    LEADCF26: zohoChannel(lead, brochure), // Channel pick list
     LEADCF31: (lead["course"] ?? "").startsWith("PMP") ? "PMP" : "Certifications", // Campaign pick list
     LEADCF30: searchKeyword(), // Search Keyword (text field)
   });
