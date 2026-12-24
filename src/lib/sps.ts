@@ -3,6 +3,8 @@
 // Tracking. Leave empty until the real IDs exist; nothing loads while empty.
 export const GTM_ID = ""; // e.g. "GTM-ABC1234"
 export const GOOGLE_ADS_ID = "AW-925863685";
+export const GA4_ID = "G-R62XT61J3J"; // same GA4 property as the main website
+export const LIVE_HOST = "www.solomonpeoplesolutions.com"; // GA4 counts visits on this address only
 export const GOOGLE_ADS_LEAD_LABEL = "8SiyCMiNoLYdEIWevrkD"; // SPS NEW CT LP - FORM SUBMIT (primary)
 export const GOOGLE_ADS_WHATSAPP_LABEL = "qlVkCMuNoLYdEIWevrkD"; // SPS NEW CT LP - WHATSAPP CLICK (secondary)
 export const GOOGLE_ADS_PHONE_LABEL = "R-RcCM6NoLYdEIWevrkD"; // SPS NEW CT LP - PHONE CLICK (secondary)
