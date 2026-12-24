@@ -90,7 +90,7 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false, broc
   return (
     <form id={id} onSubmit={onSubmit} noValidate className="scroll-mt-6 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 md:p-7">
       <h2 className="font-display text-2xl text-foreground">{tc(brochure ? "Download the brochure" : "Enquire about this course")}</h2>
-      {brochure && <p className="mt-2 text-sm text-muted-foreground">Leave your details and download the brochure straight away: course outline, batch dates and exam details.</p>}
+      {brochure && <p className="mt-2 text-sm text-muted-foreground">Leave your details and download the brochure straight away: course outline and exam details.</p>}
       <div role="radiogroup" aria-label="Who is joining?" className="mt-4 grid grid-cols-2 gap-2 rounded-full bg-muted p-1">
         {(["Individual", "Company"] as const).map((a) => (
           <button

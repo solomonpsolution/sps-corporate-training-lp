@@ -10,7 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { CourseDetails } from "@/components/sps/CourseDetails";
 import { ForYouOrTeam, type JoinAs } from "@/components/sps/ForYouOrTeam";
 import { CourseForm } from "@/components/sps/CourseForm";
-import { COURSES, COURSE_OPTIONS, DEFAULT_COURSE_HEADLINE, courseFor } from "@/lib/courses";
+import { batchDates, COURSES, COURSE_OPTIONS, DEFAULT_COURSE_HEADLINE, courseFor, type Course } from "@/lib/courses";
 import { Logo, PhoneLink, WhatsAppButton, WhatsAppIcon } from "@/components/sps/Shared";
 import { reviewsFor } from "@/lib/reviews";
 import { ReviewMarquee } from "@/components/sps/ReviewMarquee";
@@ -43,7 +43,6 @@ const CREDENTIALS = [
 ] as const;
 
 const FAQS = [
-  ["When does the next batch start?", "Batches run through the year. Send an enquiry or WhatsApp us and we'll share the next dates and timings."],
   ["Can I study online?", "Yes. Most courses are available online or in a classroom in Dubai. Tell us which suits you."],
   ["Can I pay in instalments?", "Yes, with Tabby or Tamara, subject to their approval and terms. Send an enquiry or WhatsApp us for details."],
   ["Do I get a certificate?", "Certified Training Function Manager is CPD UK approved. For PMP, CISA, CISM, CISSP and CFPS, our training prepares you for the official exam, and the certification is awarded by the exam body when you pass."],
@@ -53,10 +52,16 @@ const FAQS = [
 
 const STEPS = [
   ["Send an enquiry", "Tell us the course you are interested in."],
-  ["Get the course details", "We share the outline, dates, timings and format."],
-  ["Book your seat", "Choose the batch and format that suits you."],
+  ["Get the course details", "We share the outline, format and fee."],
+  ["Book your seat", "Confirm your place with our team."],
   ["Learn and prepare", "Practical sessions led by expert trainers."],
 ] as const;
+
+/** The start date question is only there for a course that has its dates on the page. */
+const faqsFor = (c?: Course): (readonly [string, string])[] => {
+  const dates = batchDates(c);
+  return c && dates ? [["When does the next batch start?", `The next ${c.name} batch runs ${dates}.`], ...FAQS] : [...FAQS];
+};
 
 export const Route = createFileRoute("/courses")({
   head: () => ({
@@ -311,13 +316,13 @@ function Courses() {
         className="bg-card"
         onPick={(as) => openForm(current?.name, as)}
         self={{
-          title: current ? "Join the next batch" : "Join a course",
-          text: "Online or classroom. Tell us what you need and we reply with the dates, timings and fee.",
-          button: "Ask about the next batch",
+          title: batchDates(current) ? "Join the next batch" : "Join a course",
+          text: batchDates(current) ? `${batchDates(current)}. Leave your details and we reply with the fee.` : "Online or classroom. Leave your details and we reply with the outline and fee.",
+          button: current ? "Join this course" : "Enquire now",
         }}
         team={{
           title: "Send people from your company",
-          text: "Leave your company details. We reply with dates, format and a price for your group.",
+          text: "Leave your company details. We reply with the format and a price for your group.",
           button: "Ask for a team price",
         }}
       />
@@ -341,8 +346,8 @@ function Courses() {
             <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-highlight">
               Contact us
             </p>
-            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Ask About the Next Batch.</h2>
-            <p className="mt-5 text-lg text-white/80">Tell us the course you want. We reply with dates, timings and format within minutes during working hours.</p>
+            <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">{current ? "Enquire About This Course" : "Enquire About a Course"}</h2>
+            <p className="mt-5 text-lg text-white/80">Tell us the course you want. We reply with the outline and fee within minutes during working hours.</p>
             <p className="mt-6 text-white/80">
               Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
             </p>
@@ -380,7 +385,7 @@ function Courses() {
       {/* Courses */}
       <section id="courses" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20" style={{ contentVisibility: "auto" }}>
         <h2 className="font-display text-3xl md:text-4xl">Our Courses</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">Online or classroom options. Ask us for the next batch dates.</p>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Online or classroom options, led by experienced trainers.</p>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {/* Phone: only the searched course until "See all". Desktop: the first 6. */}
           {[...(current ? [current] : []), ...COURSES.filter((c) => c !== current)].map((c, i) => (
@@ -466,7 +471,7 @@ function Courses() {
         <div className="mx-auto max-w-3xl px-5">
           <h2 className="font-display text-3xl md:text-4xl">Frequently Asked Questions</h2>
           <Accordion type="single" collapsible className="mt-8">
-            {FAQS.map(([q, a]) => (
+            {faqsFor(current).map(([q, a]) => (
               <AccordionItem key={q} value={q}>
                 <AccordionTrigger className="text-left text-base font-semibold">{tc(q)}</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
@@ -480,8 +485,8 @@ function Courses() {
       <section className="bg-[oklch(0.18_0.03_262)] py-14 text-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="font-display text-2xl md:text-3xl">Get the Next Batch Dates and Course Outline</h2>
-            <p className="mt-2 max-w-xl text-white/80">Send an enquiry and we'll share the dates, timings and format within minutes during working hours.</p>
+            <h2 className="font-display text-2xl md:text-3xl">Get the Course Outline and Fee</h2>
+            <p className="mt-2 max-w-xl text-white/80">Send an enquiry and we'll share the outline and fee within minutes during working hours.</p>
           </div>
           <button onClick={() => openForm()} className="shrink-0 rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
             Enquire Now
@@ -516,7 +521,7 @@ function Courses() {
         <DialogContent className="max-w-md rounded-2xl border-0 bg-card p-8 text-center">
           <DialogTitle className="font-display text-2xl font-normal text-foreground">Before You Go</DialogTitle>
           <p className="text-muted-foreground">
-            Get the next batch dates and course outline. We reply within minutes during working hours.
+            Get the course outline and fee. We reply within minutes during working hours.
           </p>
           <div className="mt-2 flex items-center justify-center gap-2 text-sm font-semibold">
             <Stars />

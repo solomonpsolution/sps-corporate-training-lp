@@ -293,8 +293,9 @@ export const WHATSAPP_TEXT_TALENT = "Hi, I'd like to discuss a hiring requiremen
 export function whatsappTextForWorkshop(w?: { name: string; dates: string }) {
   return w ? `Hi, I would like to register for the ${w.name} workshop on ${w.dates}.` : "Hi, I would like to register for one of your workshops.";
 }
-export function whatsappTextForCourse(courseName?: string) {
-  return courseName ? `Hi, I'd like the ${courseName} course details and next batch dates.` : "Hi, I'd like details about your courses.";
+export function whatsappTextForCourse(courseName?: string, dates?: string) {
+  if (courseName && dates) return `Hi, I would like to join the ${courseName} course from ${dates}.`;
+  return courseName ? `Hi, I'd like the ${courseName} course details.` : "Hi, I'd like details about your courses.";
 }
 
 /** Sends a named event to Microsoft Clarity (shows under Filters > Custom events). */

@@ -21,7 +21,7 @@ export const WHY_WORKSHOPS: WhyCard[] = [
 
 export const WHY_COURSES: WhyCard[] = [
   WHY_SINCE_2006,
-  ["Online or classroom, with support to exam day", "Choose the format that suits you. We share the course outline and dates before you book, and support you from your first enquiry to exam day."],
+  ["Online or classroom, with support to exam day", "Choose the format that suits you. We share the course outline before you book, and support you from your first enquiry to exam day."],
   ONE_FIRM,
 ];
 

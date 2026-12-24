@@ -497,6 +497,11 @@ export const COURSES: readonly Course[] = [
 export const COURSE_OPTIONS = [...COURSES.map((c) => c.name), "Certified Training Function Manager", "Other / not sure yet"];
 export const DEFAULT_COURSE_HEADLINE = "Professional certification courses in Dubai";
 
+/** "9 January to 6 February 2027" from "Next batch: 9 January to 6 February 2027, 5 Saturdays, online". */
+export function batchDates(c?: Course): string | undefined {
+  return c?.nextBatch?.replace("Next batch: ", "").split(",")[0];
+}
+
 export function courseFor(key: string | null | undefined): Course | undefined {
   return key ? COURSES.find((c) => c.key === key.toLowerCase()) : undefined;
 }
