@@ -197,7 +197,7 @@ const ZOHO_FORM_KEYS = {
 
 /** The Channel choice in Zoho. Each text must match the choice in Zoho exactly. */
 export function zohoChannel(lead: Record<string, string>, brochure = false): string {
-  if (lead["callback"]) return "Get Call Back";
+  if (lead["callback"]) return "Call Back Request";
   if (brochure) return "Brochure Request";
   if (lead["enquiry_type"] === "Course catalogue download") return "Catalogue Request";
   return "Form";

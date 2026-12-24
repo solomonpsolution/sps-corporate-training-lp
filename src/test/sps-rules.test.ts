@@ -77,7 +77,7 @@ describe("course details", () => {
 import { zohoChannel } from "@/lib/sps";
 describe("Zoho channel", () => {
   it("labels each kind of request", () => {
-    expect(zohoChannel({ callback: "yes" })).toBe("Get Call Back");
+    expect(zohoChannel({ callback: "yes" })).toBe("Call Back Request");
     expect(zohoChannel({}, true)).toBe("Brochure Request");
     expect(zohoChannel({ enquiry_type: "Course catalogue download" })).toBe("Catalogue Request");
     expect(zohoChannel({ enquiry_type: "HR consulting" })).toBe("Form");
