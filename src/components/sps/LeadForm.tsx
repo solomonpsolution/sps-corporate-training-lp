@@ -63,6 +63,8 @@ export function LeadForm({
   const [loading, setLoading] = useState(false);
   const [audience, setAudience] = useState<Audience>("Company");
   const individual = text.audienceChoice === true && audience === "Individual";
+  // A file download (the course catalogue) does not ask for a training topic.
+  const askTopic = !text.downloadUrl;
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -77,9 +79,9 @@ export function LeadForm({
 
   function validate() {
     const e: typeof errors = {};
-    const req: (keyof Values)[] = individual
-      ? ["full_name", "work_email", "phone", "training_topic"]
-      : ["full_name", "work_email", "phone", "company", "company_size", "training_topic"];
+    const req: (keyof Values)[] = ["full_name", "work_email", "phone"];
+    if (!individual) req.push("company", "company_size");
+    if (askTopic) req.push("training_topic");
     for (const k of req) if (!v[k].trim() || v[k].trim() === "+971") e[k] = "Required";
     if (!e.full_name && nameError(v.full_name)) e.full_name = nameError(v.full_name);
     if (!e.work_email && emailError(v.work_email)) e.work_email = emailError(v.work_email);
@@ -101,8 +103,11 @@ export function LeadForm({
     setLoading(true);
     const quality = individual ? "standard" : leadQuality(v.company_size);
     const attr = readAttribution();
+    // Keep the topic of the ad when there is one, so the team still sees it.
+    const training_topic = v.training_topic || "Not asked (catalogue request)";
     const lead = {
       ...v,
+      training_topic,
       ...(individual ? { company: "Individual", company_size: "" } : {}),
       ...(text.audienceChoice ? { enquirer: audience } : {}),
       work_email: v.work_email.trim(),
@@ -123,8 +128,8 @@ export function LeadForm({
     const slow = new Promise<"slow">((r) => setTimeout(() => r("slow"), SEND_WAIT_MS));
     try {
       await Promise.race([sending, slow]);
-      pushEvent({ event: "generate_lead", lead_quality: quality, training_topic: v.training_topic, company_size: v.company_size });
-      sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: v.training_topic, company_size: v.company_size, lead_quality: quality, email: v.work_email.trim(), phone: v.phone, download_url: text.downloadUrl ?? "", enquiry_type: text.enquiryType ?? "" }));
+      pushEvent({ event: "generate_lead", lead_quality: quality, training_topic, company_size: v.company_size });
+      sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic, company_size: v.company_size, lead_quality: quality, email: v.work_email.trim(), phone: v.phone, download_url: text.downloadUrl ?? "", enquiry_type: text.enquiryType ?? "" }));
       navigate({ to: "/thankyou" });
     } catch {
       setSubmitError(`Sorry, we couldn't send your request. Please try again, or call us on ${PHONE_DISPLAY}. Your details are still here.`);
@@ -182,7 +187,7 @@ export function LeadForm({
             {field("company_size", "Company size", select("company_size", COMPANY_SIZES))}
           </div>
         )}
-        {field("training_topic", text.topicLabel ?? "Training topic", select("training_topic", text.topicOptions ?? TOPIC_OPTIONS))}
+        {askTopic && field("training_topic", text.topicLabel ?? "Training topic", select("training_topic", text.topicOptions ?? TOPIC_OPTIONS))}
       </div>
       {submitError && <p role="alert" className="mt-4 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{submitError}</p>}
       <button
