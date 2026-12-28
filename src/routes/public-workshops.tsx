@@ -125,6 +125,16 @@ function Page() {
           <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-white/90">
             <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
           </p>
+          {w?.nextBatch && (
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-highlight px-4 py-2 text-sm font-semibold text-foreground md:text-base">
+              <CalendarDays className="h-5 w-5" aria-hidden /> {w.nextBatch}
+            </p>
+          )}
+          {w?.whoCanJoin && (
+            <p className="mt-6 max-w-2xl rounded-xl bg-white/10 px-4 py-3 text-sm text-white [text-shadow:0_1px_6px_rgb(0_0_0/0.5)] md:text-base">
+              {w.whoCanJoin}
+            </p>
+          )}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:whitespace-nowrap">
             <RegisterLink w={w} className="rounded-full bg-primary px-8 py-4 text-center text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">{w ? "Register for This Workshop" : "See the Dates and Register"}</RegisterLink>
             <CallbackButton topics={text.topicOptions ?? []} defaultTopic={topic} topicLabel="Workshop" enquiryType={text.enquiryType ?? "Public Workshop"} />

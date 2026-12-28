@@ -13,6 +13,10 @@ export type Workshop = {
   /** One line for the workshop cards. */
   short: string;
   heroPoints: string[];
+  /** "Next batch" line in the first screen, like the PMP, CFM and CTFM pages. */
+  nextBatch?: string;
+  /** Short "who can join" line shown in the first screen. */
+  whoCanJoin?: string;
   /** Dates sent by the SPS team. */
   dates: string;
   format: string;
@@ -41,7 +45,9 @@ export const WORKSHOPS: Workshop[] = [
     name: "CPD UK Certified Train the Trainer",
     h1: "CPD UK Certified Train the Trainer (TTT) Course",
     short: "Adult learning, training design, delivery, facilitation and evaluation, with a mini session you deliver.",
-    heroPoints: ["4 days, 18 to 21 January 2027", "CPD UK certified", "In person or online"],
+    heroPoints: ["CPD UK certified", "In person or online"],
+    nextBatch: "Next batch: 18 to 21 January 2027, 4 days",
+    whoCanJoin: "Who can join the TTT course: trainers, new trainers, HR and learning professionals, and managers who train their teams. Companies can send their team.",
     format: "In person or online",
     learn: [
       "Design and deliver training using adult learning principles",
