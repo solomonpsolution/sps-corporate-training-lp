@@ -336,6 +336,7 @@ const CFM_DETAILS: CourseDetailsContent = [
       "Health, safety and security: occupant health and safety, emergency preparedness and workplace security",
       "Buildings, building systems, infrastructure and grounds, including energy, water and waste management",
       "Risk management, quality management and performance management",
+      "Communication, facility technology and data management",
       "Strategic planning, leadership and change management",
       "Operational and capital budgeting, procurement, contracting and financial reporting",
       "Real estate strategies, space management and major projects, from planning to delivery",
@@ -365,8 +366,8 @@ const CFM_DETAILS: CourseDetailsContent = [
   {
     title: "Exam information",
     items: [
-      "180 multiple choice questions in 240 minutes, in English",
-      "Exam fee: USD 550 for IFMA members, USD 815 for non members",
+      "120 multiple choice questions in 3 hours, in English",
+      "Exam fee: USD 615 for IFMA members, USD 910 for non members",
     ],
   },
 ];
@@ -461,7 +462,7 @@ export const COURSES: readonly Course[] = [
     name: "CFM Certification (IFMA)",
     headline: "IFMA CFM certification training in Dubai",
     intro: "Prepare for IFMA's Certified Facility Manager exam with training for facility managers, FM engineers and operations professionals.",
-    points: ["Exam preparation for IFMA's CFM", "For facility management professionals", "Covers the 180 question, 240 minute CFM exam"],
+    points: ["Exam preparation for IFMA's CFM", "For facility management professionals", "Covers the 120 question, 3 hour CFM exam"],
     badge: "Exam prep for IFMA's CFM",
     eligibility: "Who can take the CFM exam: a facility management degree plus 3 years of FM work, or 5 years of FM work without the degree.",
     nextBatch: "Next batch: 10 January to 7 February 2027, 5 Sundays, online",
