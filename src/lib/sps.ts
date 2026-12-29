@@ -267,6 +267,23 @@ export async function sendCourseLeadToZoho(lead: Record<string, string>, brochur
   await fetch(ZOHO_LEAD_URL, { method: "POST", mode: "no-cors", body });
 }
 
+/**
+ * Resolves as soon as the lead reached one place: the enquiry email or Zoho.
+ * Rejects only when both failed, so an outage of the email service does not
+ * show an error to the visitor or lose the conversion (FormSubmit was down on 29 December 2026).
+ */
+export function leadDelivered(email: Promise<unknown>, zoho: Promise<unknown>): Promise<void> {
+  return new Promise((resolve, reject) => {
+    let failed = 0;
+    const fail = (e: unknown) => {
+      failed += 1;
+      if (failed === 2) reject(e);
+    };
+    email.then(() => resolve(), fail);
+    zoho.then(() => resolve(), fail);
+  });
+}
+
 /** Sends a Google Ads conversion for the given label, if the tag is loaded. */
 export function adsConversion(label: string) {
   if (typeof window === "undefined" || !GOOGLE_ADS_ID || !label) return;

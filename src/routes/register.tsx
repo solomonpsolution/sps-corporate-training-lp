@@ -5,7 +5,7 @@ import { CalendarDays, Check, Plus, X } from "lucide-react";
 import { Logo, PhoneLink, WhatsAppButton } from "@/components/sps/Shared";
 import { StatusBadge } from "@/components/sps/StatusBadge";
 import { DURATION, FEE, LANGUAGE, WORKSHOPS, workshopFor } from "@/lib/workshops";
-import { ADDRESS, PHONE_DISPLAY, PHONE_ERROR, adSource, captureAttribution, clarityEvent, emailError, isValidPhone, nameError, noindexMeta, pushEvent, readAttribution, sendLeadEmail, sendLeadToZoho } from "@/lib/sps";
+import { ADDRESS, PHONE_DISPLAY, PHONE_ERROR, adSource, captureAttribution, clarityEvent, emailError, isValidPhone, nameError, noindexMeta, pushEvent, readAttribution, leadDelivered, sendLeadEmail, sendLeadToZoho } from "@/lib/sps";
 
 // Registration for one public workshop date: who is booking, who is attending, where the invoice goes.
 // No payment is taken here. SPS replies with the fee.
@@ -163,11 +163,11 @@ function Register() {
       submitted_at: new Date().toLocaleString("en-GB", { timeZone: "Asia/Dubai" }),
     };
     const sending = sendLeadEmail(lead);
-    sendLeadToZoho(lead).catch(() => {});
+    const saving = sendLeadToZoho(lead);
     sending.catch(() => {});
     const slow = new Promise<"slow">((r) => setTimeout(() => r("slow"), SEND_WAIT_MS));
     try {
-      await Promise.race([sending, slow]);
+      await Promise.race([leadDelivered(sending, saving), slow]);
       pushEvent({ event: "generate_lead", lead_quality: "standard", training_topic: w.name, company_size: "" });
       sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: w.name, company_size: "", lead_quality: "standard", email: v.email.trim(), phone: v.phone, download_url: "" }));
       navigate({ to: "/thankyou" });

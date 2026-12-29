@@ -13,7 +13,7 @@ import {
   leadQuality,
   pushEvent,
   readAttribution,
-  sendLeadEmail,
+  leadDelivered, sendLeadEmail,
   sendLeadToZoho,
 } from "@/lib/sps";
 
@@ -120,14 +120,14 @@ export function LeadForm({
     };
     const sending = sendLeadEmail(lead);
     // Also save the lead in Zoho. Its failure must not block the enquiry email.
-    sendLeadToZoho(lead).catch(() => {});
+    const saving = sendLeadToZoho(lead);
     // FormSubmit can take up to a minute to reply. Wait at most SEND_WAIT_MS:
     // a quick failure still shows the error, a slow send carries on in the background
     // (the thank-you page is a client-side route, so the request is not cancelled).
     sending.catch(() => {}); // a failure after we moved on must not surface as an unhandled rejection
     const slow = new Promise<"slow">((r) => setTimeout(() => r("slow"), SEND_WAIT_MS));
     try {
-      await Promise.race([sending, slow]);
+      await Promise.race([leadDelivered(sending, saving), slow]);
       pushEvent({ event: "generate_lead", lead_quality: quality, training_topic, company_size: v.company_size });
       sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic, company_size: v.company_size, lead_quality: quality, email: v.work_email.trim(), phone: v.phone, download_url: text.downloadUrl ?? "", enquiry_type: text.enquiryType ?? "" }));
       navigate({ to: "/thankyou" });

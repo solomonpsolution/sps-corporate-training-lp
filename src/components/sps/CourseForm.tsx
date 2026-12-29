@@ -2,7 +2,7 @@ import { tc } from "@/lib/titleCase";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { COURSE_OPTIONS } from "@/lib/courses";
-import { adSource, clarityEvent, emailError, nameError, isValidPhone, PHONE_DISPLAY, PHONE_ERROR, pushEvent, readAttribution, sendCourseLeadToZoho, sendLeadEmail } from "@/lib/sps";
+import { adSource, clarityEvent, emailError, nameError, isValidPhone, PHONE_DISPLAY, PHONE_ERROR, pushEvent, readAttribution, sendCourseLeadToZoho, leadDelivered, sendLeadEmail } from "@/lib/sps";
 
 const empty = { full_name: "", email: "", phone: "+971 ", course: "", company: "" };
 type Values = typeof empty;
@@ -66,10 +66,10 @@ export function CourseForm({ course, id = "enquiry-form", brochure = false, broc
     });
     sending.catch(() => {});
     // Also save the enquiry in Zoho. Its failure must not block the enquiry email.
-    sendCourseLeadToZoho({ ...v, email: v.email.trim() }, brochure).catch(() => {});
+    const saving = sendCourseLeadToZoho({ ...v, email: v.email.trim() }, brochure);
     const slow = new Promise<"slow">((r) => setTimeout(() => r("slow"), SEND_WAIT_MS));
     try {
-      await Promise.race([sending, slow]);
+      await Promise.race([leadDelivered(sending, saving), slow]);
       pushEvent({ event: "generate_lead", course: v.course });
       sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: v.course, email: v.email.trim(), phone: v.phone, request_type: brochure ? "brochure" : "", download_url: brochure ? brochureUrl : "" }));
       navigate({ to: "/courses-thankyou" });

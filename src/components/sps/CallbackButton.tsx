@@ -13,7 +13,7 @@ import {
   pushEvent,
   readAttribution,
   sendCourseLeadToZoho,
-  sendLeadEmail,
+  leadDelivered, sendLeadEmail,
   sendLeadToZoho,
 } from "@/lib/sps";
 
@@ -82,10 +82,10 @@ export function CallbackButton({
     const sending = sendLeadEmail(lead);
     sending.catch(() => {});
     // Also save it in Zoho. A failure there must not block the email.
-    (kind === "course" ? sendCourseLeadToZoho({ ...lead, course: topic }, false) : sendLeadToZoho(lead)).catch(() => {});
+    const saving = (kind === "course" ? sendCourseLeadToZoho({ ...lead, course: topic }, false) : sendLeadToZoho(lead));
     const slow = new Promise<"slow">((r) => setTimeout(() => r("slow"), SEND_WAIT_MS));
     try {
-      await Promise.race([sending, slow]);
+      await Promise.race([leadDelivered(sending, saving), slow]);
       pushEvent({ event: "generate_lead", lead_type: "callback", training_topic: topic });
       sessionStorage.setItem("sps_lead", JSON.stringify({ training_topic: topic, phone, lead_quality: "callback" }));
       navigate({ to: kind === "course" ? "/courses-thankyou" : "/thankyou" });
