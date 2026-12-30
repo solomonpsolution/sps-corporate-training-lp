@@ -216,6 +216,11 @@ export function zohoChannel(lead: Record<string, string>, brochure = false): str
   return "Form";
 }
 
+/** The Campaign choice in Zoho for company leads. The HR page (form and callback) sends "HR Consulting". */
+export function zohoCampaign(lead: Record<string, string>): string {
+  return (lead["enquiry_type"] ?? "").endsWith("HR Consulting") ? "HR Consulting" : "Corporate Training";
+}
+
 export async function sendLeadToZoho(lead: Record<string, string>) {
   const body = new URLSearchParams({
     ...ZOHO_FORM_KEYS,
@@ -232,7 +237,7 @@ export async function sendLeadToZoho(lead: Record<string, string>) {
     "Lead Status": "Not Contacted",
     LEADCF22: "New", // Lead Stage
     LEADCF26: zohoChannel(lead), // Channel pick list
-    LEADCF31: "Corporate Training", // Campaign pick list: Corporate Training / PMP / Certifications
+    LEADCF31: zohoCampaign(lead), // Campaign pick list: Corporate Training / HR Consulting / PMP / Certifications
     LEADCF30: searchKeyword(), // Search Keyword (text field)
   });
   // no-cors: the browser cannot read Zoho's reply, but the lead is still received.
