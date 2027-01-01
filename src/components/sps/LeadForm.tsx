@@ -121,7 +121,7 @@ export function LeadForm({
     const sending = sendLeadEmail(lead);
     // Also save the lead in Zoho. Its failure must not block the enquiry email.
     const saving = sendLeadToZoho(lead);
-    // FormSubmit can take up to a minute to reply. Wait at most SEND_WAIT_MS:
+    // The Google Sheet can be slow to reply. Wait at most SEND_WAIT_MS:
     // a quick failure still shows the error, a slow send carries on in the background
     // (the thank-you page is a client-side route, so the request is not cancelled).
     sending.catch(() => {}); // a failure after we moved on must not surface as an unhandled rejection

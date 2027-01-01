@@ -36,12 +36,10 @@ export function submitLabel(stored: Record<string, unknown>): string {
 }
 export const CLARITY_ID = "zh0l06j1pj"; // Microsoft Clarity project "sps"
 
-// Leads are emailed to LEAD_EMAIL through FormSubmit (formsubmit.co), with a copy to LEAD_CC.
-// The first submission to a new LEAD_EMAIL sends an activation email to that inbox; click it once.
-// Until it is activated, leads fall back to LEAD_CC (already active) so no enquiry is lost.
-export const LEAD_EMAIL = "info@solomonpeoplesolutions.com";
-export const LEAD_CC = "mercyget4@gmail.com";
-export const LEAD_CC_TEAM = "ayush@solomonpeoplesolutions.com"; // also copied on every lead (corporate and courses)
+// Every lead goes to the "SPS Website Leads" Google Sheet. Its script saves a row and emails the team
+// (the addresses are in the script, tools/lead-sheet-script.gs in the SPS folder).
+// This is the web app address of that script. While it is empty, only Zoho receives the leads.
+export const LEAD_SHEET_URL = "https://script.google.com/macros/s/AKfycbyvLjWeF7-QY5-hh0N8C1J_wXQJSuyaE42NniB58GeMlDZw0f7HKFzTO2bjO07f31-cag/exec";
 export const ZOHO_BOOKINGS_URL = "https://PLACEHOLDER-zoho-bookings-link"; // PLACEHOLDER
 export const WHATSAPP_NUMBER = "971552815948";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
@@ -164,30 +162,27 @@ declare global {
     dataLayer?: Record<string, unknown>[];
   }
 }
-async function postLead(to: string, cc: string, lead: Record<string, string>) {
-  const res = await fetch(`https://formsubmit.co/ajax/${to}`, {
+async function postLead(url: string, body: string) {
+  const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    // Plain text on purpose: Google's script cannot answer the permission check browsers make for JSON.
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
     // keepalive lets the request finish even if the visitor closes the tab.
     keepalive: true,
-    body: JSON.stringify({
-      _subject: lead["callback"] ? `Callback request (1 minute): ${lead["training_topic"] ?? lead["course"] ?? ""} (${lead["full_name"] ?? ""}, ${lead["phone"] ?? ""})` : lead["request_type"] ? `Brochure request: ${lead["course"] ?? ""} (${lead["full_name"] ?? ""})` : lead["course"] ? `New course enquiry: ${lead["course"]} (${lead["full_name"] ?? ""})` : lead["enquiry_type"] ? `New ${lead["enquiry_type"]} lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})` : `New training lead: ${lead["company"] ?? ""} (${lead["lead_quality"] ?? ""})`,
-      _template: "table",
-      _captcha: "false",
-      ...(cc ? { _cc: cc } : {}),
-      ...lead,
-    }),
+    body,
   });
-  const json = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-  if (!res.ok || String(json.success) !== "true") throw new Error(json.message || `status ${res.status}`);
+  const json = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
+  if (!res.ok || json.success !== true) throw new Error(json.message || `status ${res.status}`);
 }
 
-export async function sendLeadEmail(lead: Record<string, string>) {
+/** Saves the lead in the Google Sheet, which emails the team. Tries twice; the ID stops a double row. */
+export async function sendLeadEmail(lead: Record<string, string>, url = LEAD_SHEET_URL) {
+  if (!url) throw new Error("lead sheet not connected");
+  const body = JSON.stringify({ ...lead, lead_id: `${Date.now()}_${Math.random().toString(36).slice(2, 10)}` });
   try {
-    await postLead(LEAD_EMAIL, `${LEAD_CC},${LEAD_CC_TEAM}`, lead);
+    await postLead(url, body);
   } catch {
-    // Main inbox not activated yet or temporarily failing: send to the backup inbox instead.
-    await postLead(LEAD_CC, `${LEAD_EMAIL},${LEAD_CC_TEAM}`, lead);
+    await postLead(url, body);
   }
 }
 
