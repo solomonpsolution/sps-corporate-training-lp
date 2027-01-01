@@ -53,7 +53,7 @@ export function WhatsAppButton({ floating = false, label }: { floating?: boolean
           : WHATSAPP_TEXT_CORPORATE;
         ev.currentTarget.href = whatsappHref(text);
         pushEvent({ event: "whatsapp_click" });
-        adsConversion(pageLabels().whatsapp);
+        adsConversion(pageLabels().whatsapp, "contact");
       }}
       className={cls}
     >
@@ -73,7 +73,7 @@ export function PhoneLink({ className = "" }: { className?: string }) {
   return (
     <a href={PHONE_TEL} onClick={() => {
         pushEvent({ event: "phone_click" });
-        adsConversion(pageLabels().phone);
+        adsConversion(pageLabels().phone, "contact");
       }} className={className}>
       {PHONE_DISPLAY}
     </a>
@@ -102,7 +102,7 @@ export function useThankYouEvent(): { brochure: boolean; download: string } {
     const isBrochure = stored["request_type"] === "brochure";
     setBrochure(isBrochure);
     if (typeof stored["download_url"] === "string" && stored["download_url"].startsWith("/corporate-training-lp/brochures/")) setDownload(stored["download_url"]);
-    adsConversion(submitLabel(stored));
+    adsConversion(submitLabel(stored), "request");
   }, []);
   return { brochure, download };
 }

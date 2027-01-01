@@ -289,11 +289,38 @@ export function leadDelivered(email: Promise<unknown>, zoho: Promise<unknown>): 
   });
 }
 
-/** Sends a Google Ads conversion for the given label, if the tag is loaded. */
-export function adsConversion(label: string) {
+// One person, one lead in Google Ads. The browser remembers for 30 days (times only, no personal
+// details) whether this visitor already sent a request or used WhatsApp or the phone.
+export const COUNTED_KEY = "sps_counted";
+export const COUNTED_MS = 30 * 24 * 60 * 60 * 1000;
+/** request = form, brochure, catalogue or callback; contact = WhatsApp or phone click. */
+export type LeadKind = "request" | "contact";
+
+/**
+ * Whether this action still counts as a lead, and remembers it if so:
+ * - a request counts even after a WhatsApp or phone click, but only once;
+ * - a WhatsApp or phone click counts only when nothing was counted before.
+ * When the browser blocks storage, the lead is counted. The early script in server.ts
+ * follows the same rule for clicks made before the app is running.
+ */
+export function countLead(kind: LeadKind, now = Date.now()): boolean {
+  try {
+    const seen = (JSON.parse(localStorage.getItem(COUNTED_KEY) || "{}") || {}) as Partial<Record<LeadKind, number>>;
+    const recent = (k: LeadKind) => now - (Number(seen[k]) || 0) < COUNTED_MS;
+    if (recent("request") || (kind === "contact" && recent("contact"))) return false;
+    localStorage.setItem(COUNTED_KEY, JSON.stringify({ ...seen, [kind]: now }));
+  } catch {
+    // Storage blocked or unreadable: better to count twice than to miss a lead.
+  }
+  return true;
+}
+
+/** Sends a Google Ads conversion for the given label, if the tag is loaded and the person was not counted yet. */
+export function adsConversion(label: string, kind: LeadKind) {
   if (typeof window === "undefined" || !GOOGLE_ADS_ID || !label) return;
   const w = window as unknown as { gtag?: (...a: unknown[]) => void };
-  w.gtag?.("event", "conversion", { send_to: `${GOOGLE_ADS_ID}/${label}` });
+  if (!w.gtag || !countLead(kind)) return;
+  w.gtag("event", "conversion", { send_to: `${GOOGLE_ADS_ID}/${label}` });
 }
 
 export function pushEvent(data: Record<string, unknown>) {
