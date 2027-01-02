@@ -44,11 +44,18 @@ describe("junk lead checks", () => {
   });
 });
 
-import { isValidPhone } from "@/lib/sps";
+import { cleanPhone, isValidPhone } from "@/lib/sps";
 import { REVIEWS, reviewsFor } from "@/lib/reviews";
 describe("phone numbers", () => {
   it("accepts UAE numbers and other countries with a country code", () => {
     for (const ok of ["+971 50 123 4567", "0501234567", "00971501234567", "04 123 4567", "+91 98765 43210", "+966 55 123 4567", "00442079460958"]) expect(isValidPhone(ok), ok).toBe(true);
+  });
+  it("accepts a 0 typed after +971 and saves the number without it", () => {
+    for (const ok of ["+971 0501234567", "+971 050 123 4567", "+971 (0)50 123 4567", "009710501234567", "+971 04 123 4567"]) expect(isValidPhone(ok), ok).toBe(true);
+    expect(cleanPhone("+971 0501234567")).toBe("+971 501234567");
+    expect(cleanPhone("+971 (0)50 123 4567")).toBe("+971 50 123 4567");
+    for (const same of ["0501234567", "+971 50 123 4567", "+91 98765 43210", "+39 06 1234 5678"]) expect(cleanPhone(same)).toBe(same);
+    for (const bad of ["+971 0", "+971 050123", "+971 005012345678"]) expect(isValidPhone(bad), bad).toBe(false);
   });
   it("rejects junk and broken numbers", () => {
     for (const bad of ["+971 ", "+971 123", "+971 1234567890", "12345", "9876543210", "+1111111111", "+0000000000", "abc", "+971 +91 98765 43210"]) expect(isValidPhone(bad), bad).toBe(false);

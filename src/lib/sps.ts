@@ -98,9 +98,14 @@ export function emailError(email: string): string {
   return "";
 }
 
+/** The phone box starts with +971, so many people type 050... after it. Drop that extra 0. */
+export function cleanPhone(phone: string): string {
+  return phone.trim().replace(/^((?:\+|00)971[\s\-.]*)\(?0\)?(?=[\s\-.]*[2-9])/, "$1");
+}
+
 /** UAE numbers in any usual form, or another country's number written with its country code. */
 export function isValidPhone(phone: string) {
-  const d = phone.replace(/[\s\-().]/g, "");
+  const d = cleanPhone(phone).replace(/[\s\-().]/g, "");
   if (/^(\+971|00971|0)?(5\d{8}|[2-9]\d{7})$/.test(d)) return true;
   const intl = d.match(/^(?:\+|00)([1-9]\d{7,14})$/)?.[1];
   // A wrong +971 number stays wrong, and one repeated digit is junk.
@@ -178,7 +183,7 @@ async function postLead(url: string, body: string) {
 /** Saves the lead in the Google Sheet, which emails the team. Tries twice; the ID stops a double row. */
 export async function sendLeadEmail(lead: Record<string, string>, url = LEAD_SHEET_URL) {
   if (!url) throw new Error("lead sheet not connected");
-  const body = JSON.stringify({ ...lead, lead_id: `${Date.now()}_${Math.random().toString(36).slice(2, 10)}` });
+  const body = JSON.stringify({ ...lead, ...(lead["phone"] ? { phone: cleanPhone(lead["phone"]) } : {}), lead_id: `${Date.now()}_${Math.random().toString(36).slice(2, 10)}` });
   try {
     await postLead(url, body);
   } catch {
@@ -222,7 +227,7 @@ export async function sendLeadToZoho(lead: Record<string, string>) {
     returnURL: "https://www.solomonpeoplesolutions.com/corporate-training-lp/thankyou",
     "Last Name": lead["full_name"] ?? "",
     Email: lead["work_email"] ?? "",
-    Phone: lead["phone"] ?? "",
+    Phone: cleanPhone(lead["phone"] ?? ""),
     Company: lead["company"] ?? "",
     // Company Size pick list: its options match COMPANY_SIZES exactly ("1 to 50", ..., "1,000+").
     LEADCF27: lead["company_size"] ?? "",
@@ -255,7 +260,7 @@ export async function sendCourseLeadToZoho(lead: Record<string, string>, brochur
     returnURL: "https://www.solomonpeoplesolutions.com/corporate-training-lp/courses-thankyou",
     "Last Name": lead["full_name"] ?? "",
     Email: lead["email"] ?? "",
-    Phone: lead["phone"] ?? "",
+    Phone: cleanPhone(lead["phone"] ?? ""),
     LEADCF29: lead["course"] ?? "", // Course Interest (text field)
     "Lead Source": "Google Ads",
     "Lead Status": "Not Contacted",
@@ -341,7 +346,7 @@ export function setEnhancedUserData(email: unknown, phone: unknown) {
   const data: Record<string, string> = {};
   if (typeof email === "string" && email) data["email"] = email.trim().toLowerCase();
   if (typeof phone === "string") {
-    const d = phone.replace(/[^\d+]/g, "").replace(/^00/, "+");
+    const d = cleanPhone(phone).replace(/[^\d+]/g, "").replace(/^00/, "+");
     const e164 = d.startsWith("+") ? d : d.startsWith("0") ? "+971" + d.slice(1) : "+971" + d;
     if (e164.length >= 11) data["phone_number"] = e164;
   }

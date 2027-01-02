@@ -80,7 +80,7 @@ export function LeadForm({
   function validate() {
     const e: typeof errors = {};
     const req: (keyof Values)[] = ["full_name", "work_email", "phone"];
-    if (!individual) req.push("company", "company_size");
+    if (!individual) req.push("company"); // company size is optional
     if (askTopic) req.push("training_topic");
     for (const k of req) if (!v[k].trim() || v[k].trim() === "+971") e[k] = "Required";
     if (!e.full_name && nameError(v.full_name)) e.full_name = nameError(v.full_name);
@@ -184,7 +184,7 @@ export function LeadForm({
         {!individual && (
           <div className={compact ? "contents" : "grid gap-4 sm:grid-cols-2"}>
             {field("company", "Company name", <input className={inputCls} value={v.company} onChange={set("company")} autoComplete="organization" />)}
-            {field("company_size", "Company size", select("company_size", COMPANY_SIZES))}
+            {field("company_size", "Company size", select("company_size", COMPANY_SIZES), true)}
           </div>
         )}
         {askTopic && field("training_topic", text.topicLabel ?? "Training topic", select("training_topic", text.topicOptions ?? TOPIC_OPTIONS))}
