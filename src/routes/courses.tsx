@@ -211,7 +211,15 @@ function Courses() {
     setOpen(true);
   };
 
-  const showDetails = () => document.getElementById("course-details")?.scrollIntoView({ behavior: "smooth" });
+  // Sections higher up are measured only when they come near the screen, which pushes the
+  // details down, so scroll again once they are measured, to land on the details themselves.
+  const showDetails = () => {
+    const el = document.getElementById("course-details");
+    if (!el) return;
+    el.scrollIntoView();
+    setTimeout(() => el.scrollIntoView(), 150);
+    setTimeout(() => el.scrollIntoView(), 450);
+  };
 
   // Exit popup: laptop and desktop only, once per visit, after 5 seconds on the page.
   useEffect(() => {
@@ -328,7 +336,7 @@ function Courses() {
       />
 
       {/* What our clients say: real Google reviews, scrolling */}
-      <section id="testimonials" className="scroll-mt-20 overflow-hidden py-20" style={{ contentVisibility: "auto" }}>
+      <section id="testimonials" className="scroll-mt-20 overflow-hidden py-20" style={{ contentVisibility: "auto", containIntrinsicSize: "auto 444px" }}>
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-display text-3xl md:text-4xl">What Our Clients Say</h2>
           <p className="mt-3 flex flex-wrap items-center gap-2 text-muted-foreground">
@@ -357,7 +365,7 @@ function Courses() {
       </section>
 
       {/* Our experience in numbers */}
-      <section className="border-b border-border bg-card py-20" style={{ contentVisibility: "auto" }}>
+      <section className="border-b border-border bg-card py-20">
         <div className="mx-auto max-w-6xl px-5 text-center">
           <h2 className="font-display text-3xl md:text-4xl">Our Experience in Numbers</h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
