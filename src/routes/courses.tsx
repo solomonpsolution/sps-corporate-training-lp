@@ -294,12 +294,23 @@ function Courses() {
             </p>
           )}
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:whitespace-nowrap">
-            <button
-              onClick={() => (current?.details ? showDetails() : openForm())}
-              className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90"
-            >
-              Get Course Details
-            </button>
+            {current?.details ? (
+              // A link, so a tap also works while the page is still loading.
+              <a
+                href="#course-details"
+                onClick={(e) => {
+                  e.preventDefault();
+                  showDetails();
+                }}
+                className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90 text-center"
+              >
+                Get Course Details
+              </a>
+            ) : (
+              <button onClick={() => openForm()} className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">
+                Get Course Details
+              </button>
+            )}
             <CallbackButton topics={COURSE_OPTIONS} defaultTopic={topic} topicLabel="Course" enquiryType="Course" kind="course" />
             {current?.brochure && (
               <button
