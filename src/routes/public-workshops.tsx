@@ -57,6 +57,17 @@ const formText = (w: Workshop | undefined): LeadFormText => ({
   enquiryType: w ? `Public Workshop: ${w.name}` : "Public Workshop",
 });
 
+// Same form as on the course pages (CFM, CTFM), but the lead goes to the Corporate campaign, where this page's ads run.
+const enquiryText = (w: Workshop): LeadFormText => ({
+  title: "Enquire about this course",
+  topicLabel: "Course",
+  topicOptions: WORKSHOPS.map((x) => x.name),
+  submitLabel: "Get course details",
+  enquiryType: `Public Workshop: ${w.name}`,
+  audienceChoice: true,
+  individualFirst: true,
+});
+
 function Page() {
   const { topic: urlTopic } = Route.useSearch();
   const w = workshopFor(urlTopic);
@@ -71,7 +82,7 @@ function Page() {
     captureAttribution();
   }, []);
 
-  // The only form on this page: a workshop for your own team. Everyone else registers on /register.
+  // Pop up form: a workshop for your own team. Questions go in the #contact form, registrations on /register.
   const openForm = (t?: string) => {
     if (t) setTopic(t);
     setOpen(true);
@@ -107,11 +118,12 @@ function Page() {
       </header>
 
       {/* Hero: the photo fills the whole banner on every screen, under a see-through navy cover (darker on the left,
-          behind the white text), so people and room stay visible. The form opens from the buttons. */}
+          behind the white text), so people and room stay visible. On wide screens a workshop's enquiry form sits beside the headline, like the course pages. */}
       <section className="relative isolate overflow-hidden bg-[oklch(0.25_0.06_255)]">
         <img src="/corporate-training-lp/workshop-hero.webp" alt="Participants at an SPS workshop" width={1280} height={960} fetchPriority="high" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover object-[62%_center] lg:object-center" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(0.27_0.07_255/0.9)_0%,oklch(0.29_0.07_255/0.78)_45%,oklch(0.32_0.06_235/0.38)_100%)]" />
-        <div className="mx-auto flex min-h-[560px] max-w-6xl flex-col justify-center px-5 py-14 text-white">
+        <div className={`mx-auto max-w-6xl px-5 py-14 text-white ${w ? "lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-10 xl:grid-cols-[minmax(0,1fr)_420px]" : ""}`}>
+        <div className="flex min-h-[448px] flex-col justify-center">
           <h1 className="max-w-2xl font-display text-4xl leading-tight [text-shadow:0_2px_12px_rgb(0_0_0/0.45)] md:text-5xl">{tc(w?.h1 ?? "Training programmes for trainers, managers and HR teams")}</h1>
           {!w && <p className="mt-4 max-w-xl text-lg text-white/90">Choose your training, pick a date and register.</p>}
           <ul className="mt-6 grid gap-y-2.5 text-sm">
@@ -126,7 +138,7 @@ function Page() {
             <Stars /> {GOOGLE_RATING} on Google from {GOOGLE_REVIEWS} reviews
           </p>
           {w?.nextBatch && (
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-highlight px-4 py-2 text-sm font-semibold text-foreground md:text-base">
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-highlight lg:self-start px-4 py-2 text-sm font-semibold text-foreground md:text-base">
               <CalendarDays className="h-5 w-5" aria-hidden /> {w.nextBatch}
             </p>
           )}
@@ -139,6 +151,12 @@ function Page() {
             <RegisterLink w={w} className="rounded-full bg-primary px-8 py-4 text-center text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90">{w ? "Register for This Workshop" : "See the Dates and Register"}</RegisterLink>
             <CallbackButton topics={text.topicOptions ?? []} defaultTopic={topic} topicLabel="Workshop" enquiryType={text.enquiryType ?? "Public Workshop"} />
           </div>
+        </div>
+        {w && (
+          <div className="hidden lg:block">
+            <LeadForm key={w.key} topic={w.name} id="enquiry-form-hero" text={enquiryText(w)} />
+          </div>
+        )}
         </div>
       </section>
 
@@ -172,6 +190,24 @@ function Page() {
           button: "Ask for a team proposal",
         }}
       />
+
+      {/* Same contact section as the course pages, for phones and tablets. Ad links open here with #contact.
+          On wide screens the form sits beside the headline instead. */}
+      {w && (
+        <section id="contact" className={`scroll-mt-20 ${DARK} py-20 lg:hidden`}>
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1fr_1fr]">
+            <div className="text-white">
+              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-highlight">Contact us</p>
+              <h2 className="mt-4 font-display text-3xl leading-tight md:text-5xl">Enquire About This Course</h2>
+              <p className="mt-5 text-lg text-white/80">Tell us the course you want. We reply with the outline and fee within minutes during working hours.</p>
+              <p className="mt-6 text-white/80">
+                Prefer to talk? Call <PhoneLink className="font-semibold text-white underline" />
+              </p>
+            </div>
+            <LeadForm key={w.key} topic={w.name} id="enquiry-form" text={enquiryText(w)} />
+          </div>
+        </section>
+      )}
 
       <ClientLogos logos={[...TRAINING_CLIENTS, ...CONSULTING_CLIENTS]} onPage caseStudies={false} />
 

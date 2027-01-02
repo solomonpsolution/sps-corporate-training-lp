@@ -41,6 +41,8 @@ export type LeadFormText = {
   enquiryType?: string;
   /** Show a "Company or Individual" switch (public workshops). Individuals skip the company fields. */
   audienceChoice?: boolean;
+  /** Same switch as the course form: Individual first and chosen, and a company is asked only for its name. */
+  individualFirst?: boolean;
   /** A file the visitor downloads on the thank-you page, e.g. the course catalogue. */
   downloadUrl?: string;
 };
@@ -61,7 +63,7 @@ export function LeadForm({
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [audience, setAudience] = useState<Audience>("Company");
+  const [audience, setAudience] = useState<Audience>(text.individualFirst ? "Individual" : "Company");
   const individual = text.audienceChoice === true && audience === "Individual";
   // A file download (the course catalogue) does not ask for a training topic.
   const askTopic = !text.downloadUrl;
@@ -160,7 +162,7 @@ export function LeadForm({
       <h2 className="font-display text-2xl text-foreground">{tc(text.title ?? "Request a training proposal")}</h2>
       {text.audienceChoice && (
         <div role="radiogroup" aria-label="Who is joining?" className="mt-4 grid grid-cols-2 gap-2 rounded-full bg-muted p-1">
-          {(["Company", "Individual"] as const).map((a) => (
+          {(text.individualFirst ? (["Individual", "Company"] as const) : (["Company", "Individual"] as const)).map((a) => (
             <button
               key={a}
               type="button"
@@ -182,9 +184,9 @@ export function LeadForm({
         {field("work_email", "Email", <input type="email" className={inputCls} value={v.work_email} onChange={set("work_email")} autoComplete="email" />)}
         {field("phone", "Mobile or WhatsApp number", <input type="tel" className={inputCls} value={v.phone} onChange={set("phone")} autoComplete="tel" />)}
         {!individual && (
-          <div className={compact ? "contents" : "grid gap-4 sm:grid-cols-2"}>
+          <div className={compact ? "contents" : text.individualFirst ? "" : "grid gap-4 sm:grid-cols-2"}>
             {field("company", "Company name", <input className={inputCls} value={v.company} onChange={set("company")} autoComplete="organization" />)}
-            {field("company_size", "Company size", select("company_size", COMPANY_SIZES), true)}
+            {!text.individualFirst && field("company_size", "Company size", select("company_size", COMPANY_SIZES), true)}
           </div>
         )}
         {askTopic && field("training_topic", text.topicLabel ?? "Training topic", select("training_topic", text.topicOptions ?? TOPIC_OPTIONS))}
