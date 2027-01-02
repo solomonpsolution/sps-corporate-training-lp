@@ -5,9 +5,12 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 
+import { OLD_PHONE_TARGETS, oldPhoneCss } from "./old-phones";
+
 export default defineConfig(({ command }) => ({
   base: "/corporate-training-lp/",
   css: { transformer: "lightningcss" },
+  build: { target: OLD_PHONE_TARGETS, cssTarget: OLD_PHONE_TARGETS },
   resolve: {
     alias: { "@": `${process.cwd()}/src` },
     dedupe: [
@@ -46,5 +49,6 @@ export default defineConfig(({ command }) => ({
         ]
       : []),
     viteReact(),
+    oldPhoneCss(),
   ],
 }));

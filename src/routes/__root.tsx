@@ -11,6 +11,7 @@ import { type ReactNode, useEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
 
 import { CLARITY_ID, GA4_ID, GOOGLE_ADS_ID, GTM_ID, LIVE_HOST } from "../lib/sps";
+import { OLD_PHONE_HELPERS } from "../lib/old-phones";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -102,6 +103,8 @@ export const Route = createRootRoute({
       },
     ],
     scripts: [
+      // First of all: functions that older phones lack.
+      { children: OLD_PHONE_HELPERS },
       // Fonts load after the page has loaded, so they don't compete with the first paint.
       {
         children: `${AFTER_LOAD}(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='${FONT_CSS}';document.head.appendChild(l);});`,
